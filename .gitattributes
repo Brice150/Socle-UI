@@ -1,0 +1,4 @@
+* text=auto eol=crlf
+
+*.woff2 binary
+.storybook/storybook.lock text eol=lf

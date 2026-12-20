@@ -1,0 +1,15 @@
+/dist
+/out-tsc
+/.angular
+/coverage
+node_modules
+npm-debug.log
+
+.idea/
+.DS_Store
+Thumbs.db
+/.claude
+
+# Storybook
+/.storybook/documentation.json
+*storybook.log
