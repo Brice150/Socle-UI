@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["../projects/socle-ui/**/*.ts", "./*.ts"],
+  "exclude": [
+    "../projects/socle-ui/**/*.spec.ts",
+    "../projects/socle-ui/testing/**"
+  ],
+  "files": []
+}

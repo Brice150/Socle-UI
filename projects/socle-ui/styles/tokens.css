@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Design system — jetons (tokens)
+
+   Trois couches, de la plus stable à la plus fine :
+
+   1. Marque : polices et couleurs propres à chaque application
+      (`--primary`, `--secondary`, `--accent`…). Une application qui adopte
+      la bibliothèque ne redéclare en général que celles-ci.
+   2. Sémantique : surfaces, textes, bordures, états, rayons, ombres,
+      espacements. Les composants n'utilisent que ces jetons.
+   3. Composants : chaque primitive lit d'abord un jeton `--ui-<composant>-…`
+      facultatif (rayon d'une carte, hauteur d'un bouton…) avant de retomber
+      sur le jeton sémantique. Une application ajuste ainsi un composant sans
+      toucher au reste.
+
+   Clair et sombre : chaque couleur est déclarée une seule fois avec
+   `light-dark(clair, sombre)`. Le thème effectif suit `color-scheme` :
+   - `data-theme="light"` ou `data-theme="dark"` sur <html> force un thème ;
+   - sans attribut, le thème suit le réglage du système ;
+   - `data-ui-theme` sur un autre élément thématise son sous-arbre (aperçu
+     sombre dans une page claire, par exemple). Un attribut distinct, car des
+     bibliothèques tierces posent déjà `data-theme` sur leurs propres
+     éléments (ngx-sonner sur ses notifications).
+   Les couleurs se résolvent là où elles sont utilisées : un jeton de marque
+   peut donc lui aussi valoir `light-dark(…)`.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme='light'],
+[data-ui-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'],
+[data-ui-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* L'impression reste toujours claire, sans toucher au thème affiché. */
+@media print {
+  :root,
+  [data-ui-theme] {
+    color-scheme: light !important;
+  }
+}
+
+:root {
+  /* ---- 1. Marque ------------------------------------------------------ */
+
+  --font-sans: 'Instrument Sans', system-ui, 'Helvetica Neue', sans-serif;
+  --font-display:
+    'Bricolage Grotesque', system-ui, 'Helvetica Neue', sans-serif;
+
+  /* Couleur principale de la marque. */
+  --primary: #0088ff;
+  /* Couleur complémentaire (repères, surlignages, séries secondaires). */
+  --secondary: light-dark(#a855f7, #c084fc);
+  /* Couleur d'action brute : la principale par défaut. Une application
+     peut la remplacer (par exemple celle choisie par
+     l'utilisateur) ; ne pas surcharger --accent directement. */
+  --accent-color: var(--primary);
+  /* Couleur d'action réellement utilisée, ajustée pour rester lisible
+     (RGAA 3.2, contraste 4,5:1) quelle que soit --accent-color : assez
+     foncée en clair pour porter du texte blanc et servir de texte sur les
+     fonds clairs, assez claire en sombre pour servir de texte sur les
+     fonds sombres et porter un texte foncé. */
+  --accent: var(--accent-color);
+  --text-on-accent: light-dark(#ffffff, #0e1013);
+
+  /* ---- 2. Sémantique -------------------------------------------------- */
+
+  --font-size-meta: 12px;
+  --font-size-body: 14px;
+  --font-size-section: 15px;
+  --font-size-page: 28px;
+
+  --surface: light-dark(#ffffff, #16191d);
+  --surface-sunken: light-dark(#f5f6f8, #0e1013);
+  --surface-muted: light-dark(#fafafb, #1b1f24);
+  /* Rail des jauges, anneaux et sélecteurs segmentés. */
+  --surface-track: light-dark(#f5f6f8, #1b1f24);
+  --border: light-dark(#e7e8ec, #262a31);
+  --border-strong: light-dark(#dcdfe5, #333941);
+
+  --text: light-dark(#16181d, #e9ecf1);
+  --text-muted: light-dark(#5d636e, #9aa3af);
+  --text-subtle: light-dark(#6b717c, #8c939e);
+
+  --strike-thickness: 1.5px;
+
+  --accent-strong: light-dark(
+    color-mix(in oklab, var(--accent) 82%, #000000),
+    color-mix(in oklab, var(--accent) 70%, #ffffff)
+  );
+  --accent-soft: light-dark(
+    color-mix(in oklab, var(--accent) 8%, #ffffff),
+    color-mix(in oklab, var(--accent) 14%, transparent)
+  );
+
+  --success: light-dark(#16a34a, #4ade80);
+  --success-strong: light-dark(#15803d, #86efac);
+  --success-soft: light-dark(#e7f8ec, rgba(74, 222, 128, 0.14));
+  --warning: light-dark(#f59e0b, #fbbf24);
+  --warning-strong: light-dark(#92610c, #fcd34d);
+  --warning-soft: light-dark(#fef3e2, rgba(251, 191, 36, 0.14));
+  --danger: light-dark(#dc2626, #f87171);
+  --danger-strong: light-dark(#b42318, #fca5a5);
+  --danger-soft: light-dark(#fee4e2, rgba(248, 113, 113, 0.14));
+  /* Ancien nom de la couleur complémentaire, conservé pour l'existant. */
+  --mark: var(--secondary);
+
+  --radius-card: 18px;
+  --radius-card-compact: 16px;
+  --radius-control: 11px;
+  --radius-pill: 999px;
+
+  --shadow-button: 0 1px 2px
+    light-dark(rgba(16, 18, 24, 0.07), rgba(0, 0, 0, 0.5));
+  --shadow-button-hover:
+    0 6px 14px -6px light-dark(rgba(16, 18, 24, 0.22), rgba(0, 0, 0, 0.75)),
+    0 1px 2px light-dark(rgba(16, 18, 24, 0.06), rgba(0, 0, 0, 0.5));
+  --shadow-inset: inset 0 1px 2px
+    light-dark(rgba(16, 18, 24, 0.05), rgba(0, 0, 0, 0.35));
+  --shadow-hover:
+    0 10px 24px -14px light-dark(rgba(16, 18, 24, 0.32), rgba(0, 0, 0, 0.8)),
+    0 2px 6px -3px light-dark(rgba(16, 18, 24, 0.12), rgba(0, 0, 0, 0.5));
+  --shadow-panel: 0 16px 40px -28px
+    light-dark(rgba(16, 18, 24, 0.35), rgba(0, 0, 0, 0.7));
+  --shadow-overlay: 0 40px 80px -30px
+    light-dark(rgba(16, 18, 24, 0.55), rgba(0, 0, 0, 0.8));
+  --scrim: light-dark(rgba(16, 18, 24, 0.42), rgba(0, 0, 0, 0.6));
+  /* Anneau de focus : visible sur tous les fonds (RGAA 10.7). */
+  --ring: 0 0 0 3px
+    light-dark(
+      color-mix(in oklab, var(--accent) 22%, transparent),
+      color-mix(in oklab, var(--accent) 32%, transparent)
+    );
+  --focus-outline: 2px solid var(--accent);
+  --focus-offset: 2px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 28px;
+
+  --control-height: 38px;
+  --control-height-sm: 32px;
+  --control-height-field: 42px;
+  --control-height-lg: 46px;
+  /* Cible tactile minimale (RGAA 13 / WCAG 2.5.8). */
+  --tap-target: 44px;
+
+  --skeleton: light-dark(
+    color-mix(in oklab, var(--text) 7%, transparent),
+    color-mix(in oklab, var(--text) 9%, transparent)
+  );
+
+  /* Durées d'animation : ramenées à zéro quand l'utilisateur réduit les
+     animations (voir plus bas). */
+  --motion-fast: 0.18s;
+  --motion-base: 0.22s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0s;
+    --motion-base: 0s;
+  }
+}
+
+/* Navigateurs qui savent dériver une couleur (syntaxe relative) : la
+   luminosité de l'accent est bornée selon le thème. Les autres gardent la
+   couleur brute. Un bloc qui définit sa propre --accent-color en style
+   en ligne obtient le même ajustement. */
+@supports (color: oklch(from red l c h)) {
+  :root,
+  [style*='--accent-color'] {
+    --accent: light-dark(
+      oklch(from var(--accent-color) min(l, 0.54) c h),
+      oklch(from var(--accent-color) max(l, 0.7) c h)
+    );
+  }
+}

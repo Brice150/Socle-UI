@@ -1,0 +1,24 @@
+@if (visible()) {
+  <div class="alert is-{{ tone() }}" [attr.role]="role()">
+    @if (iconClass()) {
+      <i class="bx {{ iconClass() }} icon" aria-hidden="true"></i>
+    }
+    <div class="body">
+      @if (title()) {
+        <p class="title">{{ title() }}</p>
+      }
+      <div class="text"><ng-content /></div>
+    </div>
+    <ng-content select="[uiAlertActions]" />
+    @if (dismissible()) {
+      <button
+        type="button"
+        class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm close"
+        aria-label="Fermer le message"
+        (click)="dismiss()"
+      >
+        <i class="bx bx-x" aria-hidden="true"></i>
+      </button>
+    }
+  </div>
+}

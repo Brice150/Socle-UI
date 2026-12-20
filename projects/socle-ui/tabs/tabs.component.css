@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.tablist {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+
+.tablist.is-stretch .tab {
+  flex: 1;
+  justify-content: center;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap-target, 44px);
+  margin-bottom: -1px;
+  padding: 0 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.tab[aria-selected='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.tab:focus-visible {
+  outline: none;
+  box-shadow: inset var(--ring);
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+}
+
+.tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:host ::ng-deep .ui-tab-panel {
+  display: block;
+  padding-top: var(--ui-tabs-gap, 16px);
+}
+
+:host ::ng-deep .ui-tab-panel:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}

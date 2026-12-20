@@ -1,0 +1,49 @@
+<div class="field">
+  <label
+    class="ui-label"
+    [class.visually-hidden]="hideLabel()"
+    [attr.for]="fieldId"
+    >{{ label() }}</label
+  >
+  <div class="stepper" [class.is-disabled]="disabled()">
+    <button
+      type="button"
+      class="step"
+      [attr.aria-label]="'Diminuer ' + label()"
+      [disabled]="!canDecrease()"
+      (click)="decrease()"
+    >
+      <i class="bx bx-minus" aria-hidden="true"></i>
+    </button>
+    <input
+      [id]="fieldId"
+      class="ui-num count"
+      type="text"
+      inputmode="decimal"
+      [value]="value()"
+      [disabled]="disabled()"
+      [attr.aria-describedby]="hint() ? fieldId + '-hint' : null"
+      (input)="handleInput($event)"
+      (blur)="handleBlur($event)"
+      (keydown)="handleKeydown($event)"
+    />
+    @if (unit()) {
+      <span class="unit" aria-hidden="true">{{ unit() }}</span>
+    }
+    <button
+      type="button"
+      class="step"
+      [attr.aria-label]="'Augmenter ' + label()"
+      [disabled]="!canIncrease()"
+      (click)="increase()"
+    >
+      <i class="bx bx-plus" aria-hidden="true"></i>
+    </button>
+  </div>
+  @if (hint()) {
+    <span class="ui-hint" [id]="fieldId + '-hint'">
+      <i class="bx bx-info-circle" aria-hidden="true"></i>
+      <span>{{ hint() }}</span>
+    </span>
+  }
+</div>

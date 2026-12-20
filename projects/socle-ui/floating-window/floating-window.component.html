@@ -1,0 +1,71 @@
+@if (open()) {
+  @if (compact()) {
+    <button
+      type="button"
+      class="backdrop"
+      aria-label="Fermer la fenêtre"
+      (click)="close()"
+    ></button>
+  }
+
+  <section
+    #frame
+    class="window"
+    [class.is-top]="anchor() === 'top'"
+    [class.is-dragging]="dragging()"
+    [class.is-expanded]="expanded() && !compact()"
+    role="dialog"
+    [attr.aria-label]="title()"
+    [style.z-index]="layer()"
+    [style.width.px]="compact() || expanded() ? null : width()"
+    [style.height.px]="compact() ? sheetHeight() : expanded() ? null : height()"
+    [style.bottom.px]="compact() ? keyboardInset() : null"
+    cdkDrag
+    [cdkDragConstrainPosition]="constrainPosition"
+    [cdkDragDisabled]="compact() || expanded()"
+    [cdkDragFreeDragPosition]="position()"
+    (cdkDragStarted)="onDragStarted()"
+    (cdkDragEnded)="onDragEnded($event)"
+    (pointerdown)="onPointerDown($event)"
+    (keydown.escape)="close()"
+  >
+    <div
+      class="sheet-handle"
+      [uiSheetSwipe]="frame"
+      sheetSwipeMedia="(max-width: 600px)"
+      (sheetDismiss)="close()"
+    >
+      <span class="ui-sheet-grip" aria-hidden="true"></span>
+      <header class="window-head" cdkDragHandle>
+        <ng-content select="[windowLead]"></ng-content>
+        @if (icon()) {
+          <span class="window-icon" aria-hidden="true">
+            <i class="bx {{ icon() }}"></i>
+          </span>
+        }
+        <div class="titles">
+          @if (eyebrow()) {
+            <span class="ui-eyebrow">{{ eyebrow() }}</span>
+          }
+          <span class="window-title">{{ title() }}</span>
+        </div>
+        <div class="window-actions">
+          <ng-content select="[windowActions]"></ng-content>
+          <button
+            type="button"
+            class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm sheet-close"
+            (click)="close()"
+            title="Fermer"
+            aria-label="Fermer"
+          >
+            <i class="bx bx-x" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <div class="window-body">
+      <ng-content></ng-content>
+    </div>
+  </section>
+}

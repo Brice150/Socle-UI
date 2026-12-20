@@ -1,0 +1,53 @@
+@if (link()) {
+  <a
+    class="ui-card ui-card-compact ui-card-link stat-card"
+    [routerLink]="link()"
+    [queryParams]="queryParams()"
+  >
+    <ng-container [ngTemplateOutlet]="content" />
+  </a>
+} @else {
+  <div class="ui-card ui-card-compact stat-card">
+    <ng-container [ngTemplateOutlet]="content" />
+  </div>
+}
+
+<ng-template #content>
+  <div class="stat-head">
+    @if (icon()) {
+      <span
+        class="ui-icon-badge stat-icon"
+        [style.background-color]="iconTint()"
+        [style.color]="iconColor()"
+      >
+        <i class="bx {{ icon() }}" aria-hidden="true"></i>
+      </span>
+    }
+    <span class="label">{{ label() }}</span>
+  </div>
+  <div class="value-row">
+    <span class="ui-num value" [uiCountUp]="value()"></span>
+    @if (unit()) {
+      <span class="ui-num ui-meta unit">{{ unit() }}</span>
+    }
+  </div>
+  @if (percent() !== undefined) {
+    <div
+      class="ui-progress"
+      role="progressbar"
+      [attr.aria-valuenow]="percent()"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-label]="label()"
+    >
+      <div
+        class="ui-progress-bar"
+        [style.width.%]="percent()"
+        [style.background-color]="toneColor()"
+      ></div>
+    </div>
+  }
+  @if (hint()) {
+    <span class="ui-meta hint">{{ hint() }}</span>
+  }
+</ng-template>

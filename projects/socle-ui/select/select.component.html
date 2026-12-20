@@ -1,0 +1,93 @@
+<div
+  #trigger
+  class="ui-control trigger"
+  cdkOverlayOrigin
+  #origin="cdkOverlayOrigin"
+  role="combobox"
+  aria-haspopup="listbox"
+  [attr.aria-label]="label() || placeholder()"
+  [attr.aria-controls]="panelId"
+  tabindex="0"
+  [class.is-open]="open()"
+  [attr.aria-expanded]="open()"
+  (click)="toggle()"
+  (keydown.enter)="toggle()"
+  (keydown.space)="toggle()"
+  (keydown.escape)="close()"
+>
+  @if (selected(); as option) {
+    @if (option.color && !option.icon) {
+      <span class="ui-dot" [style.background-color]="option.color"></span>
+    }
+    @if (option.icon) {
+      <i
+        class="bx {{ option.icon }} ui-control-icon"
+        [style.color]="option.color ?? null"
+        aria-hidden="true"
+      ></i>
+    }
+    <span class="value">{{ option.label }}</span>
+  } @else {
+    <span class="value is-placeholder">{{ placeholder() }}</span>
+  }
+  <i class="bx bx-chevron-down ui-control-icon chevron" aria-hidden="true"></i>
+</div>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayWidth]="panelWidth()"
+  [cdkConnectedOverlayMinWidth]="panelWidth()"
+  [cdkConnectedOverlayOffsetY]="6"
+  (overlayOutsideClick)="close()"
+  (attach)="focusSearch()"
+  (detach)="close()"
+>
+  <div class="ui-select-panel">
+    @if (searchable()) {
+      <div class="ui-control search">
+        <i class="bx bx-search ui-control-icon" aria-hidden="true"></i>
+        <input
+          type="search"
+          [placeholder]="searchPlaceholder()"
+          [attr.aria-label]="searchPlaceholder()"
+          [attr.aria-controls]="panelId"
+          [value]="query()"
+          (input)="query.set($any($event.target).value)"
+          (keydown.escape)="close()"
+          #search
+        />
+      </div>
+    }
+    <div role="listbox" [id]="panelId">
+      @for (option of visibleOptions(); track option.value) {
+        <button
+          type="button"
+          class="ui-select-option"
+          role="option"
+          [class.is-selected]="option.value === value()"
+          [attr.aria-selected]="option.value === value()"
+          (click)="select(option)"
+        >
+          @if (option.color && !option.icon) {
+            <span class="ui-dot" [style.background-color]="option.color"></span>
+          }
+          @if (option.icon) {
+            <i
+              class="bx {{ option.icon }}"
+              [style.color]="option.color ?? null"
+              aria-hidden="true"
+            ></i>
+          }
+          <span class="option-label">{{ option.label }}</span>
+          @if (option.value === value()) {
+            <i class="bx bx-check" aria-hidden="true"></i>
+          }
+        </button>
+      } @empty {
+        <p class="ui-meta no-result" role="status">Aucun résultat</p>
+      }
+    </div>
+  </div>
+</ng-template>

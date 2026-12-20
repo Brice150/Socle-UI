@@ -1,0 +1,25 @@
+<div class="chips" role="group" [class.is-scroll]="scroll()">
+  @for (chip of chips(); track chip.value) {
+    <button
+      type="button"
+      class="ui-chip"
+      [class.is-active]="chip.value === value()"
+      [attr.aria-pressed]="chip.value === value()"
+      (click)="select(chip)"
+    >
+      @if (chip.icon) {
+        <i
+          class="bx {{ chip.icon }}"
+          [style.color]="chip.value === value() ? null : (chip.color ?? null)"
+          aria-hidden="true"
+        ></i>
+      } @else if (chip.color) {
+        <span class="ui-dot" [style.background-color]="chip.color"></span>
+      }
+      <span>{{ chip.label }}</span>
+      @if (chip.count !== undefined) {
+        <span class="ui-chip-count">{{ chip.count }}</span>
+      }
+    </button>
+  }
+</div>

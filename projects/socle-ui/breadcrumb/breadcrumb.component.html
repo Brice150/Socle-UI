@@ -1,0 +1,20 @@
+@if (items().length > 1) {
+  <nav class="ui-breadcrumb" [attr.aria-label]="label()">
+    <ol>
+      @for (item of items(); track $index; let last = $last) {
+        <li>
+          @if (!last) {
+            <a [routerLink]="item.url" [title]="item.label">{{
+              truncate(item.label, maxLength())
+            }}</a>
+            <i class="bx bx-chevron-right" aria-hidden="true"></i>
+          } @else {
+            <span class="is-current" aria-current="page" [title]="item.label">{{
+              truncate(item.label, currentMaxLength())
+            }}</span>
+          }
+        </li>
+      }
+    </ol>
+  </nav>
+}

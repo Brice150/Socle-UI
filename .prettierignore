@@ -1,0 +1,11 @@
+/dist
+/.angular
+/coverage
+**/node_modules
+package-lock.json
+/.storybook/documentation.json
+/.storybook/storybook.lock
+
+# Généré par `npm run generate:world-map`.
+/projects/socle-ui/assets/data/world-map.json
+/scripts/data/world-countries-110m.json

@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+:host:empty {
+  display: none;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.page-info {
+  min-width: 56px;
+  text-align: center;
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  color: var(--text-muted);
+}

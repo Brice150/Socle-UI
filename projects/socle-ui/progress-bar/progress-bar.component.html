@@ -1,0 +1,26 @@
+<div class="progress">
+  @if (showLabel()) {
+    <div class="head">
+      <span class="ui-label">{{ label() }}</span>
+      @if (!indeterminate()) {
+        <span class="ui-num ui-meta" aria-hidden="true">{{ text() }}</span>
+      }
+    </div>
+  }
+  <div
+    class="ui-progress track is-{{ tone() }}"
+    [class.ui-progress-indeterminate]="indeterminate()"
+    role="progressbar"
+    [attr.aria-label]="label()"
+    aria-valuemin="0"
+    [attr.aria-valuemax]="indeterminate() ? null : max()"
+    [attr.aria-valuenow]="indeterminate() ? null : value()"
+    [attr.aria-valuetext]="indeterminate() ? 'En cours' : text()"
+  >
+    <div
+      class="ui-progress-bar"
+      [style.width.%]="indeterminate() ? null : percent()"
+      [style.background-color]="color() ?? null"
+    ></div>
+  </div>
+</div>

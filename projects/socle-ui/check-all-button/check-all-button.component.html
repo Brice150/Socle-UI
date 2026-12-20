@@ -1,0 +1,14 @@
+<button
+  type="button"
+  class="ui-btn ui-btn-sm"
+  [class.ui-btn-ghost]="ghost()"
+  (click)="toggleAll.emit()"
+>
+  <i
+    class="bx"
+    [class.bx-checkbox-checked]="allChecked()"
+    [class.bx-checkbox]="!allChecked()"
+    aria-hidden="true"
+  ></i>
+  <span>{{ allChecked() ? 'Tout décocher' : 'Tout cocher' }}</span>
+</button>

@@ -1,0 +1,176 @@
+<div class="ui-field">
+  @if (label()) {
+    <span class="ui-label">{{ label() }}</span>
+  }
+
+  <div
+    #trigger
+    class="ui-control trigger"
+    cdkOverlayOrigin
+    #origin="cdkOverlayOrigin"
+    role="combobox"
+    aria-haspopup="dialog"
+    tabindex="0"
+    [class.is-open]="open()"
+    [class.is-invalid]="error()"
+    [class.is-disabled]="disabled()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="panelId"
+    [attr.aria-label]="label()"
+    (click)="toggle()"
+    (keydown.enter)="toggle()"
+    (keydown.space)="toggle()"
+    (keydown.escape)="close()"
+  >
+    <i class="bx bx-calendar ui-control-icon" aria-hidden="true"></i>
+    @if (display()) {
+      <span class="value">{{ display() }}</span>
+    } @else {
+      <span class="value is-placeholder">{{ placeholder() }}</span>
+    }
+    <i
+      class="bx bx-chevron-down ui-control-icon chevron"
+      aria-hidden="true"
+    ></i>
+  </div>
+
+  @if (error()) {
+    <span class="ui-error">
+      <i class="bx bx-error-circle" aria-hidden="true"></i>
+      <span>{{ error() }}</span>
+    </span>
+  } @else if (hint()) {
+    <span class="ui-hint">
+      <i class="bx bx-info-circle" aria-hidden="true"></i>
+      <span>{{ hint() }}</span>
+    </span>
+  }
+</div>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayMinWidth]="panelWidth()"
+  [cdkConnectedOverlayOffsetY]="6"
+  (overlayOutsideClick)="close()"
+  (detach)="close()"
+>
+  <div
+    class="ui-calendar-panel"
+    role="dialog"
+    [id]="panelId"
+    (keydown.escape)="close()"
+  >
+    <div class="calendar-head">
+      <button
+        type="button"
+        class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm"
+        [attr.aria-label]="previousLabel()"
+        (click)="previous()"
+      >
+        <i class="bx bx-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="calendar-month calendar-switch"
+        [attr.aria-label]="
+          view() === 'years' ? 'Revenir aux jours' : 'Choisir l’année'
+        "
+        (click)="switchView()"
+      >
+        {{ headLabel() }}
+        <i
+          class="bx {{
+            view() === 'years' ? 'bx-chevron-up' : 'bx-chevron-down'
+          }}"
+          aria-hidden="true"
+        ></i>
+      </button>
+      <button
+        type="button"
+        class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm"
+        [attr.aria-label]="nextLabel()"
+        (click)="next()"
+      >
+        <i class="bx bx-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    @switch (view()) {
+      @case ('years') {
+        <div class="calendar-cells">
+          @for (cell of years(); track cell.value) {
+            <button
+              type="button"
+              class="calendar-day calendar-cell"
+              [class.is-today]="cell.current"
+              [class.is-selected]="cell.selected"
+              [disabled]="cell.disabled"
+              (click)="pickYear(cell)"
+            >
+              {{ cell.label }}
+            </button>
+          }
+        </div>
+      }
+      @case ('months') {
+        <div class="calendar-cells">
+          @for (cell of months(); track cell.value) {
+            <button
+              type="button"
+              class="calendar-day calendar-cell"
+              [class.is-today]="cell.current"
+              [class.is-selected]="cell.selected"
+              [disabled]="cell.disabled"
+              (click)="pickMonth(cell)"
+            >
+              {{ cell.label }}
+            </button>
+          }
+        </div>
+      }
+      @default {
+        <div class="calendar-week-days" aria-hidden="true">
+          @for (day of weekDays; track $index) {
+            <span>{{ day }}</span>
+          }
+        </div>
+
+        <div class="calendar-grid">
+          @for (week of weeks(); track $index) {
+            @for (day of week; track day.key) {
+              <button
+                type="button"
+                class="calendar-day"
+                [class.is-outside]="day.outside"
+                [class.is-today]="day.today"
+                [class.is-selected]="day.selected"
+                [disabled]="day.disabled"
+                [attr.aria-current]="day.today ? 'date' : null"
+                (click)="pick(day)"
+              >
+                {{ day.label }}
+              </button>
+            }
+          }
+        </div>
+      }
+    }
+
+    <div class="calendar-foot">
+      <button type="button" class="ui-btn ui-btn-sm" (click)="pickToday()">
+        Aujourd'hui
+      </button>
+      @if (value()) {
+        <button
+          type="button"
+          class="ui-btn ui-btn-ghost ui-btn-sm"
+          (click)="clear()"
+        >
+          Effacer
+        </button>
+      }
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,40 @@
+<ol class="releases">
+  @for (release of views(); track release.version) {
+    <li class="ui-card ui-card-flat release" [id]="release.anchor">
+      <header class="release-head">
+        <h2 class="release-title">Version {{ release.version }}</h2>
+        <div class="release-meta">
+          @if (release.version === current()) {
+            <span class="ui-badge ui-badge-success">Version actuelle</span>
+          }
+          @if (release.bump) {
+            <span class="ui-badge ui-badge-muted">
+              {{ bumpLabels[release.bump] }}
+            </span>
+          }
+          <time class="ui-meta" [attr.datetime]="release.date">
+            {{ release.dateLabel }}
+          </time>
+        </div>
+      </header>
+
+      @if (release.summary) {
+        <p class="release-summary">{{ release.summary }}</p>
+      }
+
+      @for (group of release.groups; track group.type) {
+        <section class="release-group">
+          <h3 class="release-group-title">
+            <i class="bx {{ group.icon }}" aria-hidden="true"></i>
+            {{ group.label }}
+          </h3>
+          <ul class="release-changes">
+            @for (change of group.changes; track change.text) {
+              <li>{{ change.text }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </li>
+  }
+</ol>

@@ -1,0 +1,56 @@
+<div
+  class="rating"
+  [class.is-readonly]="!interactive"
+  [attr.role]="interactive ? 'radiogroup' : 'img'"
+  [attr.aria-label]="
+    interactive ? label() : label() + ' : ' + value() + ' sur 5'
+  "
+  (mouseleave)="clearHover()"
+>
+  @for (shape of shapes(); track $index) {
+    @if (interactive) {
+      <button
+        type="button"
+        class="star"
+        [style.font-size.px]="size()"
+        [attr.aria-label]="starLabel($index + 1)"
+        [attr.aria-pressed]="value() >= $index + 1"
+        (mousemove)="hover($event, $index + 1)"
+        (click)="pick($event, $index + 1)"
+        (keydown.enter)="pickWhole($index + 1)"
+        (keydown.space)="pickWhole($index + 1)"
+      >
+        <i
+          class="bx"
+          [class.bxs-star]="shape === 'full'"
+          [class.bxs-star-half]="shape === 'half'"
+          [class.bx-star]="shape === 'empty'"
+          [style.color]="shape === 'empty' ? null : (color() ?? null)"
+          aria-hidden="true"
+        ></i>
+      </button>
+    } @else {
+      <i
+        class="bx star"
+        [class.bxs-star]="shape === 'full'"
+        [class.bxs-star-half]="shape === 'half'"
+        [class.bx-star]="shape === 'empty'"
+        [style.font-size.px]="size()"
+        [style.color]="shape === 'empty' ? null : (color() ?? null)"
+        aria-hidden="true"
+      ></i>
+    }
+  }
+
+  @if (interactive && value() > 0) {
+    <button
+      type="button"
+      class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm reset"
+      title="Retirer la note"
+      aria-label="Retirer la note"
+      (click)="clear()"
+    >
+      <i class="bx bx-x" aria-hidden="true"></i>
+    </button>
+  }
+</div>

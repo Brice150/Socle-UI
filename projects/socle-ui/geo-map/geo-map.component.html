@@ -1,0 +1,72 @@
+<div
+  #container
+  class="map"
+  [class.is-fullscreen]="fullscreen()"
+  [class.is-zoomable]="fullscreen()"
+  [style.aspectRatio]="aspect()"
+  (wheel)="onWheel($event)"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp($event)"
+  (pointercancel)="onPointerUp($event)"
+  (pointerleave)="onPointerLeave()"
+  (touchmove)="onTouchMove($event)"
+  (touchend)="onTouchEnd()"
+>
+  <svg
+    [attr.viewBox]="viewBox()"
+    preserveAspectRatio="xMidYMid meet"
+    [attr.role]="interactive() ? 'group' : 'img'"
+    [attr.aria-label]="label()"
+  >
+    <g [attr.transform]="shapeTransform()">
+      @for (shape of drawnShapes(); track shape.id) {
+        <path
+          class="shape"
+          [class.is-focused]="shape.focused"
+          [class.is-clickable]="shape.clickable"
+          [attr.d]="shape.d"
+          [style.--geo-fill]="shape.fill"
+          [attr.data-geo-title]="shape.title || null"
+          [attr.tabindex]="shape.clickable ? 0 : null"
+          [attr.role]="shape.clickable ? 'button' : null"
+          [attr.aria-label]="shape.clickable ? shape.title : null"
+          vector-effect="non-scaling-stroke"
+          (click)="pickCountry(shape, $event)"
+          (keydown.enter)="pickCountry(shape)"
+        ></path>
+      }
+    </g>
+
+    @for (point of drawnPoints(); track point.id) {
+      <circle
+        class="point"
+        [class.is-clickable]="interactive()"
+        [attr.cx]="point.cx"
+        [attr.cy]="point.cy"
+        [attr.r]="pointRadius()"
+        [style.--geo-fill]="point.fill"
+        [attr.data-geo-title]="point.title"
+        vector-effect="non-scaling-stroke"
+        [attr.tabindex]="interactive() ? 0 : null"
+        [attr.role]="interactive() ? 'button' : null"
+        [attr.aria-label]="interactive() ? point.title : null"
+        (click)="pickPoint(point, $event)"
+        (keydown.enter)="pickPoint(point)"
+      ></circle>
+    }
+  </svg>
+
+  @if (hint(); as tip) {
+    <span
+      class="map-tip"
+      [style.left.px]="tip.x"
+      [style.top.px]="tip.y"
+      aria-hidden="true"
+    >
+      @for (line of tip.lines; track $index) {
+        <span class="map-tip-line">{{ line }}</span>
+      }
+    </span>
+  }
+</div>

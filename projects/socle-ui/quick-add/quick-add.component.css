@@ -1,0 +1,33 @@
+:host {
+  display: contents;
+}
+
+.quick-add {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.quick-add.is-card {
+  padding: var(--space-3) var(--space-4);
+}
+
+.quick-field {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+@media screen and (max-width: 600px) {
+  .quick-add.is-stack {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .quick-add.is-wrap {
+    flex-wrap: wrap;
+  }
+
+  .quick-add.is-wrap .quick-field {
+    flex-basis: 100%;
+  }
+}

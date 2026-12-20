@@ -1,0 +1,11 @@
+/* Fond et couleur de texte du thème actif dans le canevas et la doc. */
+body,
+.sbdocs-preview .docs-story {
+  background-color: var(--surface-sunken);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.sb-ui-stage {
+  max-width: 960px;
+}

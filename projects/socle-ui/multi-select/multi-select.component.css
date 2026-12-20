@@ -1,0 +1,76 @@
+:host {
+  display: block;
+  width: var(--ui-control-width, auto);
+  max-width: 100%;
+}
+
+.trigger {
+  cursor: pointer;
+}
+
+.trigger[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.value {
+  flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.is-placeholder {
+  color: var(--text-subtle);
+}
+
+.chevron {
+  transition: transform var(--motion-fast, 0.18s) ease;
+}
+
+.trigger.is-open .chevron {
+  transform: rotate(180deg);
+}
+
+.box {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 5px;
+  color: transparent;
+}
+
+.ui-select-option .box i {
+  /* La coche suit la case : invisible tant qu'elle n'est pas cochée. */
+  font-size: 14px;
+  color: inherit;
+}
+
+.box.is-checked {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.option-label {
+  flex-grow: 1;
+  text-align: left;
+}
+
+.no-result {
+  margin: 0;
+  padding: 8px 10px;
+}
+
+.panel-foot {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}

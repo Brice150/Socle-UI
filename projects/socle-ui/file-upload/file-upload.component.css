@@ -1,0 +1,152 @@
+:host {
+  display: block;
+}
+
+.upload {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: var(--ui-file-upload-height, 140px);
+  padding: 20px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-card, 12px);
+  background-color: var(--surface-muted);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-fast, 0.15s) ease,
+    background-color var(--motion-fast, 0.15s) ease;
+}
+
+.zone:hover:not(:disabled),
+.zone.is-dragging {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.zone:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+
+.zone:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.has-error .zone {
+  border-color: var(--danger);
+}
+
+.icon {
+  font-size: 32px;
+  color: var(--accent);
+}
+
+.zone-label {
+  font-weight: 600;
+}
+
+.zone-sub {
+  font-size: var(--font-size-meta);
+  color: var(--text-muted);
+}
+
+.rejections,
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rejections li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--surface);
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  background-color: var(--surface-muted);
+}
+
+.thumb.is-icon {
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: var(--text-muted);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.name {
+  overflow: hidden;
+  color: var(--text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.files.is-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.is-grid .file {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 6px;
+}
+
+.is-grid .thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.is-grid .remove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: var(--surface);
+}
+
+.clear {
+  align-self: flex-start;
+}

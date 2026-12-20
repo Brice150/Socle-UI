@@ -1,0 +1,55 @@
+:host {
+  display: inline-flex;
+}
+
+.donut {
+  position: relative;
+  display: inline-flex;
+}
+
+.track {
+  stroke: var(--surface-track);
+}
+
+.slice {
+  transition: stroke-dasharray 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.slice {
+  cursor: pointer;
+  transition:
+    stroke-width 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.slice.is-dimmed {
+  opacity: 0.3;
+}
+
+.active-label {
+  max-width: 92px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.active-percent {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}

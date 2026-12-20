@@ -1,0 +1,78 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Socle UI
+
+Composants Angular autonomes (standalone, signaux, sans Angular Material),
+partagés entre plusieurs applications par le paquet `@brice150/socle-ui`.
+
+## Utiliser un composant
+
+```ts
+import { ButtonComponent } from '@brice150/socle-ui/button';
+
+@Component({
+  imports: [ButtonComponent],
+  template: `<button uiButton variant="primary" icon="bx-save">Enregistrer</button>`,
+})
+```
+
+- Préfixe `ui-` pour les composants, `ui…` pour les directives.
+- Les champs de formulaire marchent avec `formControl` et `ngModel`
+  (`ControlValueAccessor`) ou en liaison directe `[(value)]`.
+- Icônes : classes [Boxicons](https://boxicons.com) (`bx-…`), sans le préfixe `bx`.
+
+## Thème clair et sombre
+
+Le bouton **Thème** de la barre d'outils bascule toutes les stories. Les
+couleurs utilisent `light-dark()` : une application pose
+`data-theme="light|dark"` sur `<html>` (voir `applyThemeMode`), ou
+`data-ui-theme` sur un sous-arbre.
+
+## Adapter à une application
+
+Trois couches de jetons CSS (voir « Fondations ») :
+
+1. **Marque** : `--primary`, `--secondary`, `--accent-color` ; chaque
+   application redéfinit les siennes. `--accent` en est dérivée : sa
+   luminosité est bornée pour garder un contraste de 4,5:1 en clair comme en
+   sombre, et `--text-on-accent` passe du blanc (clair) au foncé (sombre).
+   Ne pas redéfinir `--accent` directement.
+2. **Sémantique** : surfaces, textes, bordures, statuts, rayons, ombres.
+3. **Composant** : réglages facultatifs lus avant les jetons sémantiques,
+   par exemple `--ui-btn-radius`, `--ui-control-height`, `--ui-control-width`,
+   `--ui-modal-width`, `--ui-side-panel-width`, `--ui-table-cell-padding`,
+   `--ui-tooltip-bg`.
+
+```css
+/* Autre accent, boutons plus carrés */
+:root {
+  --primary: #7c3aed;
+  --ui-btn-radius: 6px;
+}
+```
+
+## Branchements
+
+Les composants qui ont besoin de l'application passent par des jetons
+d'injection de `@brice150/socle-ui` : `UI_ASSISTANT` (assistant conversationnel),
+`UI_CONFIRM` (confirmation avant suppression), `UI_COUNTRY_NAME` et
+`UI_WORLD_MAP_URL` (carte du monde). Storybook en fournit des versions de
+démonstration.
+
+## Accessibilité (RGAA)
+
+L'onglet **Accessibility** de chaque story lance axe-core sur le rendu.
+Règles suivies par la bibliothèque : focus visible, cibles de 44 px,
+libellés reliés aux champs, aide et erreurs reliées par `aria-describedby`,
+motifs ARIA standards (onglets, menu, listbox, dialogue), annonces
+`aria-live` pour les changements, animations coupées avec
+`prefers-reduced-motion`. Le détail est dans le `README.md` du dépôt.
+
+## Directives techniques sans story
+
+`uiDisableScroll` (bloque le défilement de la page), `uiKeepAwake` (garde
+l'écran allumé), `uiSheetSwipe` (ferme un volet en glissant vers le bas),
+`uiTopLayer` (premier plan) et `uiToasterLabels` (libellés français des
+notifications).

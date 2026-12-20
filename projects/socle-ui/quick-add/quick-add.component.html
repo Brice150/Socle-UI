@@ -1,0 +1,23 @@
+<div
+  class="quick-add"
+  [class.ui-card]="card()"
+  [class.ui-card-flat]="card()"
+  [class.is-card]="card()"
+  [class.is-stack]="mobileLayout() === 'stack'"
+  [class.is-wrap]="mobileLayout() === 'wrap'"
+>
+  <ui-input
+    class="quick-field"
+    icon="bx-plus"
+    [placeholder]="placeholder()"
+    [multiline]="true"
+    [autoGrow]="true"
+    [submitOnEnter]="true"
+    [(value)]="value"
+    (submitted)="add.emit()"
+  />
+  <button type="button" class="ui-btn ui-btn-primary" (click)="add.emit()">
+    <span>{{ label() }}</span>
+  </button>
+  <ng-content />
+</div>

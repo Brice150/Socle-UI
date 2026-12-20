@@ -1,0 +1,27 @@
+<div class="ui-field">
+  @if (label()) {
+    <label class="ui-label" [attr.for]="fieldId">{{ label() }}</label>
+  }
+  <div class="ui-control">
+    <i class="bx bx-search ui-control-icon" aria-hidden="true"></i>
+    <input
+      [id]="fieldId"
+      type="search"
+      [placeholder]="placeholder()"
+      [value]="value()"
+      (input)="handleInput($event)"
+    />
+    @if (value()) {
+      <button
+        type="button"
+        class="clear"
+        aria-label="Effacer la recherche"
+        (click)="clear()"
+      >
+        <i class="bx bx-x" aria-hidden="true"></i>
+      </button>
+    } @else if (shortcut()) {
+      <span class="ui-control-suffix">{{ shortcut() }}</span>
+    }
+  </div>
+</div>

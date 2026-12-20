@@ -1,0 +1,82 @@
+<div class="calendar">
+  <div class="calendar-head">
+    <button
+      type="button"
+      class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm"
+      aria-label="Mois précédent"
+      (click)="previousMonth()"
+    >
+      <i class="bx bx-chevron-left" aria-hidden="true"></i>
+    </button>
+    <span class="calendar-month">{{ monthLabel() }}</span>
+    <button
+      type="button"
+      class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm"
+      aria-label="Mois suivant"
+      (click)="nextMonth()"
+    >
+      <i class="bx bx-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="week-days" aria-hidden="true">
+    @for (day of weekDays; track $index) {
+      <span>{{ day }}</span>
+    }
+  </div>
+
+  <div class="grid" [style.--bar-lanes]="laneCount()">
+    @for (week of weeks(); track $index) {
+      @for (cell of week; track cell.key) {
+        <button
+          type="button"
+          class="cell"
+          [class.is-outside]="cell.outside"
+          [class.is-today]="cell.today"
+          [class.is-selected]="cell.label === selectedDay() && !cell.outside"
+          [class.is-clickable]="!cell.outside"
+          [disabled]="cell.outside"
+          [attr.aria-current]="cell.today ? 'date' : null"
+          (click)="select(cell)"
+        >
+          <span class="ui-num day">{{ cell.label }}</span>
+          @if (cell.marks.length) {
+            <span class="dots">
+              @for (mark of cell.marks.slice(0, 4); track $index) {
+                @if (mark.icon) {
+                  <i
+                    class="bx mark-icon {{ mark.icon }}"
+                    [style.color]="mark.color"
+                    [attr.title]="mark.label"
+                    aria-hidden="true"
+                  ></i>
+                } @else {
+                  <span
+                    class="dot"
+                    [style.background-color]="mark.color"
+                    [attr.title]="mark.label"
+                  ></span>
+                }
+              }
+            </span>
+          }
+          @if (cell.bars.length) {
+            <span class="bars">
+              @for (bar of cell.bars; track $index) {
+                @if (bar) {
+                  <span
+                    class="bar is-{{ bar.bar }}"
+                    [style.background-color]="bar.color"
+                    [attr.title]="bar.label"
+                  ></span>
+                } @else {
+                  <span class="bar-gap"></span>
+                }
+              }
+            </span>
+          }
+        </button>
+      }
+    }
+  </div>
+</div>

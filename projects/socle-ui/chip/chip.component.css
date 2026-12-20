@@ -1,0 +1,72 @@
+:host {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.chip {
+  gap: 0;
+  padding: 0;
+  max-width: 100%;
+}
+
+.chip.is-static {
+  cursor: default;
+}
+
+.chip.is-disabled {
+  opacity: 0.55;
+}
+
+.chip-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 100%;
+  min-width: 0;
+  padding: 0 13px;
+  border: none;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: inherit;
+}
+
+.chip-main > span:not(.ui-dot, .ui-chip-count) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button.chip-main {
+  cursor: pointer;
+}
+
+.chip-remove ~ .chip-main,
+.chip-main:has(+ .chip-remove) {
+  padding-right: 4px;
+}
+
+.chip-remove {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 5px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chip-remove:hover {
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.chip-main:focus-visible,
+.chip-remove:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}

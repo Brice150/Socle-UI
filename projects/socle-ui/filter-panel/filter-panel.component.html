@@ -1,0 +1,121 @@
+<button
+  type="button"
+  class="ui-btn filter-trigger"
+  [class.is-active]="draft().appliedCount() > 0"
+  [attr.aria-expanded]="open()"
+  aria-haspopup="dialog"
+  title="Ouvrir les filtres"
+  (click)="show()"
+>
+  <i class="bx bx-filter-alt" aria-hidden="true"></i>
+  <span>Filtres</span>
+  @if (draft().appliedCount()) {
+    <span class="filter-count ui-num">{{ draft().appliedCount() }}</span>
+  }
+</button>
+@for (filter of draft().chips(); track chipKey(filter)) {
+  <span
+    #chip
+    class="ui-chip is-active active-filter"
+    [class.is-editing]="isEditing(filter)"
+  >
+    <button
+      type="button"
+      class="active-filter-edit"
+      [title]="'Modifier le filtre : ' + filter.label"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="isEditing(filter)"
+      (click)="edit(filter, chip)"
+    >
+      @if (filter.icon) {
+        <i class="bx {{ filter.icon }}" aria-hidden="true"></i>
+      }
+      <span>{{ filter.label }}</span>
+    </button>
+    <button
+      type="button"
+      class="active-filter-remove"
+      [title]="'Retirer le filtre : ' + filter.label"
+      [attr.aria-label]="'Retirer le filtre : ' + filter.label"
+      (click)="draft().remove(filter)"
+    >
+      <i class="bx bx-x" aria-hidden="true"></i>
+    </button>
+  </span>
+}
+<ui-filter-reset [count]="draft().appliedCount()" (cleared)="draft().reset()" />
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="editing()?.origin ?? { x: 0, y: 0 }"
+  [cdkConnectedOverlayOpen]="!!editing()"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayPush]="true"
+  [cdkConnectedOverlayViewportMargin]="8"
+  (overlayOutsideClick)="closeEdit()"
+  (overlayKeydown)="onKeydown($event)"
+  (detach)="closeEdit()"
+>
+  <div
+    class="filter-popover"
+    role="dialog"
+    [attr.aria-label]="'Filtre : ' + editing()?.label"
+    cdkTrapFocus
+    [cdkTrapFocusAutoCapture]="true"
+  >
+    <div class="filter-popover-body">
+      <ng-template [cdkPortalOutlet]="editing()?.portal ?? null" />
+    </div>
+    <div class="filter-popover-foot">
+      <button
+        type="button"
+        class="ui-btn ui-btn-ghost ui-btn-sm"
+        (click)="more()"
+      >
+        <i class="bx bx-filter-alt" aria-hidden="true"></i>
+        <span>Tous les filtres</span>
+      </button>
+      <button type="button" class="ui-btn ui-btn-sm" (click)="closeEdit()">
+        <i class="bx bx-check" aria-hidden="true"></i>
+        <span>OK</span>
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<ui-side-panel
+  [(open)]="open"
+  title="Filtres"
+  [eyebrow]="page()"
+  [subtitle]="
+    draft().draftCount()
+      ? draft().draftCount() +
+        (draft().draftCount() > 1 ? ' filtres choisis' : ' filtre choisi')
+      : 'Aucun filtre : tout est affiché'
+  "
+  [unsavedChanges]="false"
+>
+  <div class="filter-sections">
+    <ng-content />
+  </div>
+
+  <button
+    panelFooter
+    type="button"
+    class="ui-btn"
+    [disabled]="!draft().draftCount()"
+    (click)="draft().clear()"
+  >
+    <i class="bx bx-eraser" aria-hidden="true"></i>
+    <span>Tout effacer</span>
+  </button>
+  <button
+    panelFooter
+    type="button"
+    class="ui-btn ui-btn-primary filter-apply"
+    (click)="apply()"
+  >
+    <i class="bx bx-check" aria-hidden="true"></i>
+    <span>{{ applyLabel() }}</span>
+  </button>
+</ui-side-panel>

@@ -1,0 +1,45 @@
+<nav class="ui-navrail">
+  @for (item of items(); track item.label) {
+    @if (item.link) {
+      <a
+        class="ui-navrail-item"
+        [routerLink]="item.link"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+      >
+        <i class="bx {{ item.icon }}" aria-hidden="true"></i>
+        <span class="label">{{ item.label }}</span>
+        @if (item.badge) {
+          <span class="ui-nav-badge">{{ item.badge }}</span>
+        }
+      </a>
+    } @else {
+      <span class="ui-navrail-item" [class.is-active]="isActive(item)">
+        <i class="bx {{ item.icon }}" aria-hidden="true"></i>
+        <span class="label">{{ item.label }}</span>
+        @if (item.badge) {
+          <span class="ui-nav-badge">{{ item.badge }}</span>
+        }
+      </span>
+    }
+    @if (item.children?.length && isActive(item)) {
+      <span class="ui-navrail-sub">
+        @for (child of item.children; track child.label) {
+          @if (child.link) {
+            <a
+              [routerLink]="child.link"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+            >
+              {{ child.label }}
+            </a>
+          } @else {
+            <span [class.is-active]="child.label === activeChild()">
+              {{ child.label }}
+            </span>
+          }
+        }
+      </span>
+    }
+  }
+</nav>

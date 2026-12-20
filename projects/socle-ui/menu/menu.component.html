@@ -1,0 +1,56 @@
+<button
+  type="button"
+  [class]="triggerClass()"
+  cdkOverlayOrigin
+  #origin="cdkOverlayOrigin"
+  #trigger
+  aria-haspopup="menu"
+  [attr.aria-controls]="panelId"
+  [attr.aria-expanded]="open()"
+  [attr.aria-label]="label()"
+  [title]="label()"
+  (click)="toggle()"
+>
+  <i class="bx {{ icon() }}" aria-hidden="true"></i>
+  @if (text()) {
+    <span>{{ text() }}</span>
+  }
+</button>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayPositions]="positions()"
+  [cdkConnectedOverlayPush]="true"
+  [cdkConnectedOverlayViewportMargin]="8"
+  (overlayOutsideClick)="close()"
+  (overlayKeydown)="onKeydown($event)"
+  (attach)="onAttach()"
+  (detach)="close()"
+>
+  <div
+    #panel
+    class="ui-menu-panel"
+    role="menu"
+    [id]="panelId"
+    [attr.aria-label]="label()"
+  >
+    @for (item of visibleItems(); track item.value) {
+      <button
+        type="button"
+        class="ui-menu-item"
+        role="menuitem"
+        tabindex="-1"
+        [class.is-danger]="item.danger"
+        [class.ai-only]="!!item.prompt"
+        (click)="pick(item)"
+      >
+        @if (item.icon) {
+          <i class="bx {{ item.icon }}" aria-hidden="true"></i>
+        }
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  </div>
+</ng-template>

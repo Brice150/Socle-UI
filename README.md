@@ -1,0 +1,208 @@
+# Socle UI
+
+Design system Angular partagé entre mes applications, publié sous le nom
+`@brice150/socle-ui` : composants accessibles, jetons, thèmes clair et sombre.
+
+## Développer
+
+```bash
+npm install
+npm start          # Storybook sur http://localhost:6006
+npm test           # tests unitaires
+npm run lint
+npm run build      # paquet dans dist/socle-ui
+npm run pack       # archive dist/brice150-socle-ui-<version>.tgz
+```
+
+## Installer dans une application
+
+```bash
+npm install ./vendor/brice150-socle-ui-1.0.0.tgz   # archive locale
+npm install @brice150/socle-ui                     # une fois publié sur npm
+```
+
+```css
+/* styles.css */
+@import '@brice150/socle-ui/styles/fonts.css'; /* facultatif */
+@import '@brice150/socle-ui/styles/tokens.css';
+@import '@brice150/socle-ui/styles/base.css';
+@import '@brice150/socle-ui/styles/primitives.css';
+```
+
+```ts
+import { ButtonComponent } from '@brice150/socle-ui/button';
+```
+
+Les icônes viennent de [Boxicons](https://boxicons.com) : l'application charge
+sa feuille de style. Si elle n'en garde qu'un sous-ensemble, il faut aussi lire
+les icônes de `node_modules/@brice150/socle-ui/fesm2022`.
+
+Pour `ui-geo-map`, copier les formes des pays dans les assets
+(`angular.json`) :
+
+```json
+{
+  "glob": "**/*",
+  "input": "node_modules/@brice150/socle-ui/assets/data",
+  "output": "assets/data"
+}
+```
+
+## Organisation
+
+Chaque composant et chaque directive a son dossier dans `projects/socle-ui`, et
+son propre point d'entrée : une page ne charge que ce qu'elle utilise.
+
+| Import                        | Contenu                                                        |
+| ----------------------------- | -------------------------------------------------------------- |
+| `@brice150/socle-ui`          | Points de branchement (`UI_ASSISTANT`, `UI_CONFIRM`…)          |
+| `@brice150/socle-ui/button`…  | Un composant, préfixe `ui-`                                    |
+| `@brice150/socle-ui/tooltip`… | Une directive, préfixe `ui`                                    |
+| `@brice150/socle-ui/pipes`    | Pipes de mise en forme (`truncate`, `localeString`)            |
+| `@brice150/socle-ui/utils`    | Utilitaires sans dépendance (dates, couches, thème, couleurs…) |
+| `@brice150/socle-ui/styles/*` | `tokens.css`, `base.css`, `primitives.css`, `fonts.css`        |
+
+Pour ajouter un composant : un dossier avec ses fichiers, un `index.ts` qui les
+exporte et un `ng-package.json` copié d'un dossier voisin. D'un dossier à
+l'autre, importer par le nom du paquet, jamais par chemin relatif.
+
+Côté composants, la bibliothèque couvre :
+
+- les saisies : champs texte, listes simples et multiples avec recherche,
+  dates, heures, notes, cases à cocher, interrupteurs, boutons radio,
+  curseur, quantité (−/+), envoi de fichiers et d'images par glisser-déposer ;
+- les actions : boutons (`button[uiButton]`, état de chargement), copie dans
+  le presse-papiers, puces sélectionnables ou supprimables ;
+- la navigation : fil d'Ariane, onglets de contenu (`ui-tabs`) et de pages
+  (`ui-tab-bar`), rail, pagination, menus, étapes de parcours, lien
+  d'évitement ;
+- les retours : messages en ligne (`ui-alert`), barre de progression,
+  indicateur de chargement, info-bulles (`uiTooltip`), squelettes, états
+  vides ;
+- les volets et modales (tailles small à full, largeur libre, côté du volet),
+  les filtres (volet, puces, sections, plages de dates), les tableaux de
+  données (tri, sélection, ligne cliquable, en-tête collant, mode dense),
+  les graphiques (anneau, barres, courbe, anneau de progression, carte de
+  chaleur d'activité, légende) et la carte du monde.
+
+Les champs acceptent une entrée `width` (ou le jeton `--ui-control-width`).
+
+## Thème
+
+### Clair et sombre
+
+Chaque couleur est déclarée une seule fois avec `light-dark(clair, sombre)`.
+Le thème suit `color-scheme`, piloté par l'attribut `data-theme` :
+
+- `data-theme="dark"` ou `"light"` sur `<html>` force un thème ;
+- sans attribut, le thème suit le système ;
+- `data-ui-theme` sur un autre élément thématise son sous-arbre (aperçu sombre).
+  Ce n'est pas `data-theme`, déjà posé par ngx-sonner sur ses notifications.
+
+`applyThemeMode(document, 'system' | 'light' | 'dark')` (`utils/theme-mode.ts`)
+résout le mode « système » et pose l'attribut. Pour éviter un flash au
+chargement, l'application pose le même attribut dans un script de `index.html`.
+
+### Trois couches de jetons
+
+1. **Marque** : `--primary`, `--secondary`, `--accent-color`, `--font-sans`,
+   `--font-display`. C'est en général tout ce qu'une application redéclare.
+   `--secondary` peut valoir `light-dark(…)` ; `--primary` et `--accent-color`
+   restent une seule couleur, car `--accent` en est dérivée (luminosité bornée
+   pour un contraste de 4,5:1 dans les deux thèmes, `--text-on-accent` blanc
+   en clair et foncé en sombre). Ne pas redéfinir `--accent` directement.
+2. **Sémantique** : surfaces, textes, bordures, états (`--success`…), rayons,
+   ombres, espacements, hauteurs de contrôle. Les composants n'utilisent que
+   ceux-ci ; une application peut aussi en redéfinir.
+3. **Composants** : les primitives lisent d'abord un jeton facultatif
+   `--ui-<composant>-<propriété>` avant le jeton sémantique : `--ui-card-radius`,
+   `--ui-card-padding`, `--ui-btn-height`, `--ui-btn-radius`,
+   `--ui-btn-primary-bg`, `--ui-control-radius`, `--ui-chip-radius`,
+   `--ui-overlay-radius`, `--ui-checkbox-font-size`, `--ui-checkbox-color`,
+   `--ui-switch-font-size`, `--ui-switch-color`…
+
+Exemple de thème d'application (couleurs ambre de GAME TIME, boutons plus
+arrondis) :
+
+```css
+:root {
+  --primary: light-dark(#d97706, #f59e0b);
+  --secondary: light-dark(#ea580c, #fb923c);
+  --text-on-accent: light-dark(#ffffff, #2a1c05);
+  --surface-sunken: light-dark(#fbf7ef, #12100b);
+  --surface: light-dark(#ffffff, #1a160e);
+
+  --ui-btn-radius: 999px;
+  --ui-card-radius: 22px;
+}
+```
+
+## Branchements
+
+`src/config.ts` déclare ce que la bibliothèque attend de l'application, sans
+l'importer :
+
+- `UI_ASSISTANT` (facultatif) : nom et envoi d'une demande à l'assistant.
+  Absent, les actions « Laisser … commencer » des états vides et des menus
+  disparaissent.
+- `UI_CONFIRM` : confirmation avant de perdre une saisie. Par défaut, la boîte
+  native du navigateur.
+- `UI_COUNTRY_NAME` : nom d'un pays depuis son code numérique, pour les
+  infobulles de `ui-geo-map`. Par défaut, aucun nom.
+- `UI_WORLD_MAP_URL` : adresse des formes de pays de `ui-geo-map`
+  (`/assets/data/world-map.json` par défaut).
+
+Les panneaux inscrivent leurs saisies en cours dans `utils/unsaved-changes.ts` ;
+la garde de route de l'application s'en sert.
+
+## Accessibilité (RGAA)
+
+- Focus visible partout (`:focus-visible`, jetons `--focus-outline`,
+  `--focus-offset`) et cible tactile de 44 px (`--tap-target`).
+- Dialogues (`ui-modal`, `ui-side-panel`) : `aria-modal`, focus piégé puis
+  rendu, nom accessible relié au titre (`aria-labelledby`), Échap pour fermer.
+- `ui-menu` : motif ARIA « menu » (focus sur la première entrée, flèches,
+  Début/Fin, Échap rend le focus au bouton).
+- `ui-segmented` : groupe de boutons radio (`radiogroup`), une seule option
+  atteinte par Tab, flèches pour changer, nom via l'entrée `label`.
+- Graphiques : alternative textuelle (`ui-donut-chart` décrit chaque part,
+  `ui-activity-heatmap` annonce le nombre de jours actifs).
+- Tableaux (`ui-data-table`, classe `.ui-table`) : vrai `<table>`, légende,
+  en-têtes de colonnes et de lignes (`scope`).
+- Fil d'Ariane (`ui-breadcrumb`) : liste ordonnée dans une `nav` nommée, page
+  en cours marquée `aria-current="page"`.
+- Formulaires : chaque champ a un `label` relié, l'aide et l'erreur sont
+  reliées par `aria-describedby`, les groupes radio sont dans un `fieldset`
+  avec `legend`, l'interrupteur porte `role="switch"`.
+- Envoi de fichiers (`ui-file-upload`) : la zone de dépôt est un vrai
+  bouton, ajouts et refus (format, taille, nombre) sont annoncés dans une
+  région `aria-live`, chaque fichier a un bouton « Retirer <nom> ».
+- Onglets (`ui-tabs`) : motif ARIA « tabs » (flèches, Début/Fin, onglets
+  désactivés sautés, panneau relié à son onglet).
+- Messages : `ui-alert` en `role="alert"` pour une erreur, `status` sinon ;
+  `ui-spinner` et `ui-progress-bar` nommés pour les lecteurs d'écran.
+- Info-bulle (`uiTooltip`) : au survol et au focus, reliée par
+  `aria-describedby`, fermée par Échap, survolable (RGAA 10.13).
+- Lien d'évitement (`ui-skip-link`, RGAA 12.7) et étapes (`ui-stepper`,
+  `aria-current="step"`).
+- Animations : durées `--motion-*` ramenées à zéro avec
+  `prefers-reduced-motion`.
+- Les textes d'icônes sont `aria-hidden`, les boutons d'icône portent un
+  `aria-label`.
+
+## Storybook
+
+Chaque composant a ses stories à côté de lui (`*.stories.ts`), et `docs/`
+réunit l'introduction et les fondations (couleurs, typographie, classes CSS).
+`npm run build-storybook` génère un site statique dans `dist/storybook`.
+
+- Bouton **Thème** de la barre d'outils : clair, sombre ou système.
+- Onglet **Accessibility** : audit axe-core de la story affichée.
+- Onglet **Documentation** : options de chaque composant, lues par Compodoc
+  dans les commentaires des entrées.
+
+## Publier une version
+
+1. Augmenter `version` dans `projects/socle-ui/package.json`.
+2. `npm run build`, puis `npm publish ./dist/socle-ui` (compte npm propriétaire
+   du scope `@brice150`), ou `npm run pack` pour une archive locale.

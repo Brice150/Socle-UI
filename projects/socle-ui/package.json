@@ -1,0 +1,44 @@
+{
+  "name": "@brice150/socle-ui",
+  "version": "1.0.0",
+  "description": "Design system Angular : composants accessibles, jetons et thèmes clair et sombre.",
+  "author": "Brice150",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Brice150/Socle-UI.git"
+  },
+  "keywords": [
+    "angular",
+    "design-system",
+    "components",
+    "accessibility"
+  ],
+  "peerDependencies": {
+    "@angular/cdk": "^21.2.0",
+    "@angular/common": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "rxjs": "^7.8.0",
+    "boxicons": "^2.1.4"
+  },
+  "peerDependenciesMeta": {
+    "boxicons": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "tslib": "^2.9.1"
+  },
+  "exports": {
+    "./styles/*.css": "./styles/*.css",
+    "./assets/*": "./assets/*"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

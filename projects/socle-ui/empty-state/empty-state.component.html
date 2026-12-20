@@ -1,0 +1,27 @@
+<div class="ui-empty">
+  @if (filtered()) {
+    <i class="bx bx-filter-alt" aria-hidden="true"></i>
+    <span class="ui-empty-label">Aucun résultat pour ces filtres</span>
+    <button type="button" class="ui-empty-action" (click)="resetEvent.emit()">
+      Réinitialiser les filtres
+    </button>
+  } @else {
+    <i class="bx {{ icon() }}" aria-hidden="true"></i>
+    <span class="ui-empty-label">{{ text() }}</span>
+    @if (actionLabel()) {
+      <button type="button" class="ui-empty-action" (click)="action.emit()">
+        {{ actionLabel() }}
+      </button>
+    }
+    @if (aiLabel()) {
+      <button
+        type="button"
+        class="ui-empty-action ai-only"
+        (click)="askAssistant()"
+      >
+        <i class="bx bxs-magic-wand" aria-hidden="true"></i>
+        {{ aiLabel() }}
+      </button>
+    }
+  }
+</div>

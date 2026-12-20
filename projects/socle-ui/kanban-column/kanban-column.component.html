@@ -1,0 +1,13 @@
+<div class="ui-card ui-card-flat column">
+  <div class="ui-card-head">
+    <h2 class="ui-section-title">
+      @if (icon(); as icon) {
+        <ui-icon-badge [icon]="icon" [color]="color()" />
+      }
+      {{ title() }}
+    </h2>
+    <span class="ui-badge ui-badge-muted">{{ count() }}</span>
+  </div>
+
+  <ng-content />
+</div>

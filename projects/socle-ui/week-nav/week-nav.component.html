@@ -1,0 +1,40 @@
+<div class="week-nav">
+  <button
+    type="button"
+    class="arrow"
+    [title]="unit() === 'mois' ? 'Mois précédent' : 'Semaine précédente'"
+    [attr.aria-label]="
+      unit() === 'mois' ? 'Mois précédent' : 'Semaine précédente'
+    "
+    [disabled]="!canPrevious()"
+    (click)="previous.emit()"
+  >
+    <i class="bx bx-chevron-left" aria-hidden="true"></i>
+  </button>
+  <button
+    type="button"
+    class="week-info"
+    [disabled]="!canReset()"
+    [title]="
+      canReset()
+        ? unit() === 'mois'
+          ? 'Revenir à ce mois-ci'
+          : 'Revenir à cette semaine'
+        : ''
+    "
+    (click)="resetWeek.emit()"
+  >
+    <span class="week-label">{{ label() }}</span>
+    <span class="week-range">{{ range() }}</span>
+  </button>
+  <button
+    type="button"
+    class="arrow"
+    [title]="unit() === 'mois' ? 'Mois suivant' : 'Semaine suivante'"
+    [attr.aria-label]="unit() === 'mois' ? 'Mois suivant' : 'Semaine suivante'"
+    [disabled]="!canNext()"
+    (click)="next.emit()"
+  >
+    <i class="bx bx-chevron-right" aria-hidden="true"></i>
+  </button>
+</div>

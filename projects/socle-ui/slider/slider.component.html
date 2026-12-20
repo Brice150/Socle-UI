@@ -1,0 +1,30 @@
+<div class="field">
+  <div class="head">
+    <label class="ui-label" [attr.for]="fieldId">{{ label() }}</label>
+    @if (showValue()) {
+      <output class="ui-num value" [attr.for]="fieldId">{{
+        valueText()
+      }}</output>
+    }
+  </div>
+  <input
+    [id]="fieldId"
+    type="range"
+    class="range"
+    [min]="min()"
+    [max]="max()"
+    [step]="step()"
+    [value]="value()"
+    [disabled]="disabled()"
+    [attr.aria-valuetext]="valueText()"
+    [style.--fill.%]="fill()"
+    (input)="handleInput($event)"
+    (blur)="handleBlur()"
+  />
+  @if (minLabel() || maxLabel()) {
+    <div class="ends ui-meta" aria-hidden="true">
+      <span>{{ minLabel() }}</span>
+      <span>{{ maxLabel() }}</span>
+    </div>
+  }
+</div>

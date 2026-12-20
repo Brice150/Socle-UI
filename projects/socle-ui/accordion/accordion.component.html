@@ -1,0 +1,32 @@
+<div class="accordion" [class.is-open]="open()">
+  <button
+    type="button"
+    class="accordion-head"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="panelId"
+    (click)="toggle()"
+  >
+    @if (icon()) {
+      <i
+        class="bx {{ icon() }} head-icon"
+        [style.color]="iconColor()"
+        aria-hidden="true"
+      ></i>
+    }
+    <span class="head-title">{{ title() }}</span>
+    @if (count() !== undefined) {
+      <span
+        class="ui-chip-count head-count"
+        [class.is-danger]="countTone() === 'danger'"
+      >
+        {{ count() }}
+      </span>
+    }
+    <i class="bx bx-chevron-down chevron" aria-hidden="true"></i>
+  </button>
+  @if (open()) {
+    <div class="accordion-body" [id]="panelId">
+      <ng-content></ng-content>
+    </div>
+  }
+</div>
