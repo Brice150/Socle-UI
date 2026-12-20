@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chips i {
+  font-size: 17px;
+}
+
+@media screen and (max-width: 767px) {
+  .chips.is-scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .chips.is-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chips.is-scroll .ui-chip {
+    flex-shrink: 0;
+  }
+}

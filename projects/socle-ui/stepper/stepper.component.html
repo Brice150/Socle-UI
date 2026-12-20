@@ -1,0 +1,47 @@
+<nav [attr.aria-label]="label()">
+  <ol class="steps" [class.is-vertical]="orientation() === 'vertical'">
+    @for (step of steps(); track $index; let i = $index) {
+      <li
+        class="step is-{{ state(i) }}"
+        [attr.aria-current]="state(i) === 'current' ? 'step' : null"
+      >
+        @if (navigable() && state(i) === 'done') {
+          <button
+            type="button"
+            class="marker-row"
+            (click)="stepSelected.emit(i)"
+          >
+            <ng-container
+              *ngTemplateOutlet="content; context: { $implicit: step, i }"
+            />
+          </button>
+        } @else {
+          <div class="marker-row">
+            <ng-container
+              *ngTemplateOutlet="content; context: { $implicit: step, i }"
+            />
+          </div>
+        }
+      </li>
+    }
+  </ol>
+</nav>
+
+<ng-template #content let-step let-i="i">
+  <span class="marker" aria-hidden="true">
+    @if (state(i) === 'done') {
+      <i class="bx bx-check"></i>
+    } @else {
+      {{ i + 1 }}
+    }
+  </span>
+  <span class="text">
+    <span class="step-label">{{ step.label }}</span>
+    @if (step.hint) {
+      <span class="ui-meta">{{ step.hint }}</span>
+    }
+    @if (state(i) === 'done') {
+      <span class="visually-hidden">(terminée)</span>
+    }
+  </span>
+</ng-template>

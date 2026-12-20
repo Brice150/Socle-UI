@@ -1,0 +1,15 @@
+:host.is-block {
+  display: flex;
+  width: 100%;
+}
+
+:host.is-loading {
+  cursor: progress;
+}
+
+.spinner {
+  --ui-spinner-size: 1.1em;
+  --ui-spinner-stroke: 2px;
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+}

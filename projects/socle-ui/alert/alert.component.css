@@ -1,0 +1,64 @@
+:host {
+  display: block;
+}
+
+.alert {
+  --tone: var(--accent);
+  --tone-soft: var(--accent-soft);
+  --tone-strong: var(--accent-strong);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  border-left: 4px solid var(--tone);
+  border-radius: var(--radius-control);
+  background-color: var(--tone-soft);
+  color: var(--text);
+}
+
+.is-success {
+  --tone: var(--success);
+  --tone-soft: var(--success-soft);
+  --tone-strong: var(--success-strong);
+}
+
+.is-warning {
+  --tone: var(--warning);
+  --tone-soft: var(--warning-soft);
+  --tone-strong: var(--warning-strong);
+}
+
+.is-danger {
+  --tone: var(--danger);
+  --tone-soft: var(--danger-soft);
+  --tone-strong: var(--danger-strong);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 20px;
+  color: var(--tone-strong);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 2px;
+  font-weight: 700;
+  color: var(--tone-strong);
+}
+
+.text {
+  font-size: var(--font-size-body);
+  line-height: 1.45;
+}
+
+.close {
+  flex-shrink: 0;
+  margin: -6px -6px -6px 0;
+}

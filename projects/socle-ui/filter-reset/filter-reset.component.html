@@ -1,0 +1,15 @@
+@if (count() > 0) {
+  <button
+    type="button"
+    class="ui-btn ui-btn-ghost ui-btn-sm filter-reset"
+    [title]="label()"
+    [attr.aria-label]="label()"
+    (click)="cleared.emit()"
+  >
+    <i class="bx bx-reset" aria-hidden="true"></i>
+    <span class="filter-reset-text">Réinitialiser</span>{{ ' ' }}
+    <span class="filter-reset-count ui-num" aria-hidden="true">{{
+      count()
+    }}</span>
+  </button>
+}

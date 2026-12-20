@@ -1,0 +1,38 @@
+<div
+  class="ring"
+  [style.width.px]="size()"
+  [style.height.px]="size()"
+  role="progressbar"
+  [attr.aria-valuenow]="percent()"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  [attr.aria-label]="label()"
+>
+  <svg [attr.width]="size()" [attr.height]="size()">
+    <circle
+      [attr.cx]="center()"
+      [attr.cy]="center()"
+      [attr.r]="radius()"
+      fill="none"
+      [attr.stroke-width]="thickness()"
+      class="track"
+    ></circle>
+    <circle
+      [attr.cx]="center()"
+      [attr.cy]="center()"
+      [attr.r]="radius()"
+      fill="none"
+      [attr.stroke-width]="thickness()"
+      stroke-linecap="round"
+      [attr.stroke]="toneColor()"
+      [attr.stroke-dasharray]="circumference()"
+      [attr.stroke-dashoffset]="offset()"
+      [style.--ring-circumference]="circumference()"
+      [attr.transform]="'rotate(-90 ' + center() + ' ' + center() + ')'"
+      class="value"
+    ></circle>
+  </svg>
+  <div class="center">
+    <ng-content></ng-content>
+  </div>
+</div>

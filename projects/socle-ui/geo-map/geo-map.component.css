@@ -1,0 +1,141 @@
+:host {
+  display: block;
+}
+
+.map {
+  position: relative;
+  width: 100%;
+  max-height: min(65vh, 560px);
+  border-radius: var(--radius-card-compact);
+  background-color: var(--surface-muted);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.map.is-zoomable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.map.is-zoomable:active {
+  cursor: grabbing;
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map:fullscreen,
+.map.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  aspect-ratio: auto !important;
+  border-radius: 0;
+  background-color: var(--surface);
+}
+
+.shape {
+  fill: var(--geo-fill);
+  stroke: var(--border-strong);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+  transition:
+    fill 0.18s ease,
+    stroke 0.18s ease;
+}
+
+.shape:focus,
+.point:focus {
+  outline: none;
+}
+
+.shape[data-geo-title]:hover,
+.shape.is-clickable:focus-visible {
+  fill: hsl(
+    from var(--geo-fill) h min(calc(s * 1.4), 100) calc(l * 0.86) / alpha
+  );
+  stroke: var(--text-muted);
+  outline: none;
+}
+
+.shape.is-clickable {
+  cursor: pointer;
+}
+
+.shape.is-focused {
+  stroke: var(--text-muted);
+  stroke-width: 1.2;
+}
+
+.point {
+  fill: var(--geo-fill);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.18s ease,
+    fill 0.18s ease;
+}
+
+.point.is-clickable {
+  cursor: pointer;
+}
+
+.point:hover,
+.point:focus-visible {
+  outline: none;
+  transform: scale(1.45);
+  fill: hsl(
+    from var(--geo-fill) h min(calc(s * 1.4), 100) calc(l * 0.86) / alpha
+  );
+}
+
+.map-tip {
+  position: absolute;
+  z-index: 2;
+  padding: 5px 9px;
+  border-radius: var(--radius-control);
+  background-color: var(--text);
+  color: var(--surface);
+  width: max-content;
+  max-width: 200px;
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-meta);
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 14px));
+  animation: map-tip-in 0.15s ease;
+}
+
+.map-tip-line {
+  display: block;
+}
+
+.map-tip-line:first-child {
+  font-weight: 600;
+}
+
+@keyframes map-tip-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 8px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shape,
+  .point {
+    transition: none;
+  }
+
+  .map-tip {
+    animation: none;
+  }
+}

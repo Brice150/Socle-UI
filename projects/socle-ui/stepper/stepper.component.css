@@ -1,0 +1,124 @@
+:host {
+  display: block;
+}
+
+.steps {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 40px;
+  right: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--border);
+}
+
+.step.is-done:not(:last-child)::after {
+  background-color: var(--accent);
+}
+
+.marker-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.marker-row {
+  cursor: pointer;
+  border-radius: var(--radius-control);
+}
+
+button.marker-row:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 4px;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background-color: var(--surface);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: var(--font-size-meta);
+}
+
+.is-current .marker {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.is-done .marker {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 18px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.step-label {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.is-current .step-label,
+.is-done .step-label {
+  color: var(--text);
+}
+
+.steps.is-vertical {
+  flex-direction: column;
+  gap: 20px;
+}
+
+.is-vertical .marker-row {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.is-vertical .step:not(:last-child)::after {
+  top: 40px;
+  bottom: -14px;
+  left: 15px;
+  right: auto;
+  width: 2px;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .steps:not(.is-vertical) .ui-meta {
+    display: none;
+  }
+}

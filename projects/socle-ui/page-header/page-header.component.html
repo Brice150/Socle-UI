@@ -1,0 +1,11 @@
+<header class="page-header">
+  <div class="titles">
+    <h1 class="ui-title" [attr.title]="tooltip()">{{ display() }}</h1>
+    @if (subtitle()) {
+      <span class="ui-meta">{{ subtitle() }}</span>
+    }
+  </div>
+  <div class="actions">
+    <ng-content></ng-content>
+  </div>
+</header>

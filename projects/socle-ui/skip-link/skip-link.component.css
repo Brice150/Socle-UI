@@ -1,0 +1,19 @@
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  background-color: var(--accent);
+  color: var(--text-on-accent);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 16px));
+}
+
+.skip:focus {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+  transform: none;
+}

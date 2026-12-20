@@ -1,0 +1,124 @@
+:host {
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-meta);
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.lead {
+  flex-shrink: 0;
+  font-size: 16px;
+  color: var(--text-subtle);
+}
+
+.title {
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+.title.wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  flex-shrink: 0;
+  color: var(--text-subtle);
+}
+
+.indicator {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 16px;
+  color: var(--success);
+}
+
+.spinner {
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: trace-spin 0.8s linear infinite;
+}
+
+:host([data-status='pending']) .title,
+:host([data-status='cancelled']) .title {
+  color: var(--text-muted);
+}
+
+:host([data-status='pending']) .indicator,
+:host([data-status='cancelled']) .indicator {
+  color: var(--text-subtle);
+}
+
+:host([data-status='cancelled']) .title {
+  text-decoration: line-through;
+  text-decoration-thickness: var(--strike-thickness);
+}
+
+:host([data-status='error']) .indicator,
+:host([data-status='error']) .lead {
+  color: var(--danger);
+}
+
+/* Le texte prend la nuance foncée : --danger seul passe sous 4,5:1. */
+:host([data-status='error']) .title {
+  color: var(--danger-strong);
+}
+
+:host([data-status='running']) .lead {
+  color: var(--accent);
+}
+
+:host([data-status='running']) .title {
+  color: transparent;
+  background: linear-gradient(
+      90deg,
+      var(--text-muted) 0%,
+      var(--text-muted) 40%,
+      var(--text) 50%,
+      var(--text-muted) 60%,
+      var(--text-muted) 100%
+    )
+    0 0 / 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: trace-shimmer 1.8s linear infinite;
+}
+
+@keyframes trace-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes trace-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([data-status='running']) .title {
+    animation: none;
+    color: var(--text-muted);
+    background: none;
+  }
+
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

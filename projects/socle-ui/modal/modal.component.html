@@ -1,0 +1,72 @@
+@if (open()) {
+  <button
+    type="button"
+    class="backdrop"
+    aria-label="Fermer la fenêtre"
+    [style.z-index]="layer()"
+    (click)="close()"
+  ></button>
+  <div
+    class="modal"
+    [style.z-index]="layer() + 1"
+    [class.is-medium]="size() === 'medium'"
+    [class.is-large]="size() === 'large'"
+    [class.is-full]="size() === 'full'"
+    [style.--ui-modal-width]="width()"
+    [class.is-landscape]="landscape()"
+    [class.is-compact]="compact()"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="titleId"
+    cdkTrapFocus
+    [cdkTrapFocusAutoCapture]="true"
+    (keydown.escape)="close()"
+    #sheet
+  >
+    @if (!autoFocus()) {
+      <!-- Ancre de focus invisible : le piège capte le focus (Échap, retour
+           du focus à la fermeture) sans sélectionner le premier champ. -->
+      <span class="focus-anchor" tabindex="-1" cdkFocusInitial></span>
+    }
+    <div
+      class="sheet-handle"
+      [uiSheetSwipe]="sheet"
+      sheetSwipeMedia="(max-width: 700px)"
+      (sheetDismiss)="close()"
+    >
+      <span class="ui-sheet-grip" aria-hidden="true"></span>
+      <header class="modal-head">
+        <div class="titles">
+          <span class="modal-title" [id]="titleId">{{ title() }}</span>
+          @if (subtitle()) {
+            <span class="ui-meta">{{ subtitle() }}</span>
+          }
+        </div>
+        <ng-content select="[modalActions]"></ng-content>
+        <button
+          type="button"
+          class="ui-btn ui-btn-ghost ui-btn-icon sheet-close"
+          (click)="close()"
+          aria-label="Fermer la fenêtre"
+        >
+          <i class="bx bx-x" aria-hidden="true"></i>
+        </button>
+      </header>
+    </div>
+
+    @if (landscape()) {
+      <span class="rotate-hint">
+        <i class="bx bx-mobile-landscape" aria-hidden="true"></i>
+        <span>Tournez votre téléphone pour lire le graphe plus au large</span>
+      </span>
+    }
+
+    <div class="modal-body">
+      <ng-content></ng-content>
+    </div>
+
+    <footer class="modal-foot">
+      <ng-content select="[modalFooter]"></ng-content>
+    </footer>
+  </div>
+}

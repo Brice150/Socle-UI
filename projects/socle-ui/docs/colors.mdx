@@ -1,0 +1,66 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+
+<Meta title="Fondations/Couleurs" />
+
+# Couleurs
+
+Chaque jeton change avec le thème : basculez **Thème** dans la barre
+d'outils pour voir les deux versions.
+
+<ColorPalette>
+  <ColorItem
+    title="Marque"
+    subtitle="Redéfinie par chaque application"
+    colors={{
+      '--primary': 'var(--primary)',
+      '--secondary': 'var(--secondary)',
+      '--accent': 'var(--accent)',
+      '--accent-soft': 'var(--accent-soft)',
+      '--accent-strong': 'var(--accent-strong)',
+    }}
+  />
+  <ColorItem
+    title="Surfaces"
+    subtitle="Fonds de page, cartes, pistes"
+    colors={{
+      '--surface-sunken': 'var(--surface-sunken)',
+      '--surface': 'var(--surface)',
+      '--surface-muted': 'var(--surface-muted)',
+      '--surface-track': 'var(--surface-track)',
+    }}
+  />
+  <ColorItem
+    title="Textes et bordures"
+    colors={{
+      '--text': 'var(--text)',
+      '--text-muted': 'var(--text-muted)',
+      '--text-subtle': 'var(--text-subtle)',
+      '--border': 'var(--border)',
+      '--border-strong': 'var(--border-strong)',
+    }}
+  />
+  <ColorItem
+    title="Succès"
+    colors={{
+      '--success': 'var(--success)',
+      '--success-soft': 'var(--success-soft)',
+      '--success-strong': 'var(--success-strong)',
+    }}
+  />
+  <ColorItem
+    title="Avertissement"
+    colors={{
+      '--warning': 'var(--warning)',
+      '--warning-soft': 'var(--warning-soft)',
+      '--warning-strong': 'var(--warning-strong)',
+    }}
+  />
+  <ColorItem
+    title="Danger"
+    colors={{
+      '--danger': 'var(--danger)',
+      '--danger-soft': 'var(--danger-soft)',
+      '--danger-strong': 'var(--danger-strong)',
+    }}
+  />
+</ColorPalette>

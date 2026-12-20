@@ -1,0 +1,41 @@
+:host {
+  display: flex;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+nav {
+  min-width: 0;
+}
+
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+}
+
+a,
+.is-current {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a {
+  color: var(--text-muted);
+  transition: color var(--motion-fast, 0.18s) ease;
+}

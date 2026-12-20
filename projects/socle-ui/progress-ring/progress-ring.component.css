@@ -1,0 +1,42 @@
+:host {
+  display: inline-flex;
+}
+
+.ring {
+  position: relative;
+  display: inline-flex;
+}
+
+.track {
+  stroke: var(--surface-track);
+}
+
+.value {
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: ring-fill 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: var(--ring-circumference);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .value {
+    animation: none;
+  }
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}

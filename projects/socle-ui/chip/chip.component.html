@@ -1,0 +1,50 @@
+<span
+  class="ui-chip chip"
+  [class.is-active]="selected()"
+  [class.is-static]="!selectable()"
+  [class.is-disabled]="disabled()"
+>
+  @if (selectable()) {
+    <button
+      type="button"
+      class="chip-main"
+      [attr.aria-pressed]="selected()"
+      [disabled]="disabled()"
+      (click)="toggle()"
+      (keydown)="handleKeydown($event)"
+    >
+      <ng-container [ngTemplateOutlet]="content" />
+    </button>
+  } @else {
+    <span class="chip-main"><ng-container [ngTemplateOutlet]="content" /></span>
+  }
+  @if (removable()) {
+    <button
+      type="button"
+      class="chip-remove"
+      [attr.aria-label]="'Retirer ' + label()"
+      [title]="'Retirer ' + label()"
+      [disabled]="disabled()"
+      (click)="remove()"
+      (keydown)="handleKeydown($event)"
+    >
+      <i class="bx bx-x" aria-hidden="true"></i>
+    </button>
+  }
+</span>
+
+<ng-template #content>
+  @if (icon()) {
+    <i
+      class="bx {{ icon() }}"
+      [style.color]="selected() ? null : (color() ?? null)"
+      aria-hidden="true"
+    ></i>
+  } @else if (color()) {
+    <span class="ui-dot" [style.background-color]="color()"></span>
+  }
+  <span>{{ label() }}</span>
+  @if (count() !== undefined) {
+    <span class="ui-chip-count">{{ count() }}</span>
+  }
+</ng-template>

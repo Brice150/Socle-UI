@@ -1,0 +1,201 @@
+<div class="chart">
+  @if (yTitle()) {
+    <span class="axis-title axis-y">{{ yTitle() }}</span>
+  }
+
+  @if (scale()) {
+    <div class="gutter" [style.height]="plotHeight()" aria-hidden="true">
+      @for (line of scaleLines(); track line.ratio) {
+        <span class="ui-meta grid-label">{{ line.label }}</span>
+      }
+    </div>
+  }
+
+  <div class="viewport">
+    <div class="canvas">
+      <div #plot class="plot" [style.height]="plotHeight()">
+        @if (bandRects().length) {
+          <div class="bands" aria-hidden="true">
+            @for (band of bandRects(); track band.label) {
+              <span
+                class="band"
+                [style.bottom.%]="band.bottom"
+                [style.height.%]="band.height"
+                [style.border-top-color]="band.color"
+              >
+                <span
+                  class="band-fill"
+                  [style.background-color]="band.color"
+                ></span>
+                @if (band.label && band.height > 14) {
+                  <span class="band-label" [style.color]="band.color">
+                    {{ band.label }}
+                  </span>
+                }
+              </span>
+            }
+          </div>
+        }
+
+        @if (markLines().length) {
+          <div class="marks" aria-hidden="true">
+            @for (mark of markLines(); track mark.label) {
+              <span
+                class="mark"
+                [style.left.%]="mark.left"
+                [style.color]="mark.color"
+                [title]="mark.label"
+              >
+                <span
+                  class="mark-line"
+                  [style.background-color]="mark.color"
+                ></span>
+                <span class="mark-label">{{ mark.label }}</span>
+              </span>
+            }
+          </div>
+        }
+
+        @if (scale()) {
+          <div class="grid" aria-hidden="true">
+            @for (line of scaleLines(); track line.ratio) {
+              <div class="grid-line"></div>
+            }
+          </div>
+        }
+
+        <div class="bars" [class.is-timed]="timed()">
+          @for (bar of bars(); track bar.index) {
+            <button
+              type="button"
+              class="column"
+              [attr.aria-label]="columnLabel(bar)"
+              [class.is-active]="active() === bar.index"
+              [style.left.%]="bar.left"
+              [style.width.%]="bar.width"
+              (mouseenter)="highlight(bar.index)"
+              (mouseleave)="clearHighlight()"
+              (focus)="highlight(bar.index)"
+              (blur)="clearHighlight()"
+            >
+              <span
+                class="bar"
+                [class.is-hollow]="!hasBars()"
+                [class.is-stacked]="stacked()"
+                [class.is-strong]="bar.strong || active() === bar.index"
+                [style.--bar-index]="bar.index"
+                [style.height.%]="hasBars() ? bar.ratio * 100 : 100"
+                [style.background-color]="
+                  hasBars() && !stacked() && bar.ratio > 0 ? toneColor() : null
+                "
+              >
+                @for (segment of bar.segments; track segment.label) {
+                  <span
+                    class="segment"
+                    [class.is-muted]="
+                      activeSegment() !== null &&
+                      activeSegment() !== segment.label
+                    "
+                    [style.height.%]="segment.share * 100"
+                    [style.background-color]="segment.color"
+                    (mouseenter)="highlightSegment(segment.label)"
+                    (mouseleave)="clearSegment()"
+                  ></span>
+                }
+              </span>
+
+              @if (active() === bar.index) {
+                <span class="tip" [style.left.%]="bar.tipLeft">
+                  <span class="tip-head">{{ bar.label }}</span>
+                  @if (activeRow(bar); as row) {
+                    <span class="tip-row is-active">
+                      <span
+                        class="tip-dot"
+                        [style.background-color]="row.color"
+                      ></span>
+                      <span class="tip-key">{{ row.label }}</span>
+                      <span class="ui-num tip-value">
+                        {{ format(row.value) }}
+                      </span>
+                    </span>
+                  }
+                  @if (hasBars()) {
+                    <span class="tip-row" [class.is-total]="!!activeRow(bar)">
+                      <span class="tip-key">Total</span>
+                      <span class="ui-num tip-value">
+                        {{ format(bar.value) }}
+                      </span>
+                    </span>
+                  }
+                  @for (point of bar.points; track point.label) {
+                    <span class="tip-row">
+                      <span
+                        class="tip-dot"
+                        [style.background-color]="point.color"
+                      ></span>
+                      <span class="tip-key">{{ point.label }}</span>
+                      <span class="ui-num tip-value">
+                        {{ format(point.value) }}
+                      </span>
+                    </span>
+                  }
+                </span>
+              }
+            </button>
+          }
+        </div>
+
+        @if (linePaths().length) {
+          <svg
+            class="lines"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            @for (path of linePaths(); track path.label) {
+              <polyline
+                [attr.points]="path.points"
+                [attr.stroke]="path.color"
+                vector-effect="non-scaling-stroke"
+              ></polyline>
+            }
+          </svg>
+
+          @if (current(); as bar) {
+            @if (active() !== null) {
+              <div class="markers" aria-hidden="true">
+                @for (point of bar.points; track point.label) {
+                  <span
+                    class="marker"
+                    [style.left.%]="bar.x"
+                    [style.bottom.%]="point.offset"
+                    [style.background-color]="point.color"
+                  ></span>
+                }
+              </div>
+            }
+          }
+        }
+      </div>
+
+      @if (axisLabels().length) {
+        <div class="labels">
+          @for (tick of axisLabels(); track tick.index) {
+            <span
+              class="ui-meta tick"
+              [class.is-active]="active() === tick.index"
+              [class.is-start]="tick.anchor === 'start'"
+              [class.is-end]="tick.anchor === 'end'"
+              [style.left.%]="tick.left"
+              >{{ tick.label }}</span
+            >
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+@if (xTitle()) {
+  <span class="axis-title axis-x">{{ xTitle() }}</span>
+}

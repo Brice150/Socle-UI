@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  width: var(--ui-control-width, auto);
+  max-width: 100%;
+}
+
+.trigger {
+  cursor: pointer;
+  user-select: none;
+}
+
+.trigger:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+
+.trigger.is-open {
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+
+.trigger.is-disabled {
+  cursor: not-allowed;
+}
+
+.value {
+  flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: var(--font-size-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.value.is-placeholder {
+  font-family: var(--font-sans);
+  color: var(--text-subtle);
+}
+
+.chevron {
+  transition: transform 0.2s ease;
+}
+
+.trigger.is-open .chevron {
+  transform: rotate(180deg);
+}

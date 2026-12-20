@@ -1,0 +1,80 @@
+@if (header()) {
+  <div class="header">
+    <div class="titles">
+      <ui-skeleton width="210px" height="30px" />
+      <ui-skeleton width="150px" height="12px" />
+    </div>
+    <ui-skeleton class="action" width="132px" height="38px" />
+  </div>
+}
+
+@if (showFilters()) {
+  <div class="filters">
+    <ui-skeleton width="88px" height="32px" shape="pill" />
+    <ui-skeleton width="104px" height="32px" shape="pill" />
+    <ui-skeleton width="76px" height="32px" shape="pill" />
+  </div>
+}
+
+@if (statCount().length) {
+  <div class="ui-kpi-grid">
+    @for (index of statCount(); track index) {
+      <ui-skeleton-card variant="stat" />
+    }
+  </div>
+}
+
+@switch (layout()) {
+  @case ('overview') {
+    <div class="grid">
+      <ui-skeleton-card class="wide" variant="calendar" />
+      @for (index of cardCount(); track index) {
+        <ui-skeleton-card
+          [variant]="index % 3 === 1 ? 'list' : 'tile'"
+          [rows]="3"
+        />
+      }
+    </div>
+  }
+
+  @case ('analytics') {
+    <div class="split">
+      <ui-skeleton-card variant="donut" />
+      <ui-skeleton-card variant="chart" />
+    </div>
+    <ui-skeleton-card variant="list" [rows]="6" />
+  }
+
+  @case ('list') {
+    <ui-skeleton-card variant="list" [rows]="8" />
+  }
+
+  @case ('detail') {
+    <div class="split detail">
+      <ui-skeleton-card variant="text" [rows]="5" />
+      <ui-skeleton-card variant="list" [rows]="5" />
+    </div>
+  }
+
+  @case ('calendar') {
+    <div class="split calendar">
+      <ui-skeleton-card variant="calendar" />
+      <ui-skeleton-card variant="list" [rows]="5" />
+    </div>
+  }
+
+  @case ('form') {
+    <div class="split">
+      <ui-skeleton-card variant="form" [rows]="4" />
+      <ui-skeleton-card variant="chart" [height]="220" />
+    </div>
+  }
+
+  @default {
+    <div class="grid">
+      @for (index of cardCount(); track index) {
+        <ui-skeleton-card [variant]="layout() === 'media' ? 'media' : 'tile'" />
+      }
+    </div>
+  }
+}

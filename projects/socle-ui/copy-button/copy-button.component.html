@@ -1,0 +1,22 @@
+<button
+  type="button"
+  [class]="buttonClass()"
+  [class.ui-btn-icon]="iconOnly()"
+  [attr.aria-label]="iconOnly() ? label() : null"
+  [attr.title]="iconOnly() ? label() : null"
+  [disabled]="disabled() || !value()"
+  (click)="copy()"
+>
+  <i
+    class="bx"
+    [class.bx-copy]="!done()"
+    [class.bx-check]="done()"
+    aria-hidden="true"
+  ></i>
+  @if (!iconOnly()) {
+    <span>{{ done() ? copiedLabel() : label() }}</span>
+  }
+</button>
+<span class="visually-hidden" aria-live="polite">{{
+  done() ? copiedLabel() : failed() ? 'Copie impossible' : ''
+}}</span>

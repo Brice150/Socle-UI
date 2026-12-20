@@ -1,0 +1,64 @@
+@if (open()) {
+  <button
+    type="button"
+    class="backdrop"
+    aria-label="Fermer le panneau"
+    [style.z-index]="layer()"
+    (click)="requestClose()"
+  ></button>
+  <aside
+    class="panel"
+    [class.is-small]="size() === 'small'"
+    [class.is-large]="size() === 'large'"
+    [class.is-full]="size() === 'full'"
+    [class.is-left]="side() === 'left'"
+    [style.--ui-side-panel-width]="width()"
+    [style.z-index]="layer() + 1"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="titleId"
+    cdkTrapFocus
+    [cdkTrapFocusAutoCapture]="true"
+    (keydown.escape)="requestClose()"
+    #sheet
+  >
+    @if (!autoFocus()) {
+      <!-- Ancre de focus invisible : le piège capte le focus (Échap, retour
+           du focus à la fermeture) sans sélectionner le premier champ. -->
+      <span class="focus-anchor" tabindex="-1" cdkFocusInitial></span>
+    }
+    <div
+      class="sheet-handle"
+      [uiSheetSwipe]="sheet"
+      sheetSwipeMedia="(max-width: 600px)"
+      (sheetDismiss)="requestClose()"
+    >
+      <span class="ui-sheet-grip" aria-hidden="true"></span>
+      <header class="panel-head">
+        <div class="titles">
+          <span class="ui-eyebrow">{{ eyebrow() }}</span>
+          <span class="panel-title" [id]="titleId">{{ title() }}</span>
+          @if (subtitle()) {
+            <span class="ui-meta">{{ subtitle() }}</span>
+          }
+        </div>
+        <button
+          type="button"
+          class="ui-btn ui-btn-ghost ui-btn-icon sheet-close"
+          (click)="requestClose()"
+          aria-label="Fermer le panneau"
+        >
+          <i class="bx bx-x" aria-hidden="true"></i>
+        </button>
+      </header>
+    </div>
+
+    <div class="panel-body">
+      <ng-content></ng-content>
+    </div>
+
+    <footer class="panel-foot">
+      <ng-content select="[panelFooter]"></ng-content>
+    </footer>
+  </aside>
+}

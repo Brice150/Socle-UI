@@ -1,0 +1,13 @@
+@if (icon(); as icon) {
+  <i class="bx {{ icon }} lead" aria-hidden="true"></i>
+}
+<span class="title" [class.wrap]="wrap()"><ng-content /></span>
+@if (description(); as description) {
+  <span class="description">{{ description }}</span>
+}
+@if (status() === 'running') {
+  <span class="spinner" aria-hidden="true"></span>
+} @else {
+  <i class="bx {{ statusIcon() }} indicator" aria-hidden="true"></i>
+}
+<span class="visually-hidden">({{ statusLabel() }})</span>

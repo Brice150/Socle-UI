@@ -1,0 +1,74 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.is-sticky {
+  max-height: var(--ui-table-max-height, 60dvh);
+  overflow-y: auto;
+}
+
+.is-sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--surface);
+}
+
+.is-dense {
+  --ui-table-cell-padding: 4px 8px;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sort i {
+  font-size: 15px;
+  opacity: 0.5;
+}
+
+.sort.is-active {
+  color: var(--text);
+}
+
+.sort.is-active i {
+  opacity: 1;
+}
+
+.is-numeric .sort {
+  flex-direction: row-reverse;
+}
+
+.select-cell {
+  width: 1%;
+}
+
+tr.is-selected > * {
+  background-color: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+tr.is-clickable {
+  cursor: pointer;
+}
+
+tr.is-clickable:hover > * {
+  background-color: var(--surface-muted);
+}
+
+tr.is-clickable:focus-visible {
+  outline: var(--focus-outline, 2px solid var(--accent));
+  outline-offset: -2px;
+}

@@ -1,0 +1,116 @@
+@if (rows().length) {
+  <div class="ui-table-wrap" [class.is-sticky]="stickyHeader()">
+    <table class="ui-table" [class.is-dense]="dense()">
+      <caption [class.visually-hidden]="!showCaption()">
+        {{
+          caption()
+        }}
+      </caption>
+      <thead>
+        <tr>
+          @if (selectable()) {
+            <th scope="col" class="select-cell">
+              <input
+                type="checkbox"
+                class="ui-check"
+                aria-label="Tout sélectionner"
+                [checked]="allSelected()"
+                [indeterminate]="someSelected()"
+                (change)="toggleAll()"
+              />
+            </th>
+          }
+          @for (column of columns(); track column.key) {
+            <th
+              scope="col"
+              [class.is-numeric]="column.numeric"
+              [style.width]="column.width ?? null"
+              [attr.aria-sort]="ariaSort(column)"
+            >
+              @if (column.sortable) {
+                <button
+                  type="button"
+                  class="sort"
+                  [class.is-active]="sort()?.key === column.key"
+                  (click)="toggleSort(column)"
+                >
+                  {{ column.label }}
+                  <i
+                    class="bx"
+                    [class.bx-sort-alt-2]="sort()?.key !== column.key"
+                    [class.bx-sort-up]="
+                      sort()?.key === column.key && sort()?.direction === 'asc'
+                    "
+                    [class.bx-sort-down]="
+                      sort()?.key === column.key && sort()?.direction === 'desc'
+                    "
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              } @else {
+                {{ column.label }}
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of sortedRows(); track track($index, row)) {
+          <tr
+            [class.is-selected]="selectable() && isSelected(row)"
+            [class.is-clickable]="clickable()"
+            [attr.tabindex]="clickable() ? 0 : null"
+            (click)="activate(row, $event)"
+            (keydown.enter)="activate(row, $event)"
+          >
+            @if (selectable()) {
+              <td class="select-cell">
+                <input
+                  type="checkbox"
+                  class="ui-check"
+                  aria-label="Sélectionner la ligne"
+                  [checked]="isSelected(row)"
+                  (change)="toggleRow(row)"
+                />
+              </td>
+            }
+            @for (column of columns(); track column.key; let first = $first) {
+              @if (first) {
+                <th scope="row" [class.is-numeric]="column.numeric">
+                  <ng-container
+                    [ngTemplateOutlet]="cellTemplate"
+                    [ngTemplateOutletContext]="{ row, column }"
+                  />
+                </th>
+              } @else {
+                <td [class.is-numeric]="column.numeric">
+                  <ng-container
+                    [ngTemplateOutlet]="cellTemplate"
+                    [ngTemplateOutletContext]="{ row, column }"
+                  />
+                </td>
+              }
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <p class="ui-meta">{{ emptyText() }}</p>
+}
+
+<ng-template #cellTemplate let-row="row" let-column="column">
+  @if (cell(); as custom) {
+    <ng-container
+      [ngTemplateOutlet]="custom"
+      [ngTemplateOutletContext]="{
+        $implicit: row,
+        column,
+        value: value(row, column),
+      }"
+    />
+  } @else {
+    {{ value(row, column) }}
+  }
+</ng-template>

@@ -1,0 +1,6 @@
+@if (loading()) {
+  <span class="ui-spinner spinner" aria-hidden="true"></span>
+} @else if (showIcon()) {
+  <i class="bx {{ icon() }}" aria-hidden="true"></i>
+}
+<ng-content />

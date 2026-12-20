@@ -1,0 +1,97 @@
+@let data = activity();
+<div class="ui-card heatmap-card">
+  <div class="ui-card-head">
+    <h2 class="ui-section-title">
+      <span class="ui-icon-badge ui-icon-badge-sm">
+        <i class="bx bxs-calendar-check" aria-hidden="true"></i>
+      </span>
+      Jours actifs en {{ data.year }}
+    </h2>
+  </div>
+
+  <div class="figures">
+    <div class="figure">
+      <span class="ui-num figure-value">{{ data.activeDays }}</span>
+      <span class="ui-meta">jours actifs</span>
+    </div>
+    <div class="figure">
+      <span class="ui-num figure-value">
+        <i class="bx bxs-flame" aria-hidden="true"></i>
+        {{ data.currentStreak }}
+      </span>
+      <span class="ui-meta">
+        jour{{ data.currentStreak > 1 ? 's' : '' }} d’affilée ·
+        {{ streakHint() }}
+      </span>
+    </div>
+    <div class="figure">
+      <span class="ui-num figure-value">{{ data.total }}</span>
+      <span class="ui-meta">
+        actions
+        @if (data.busiest) {
+          · record le {{ data.busiest.label }} ({{ data.busiest.count }})
+        }
+      </span>
+    </div>
+  </div>
+
+  <div class="scroller" #scroller>
+    <div
+      class="grid"
+      role="img"
+      [attr.aria-label]="data.activeDays + ' jours actifs en ' + data.year"
+      [style.--weeks]="data.weeks.length"
+    >
+      <span class="month-row" aria-hidden="true">
+        @for (month of data.months; track month.column) {
+          <span class="month" [style.grid-column]="month.column + 2">
+            {{ month.label }}
+          </span>
+        }
+      </span>
+      <span class="weekdays" aria-hidden="true">
+        @for (day of weekdays; track $index) {
+          <span>{{ day }}</span>
+        }
+      </span>
+      @for (week of data.weeks; track $index) {
+        <span class="week">
+          @for (day of week; track $index) {
+            @if (day) {
+              <span
+                class="cell level-{{ day.level }}"
+                [class.future]="day.future"
+                [title]="day.label"
+              ></span>
+            } @else {
+              <span class="cell empty"></span>
+            }
+          }
+        </span>
+      }
+    </div>
+  </div>
+
+  <div class="foot">
+    @if (data.bySource.length) {
+      <ul class="sources">
+        @for (source of data.bySource; track source.key) {
+          <li class="ui-meta source">
+            <i class="bx {{ source.icon }}" aria-hidden="true"></i>
+            <span class="ui-num">{{ source.count }}</span>
+            {{ source.label }}
+          </li>
+        }
+      </ul>
+    } @else {
+      <span class="ui-meta">{{ emptyText() }}</span>
+    }
+    <span class="legend ui-meta" aria-hidden="true">
+      Moins
+      @for (level of levels; track level) {
+        <span class="cell level-{{ level }}"></span>
+      }
+      Plus
+    </span>
+  </div>
+</div>

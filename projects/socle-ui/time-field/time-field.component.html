@@ -1,0 +1,147 @@
+<div class="ui-field">
+  @if (label()) {
+    <span class="ui-label">{{ label() }}</span>
+  }
+
+  <div
+    #trigger
+    class="ui-control trigger"
+    cdkOverlayOrigin
+    #origin="cdkOverlayOrigin"
+    role="combobox"
+    aria-haspopup="dialog"
+    tabindex="0"
+    [class.is-open]="open()"
+    [class.is-invalid]="error()"
+    [class.is-disabled]="disabled()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="panelId"
+    [attr.aria-label]="label()"
+    (click)="toggle()"
+    (keydown.enter)="toggle()"
+    (keydown.space)="toggle()"
+    (keydown.escape)="close()"
+  >
+    <i class="bx {{ icon() }} ui-control-icon" aria-hidden="true"></i>
+    @if (value()) {
+      <span class="value">{{ value() }}</span>
+    } @else {
+      <span class="value is-placeholder">{{ placeholder() }}</span>
+    }
+    <i
+      class="bx bx-chevron-down ui-control-icon chevron"
+      aria-hidden="true"
+    ></i>
+  </div>
+
+  @if (error()) {
+    <span class="ui-error">
+      <i class="bx bx-error-circle" aria-hidden="true"></i>
+      <span>{{ error() }}</span>
+    </span>
+  } @else if (hint()) {
+    <span class="ui-hint">
+      <i class="bx bx-info-circle" aria-hidden="true"></i>
+      <span>{{ hint() }}</span>
+    </span>
+  }
+</div>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayOffsetY]="6"
+  (overlayOutsideClick)="close()"
+  (detach)="close()"
+>
+  <div
+    class="ui-time-panel"
+    role="dialog"
+    [class.has-seconds]="withSeconds()"
+    [id]="panelId"
+    (keydown.escape)="close()"
+  >
+    <div class="time-columns">
+      <div class="time-column">
+        <span class="time-column-head">Heures</span>
+        <div #hourList class="time-list" role="listbox" aria-label="Heures">
+          @for (hour of hours; track hour) {
+            <button
+              type="button"
+              class="time-option"
+              role="option"
+              [class.is-selected]="hour === selectedHour()"
+              [attr.aria-selected]="hour === selectedHour()"
+              (click)="pickHour(hour)"
+            >
+              {{ hour }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="time-column">
+        <span class="time-column-head">Minutes</span>
+        <div #minuteList class="time-list" role="listbox" aria-label="Minutes">
+          @for (minute of minutes(); track minute) {
+            <button
+              type="button"
+              class="time-option"
+              role="option"
+              [class.is-selected]="minute === selectedMinute()"
+              [attr.aria-selected]="minute === selectedMinute()"
+              (click)="pickMinute(minute)"
+            >
+              {{ minute }}
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (withSeconds()) {
+        <div class="time-column">
+          <span class="time-column-head">Secondes</span>
+          <div
+            #secondList
+            class="time-list"
+            role="listbox"
+            aria-label="Secondes"
+          >
+            @for (second of seconds(); track second) {
+              <button
+                type="button"
+                class="time-option"
+                role="option"
+                [class.is-selected]="second === selectedSecond()"
+                [attr.aria-selected]="second === selectedSecond()"
+                (click)="pickSecond(second)"
+              >
+                {{ second }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (withNow() || value()) {
+      <div class="time-foot">
+        @if (withNow()) {
+          <button type="button" class="ui-btn ui-btn-sm" (click)="pickNow()">
+            Maintenant
+          </button>
+        }
+        @if (value()) {
+          <button
+            type="button"
+            class="ui-btn ui-btn-ghost ui-btn-sm"
+            (click)="clear()"
+          >
+            Effacer
+          </button>
+        }
+      </div>
+    }
+  </div>
+</ng-template>

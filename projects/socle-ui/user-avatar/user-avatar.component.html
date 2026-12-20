@@ -1,0 +1,11 @@
+@if (showPhoto()) {
+  <img
+    [src]="photo()"
+    [alt]="name()"
+    crossorigin="anonymous"
+    loading="lazy"
+    (error)="failed.set(true)"
+  />
+} @else {
+  {{ letter() }}
+}

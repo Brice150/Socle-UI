@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.track.is-success .ui-progress-bar {
+  background: var(--success);
+}
+
+.track.is-warning .ui-progress-bar {
+  background: var(--warning);
+}
+
+.track.is-danger .ui-progress-bar {
+  background: var(--danger);
+}

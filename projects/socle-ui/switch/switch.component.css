@@ -1,0 +1,77 @@
+:host {
+  display: block;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap-target, 44px);
+  cursor: pointer;
+}
+
+.row:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--ui-switch-font-size, var(--font-size-body));
+  font-weight: var(--ui-switch-font-weight, 400);
+  line-height: var(--ui-switch-line-height, normal);
+  color: var(--ui-switch-color, var(--text));
+}
+
+.ui-error {
+  padding-left: 52px;
+}
+
+/* Ligne de réglage : icône, texte qui prend la place, interrupteur au bout.
+   Toute la largeur est cliquable, la hauteur suit le contenu. */
+.is-row {
+  flex-grow: 1;
+}
+
+.is-row .row {
+  display: flex;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.is-row .text {
+  order: 1;
+  flex-grow: 1;
+}
+
+.is-row input {
+  order: 2;
+  flex-shrink: 0;
+}
+
+.is-row .icon {
+  font-size: 20px;
+  color: var(--text-subtle);
+  flex-shrink: 0;
+}
+
+.is-row .ui-error {
+  padding-left: 0;
+}
+
+/* Libellé avec aide : l'interrupteur reste en face de la première ligne. */
+.field:not(.is-row) .row:has(.ui-hint) {
+  align-items: flex-start;
+}

@@ -1,0 +1,49 @@
+<div class="donut" [style.width.px]="size()" [style.height.px]="size()">
+  <svg
+    [attr.width]="size()"
+    [attr.height]="size()"
+    role="img"
+    [attr.aria-label]="summary() || 'Aucune donnée'"
+  >
+    <circle
+      [attr.cx]="center()"
+      [attr.cy]="center()"
+      [attr.r]="radius()"
+      fill="none"
+      [attr.stroke-width]="thickness()"
+      class="track"
+    ></circle>
+    @for (slice of slices(); track slice.label) {
+      <circle
+        [attr.cx]="center()"
+        [attr.cy]="center()"
+        [attr.r]="radius()"
+        fill="none"
+        [attr.stroke]="slice.color"
+        [attr.stroke-width]="
+          active() === slice.index ? thickness() + 6 : thickness()
+        "
+        [attr.stroke-dasharray]="slice.dasharray"
+        [attr.stroke-dashoffset]="slice.dashoffset"
+        [attr.transform]="'rotate(-90 ' + center() + ' ' + center() + ')'"
+        class="slice"
+        [class.is-dimmed]="active() > -1 && active() !== slice.index"
+        (mouseenter)="highlight(slice.index)"
+        (mouseleave)="clearHighlight()"
+      >
+        <title>
+          {{ slice.label }} — {{ slice.value | number: '1.0-0' : 'fr-FR' }}
+          {{ unit() }} ({{ slice.percent }} %)
+        </title>
+      </circle>
+    }
+  </svg>
+  <div class="center">
+    @if (activeSlice(); as slice) {
+      <span class="active-label">{{ slice.label }}</span>
+      <span class="ui-num active-percent">{{ slice.percent }} %</span>
+    } @else {
+      <ng-content></ng-content>
+    }
+  </div>
+</div>

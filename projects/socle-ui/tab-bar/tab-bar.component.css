@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.ui-tabbar-item {
+  text-decoration: none;
+}
+
+.icon-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.icon-wrap .ui-nav-badge {
+  position: absolute;
+  top: -5px;
+  left: 11px;
+  border: 1.5px solid var(--surface);
+}

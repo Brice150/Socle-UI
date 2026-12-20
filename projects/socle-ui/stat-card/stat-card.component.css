@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+}
+
+.stat-card .hint {
+  margin-top: auto;
+}
+
+.stat-card .label {
+  font-size: var(--font-size-section);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.stat-card .value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.stat-card .value {
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.stat-card .unit {
+  font-size: var(--font-size-meta);
+}
+
+.stat-card .hint {
+  line-height: 1.35;
+}
+
+.stat-card .stat-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}

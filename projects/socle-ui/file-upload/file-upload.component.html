@@ -1,0 +1,104 @@
+<div class="upload" [class.has-error]="error()">
+  <input
+    [id]="fieldId"
+    #field
+    type="file"
+    class="visually-hidden"
+    tabindex="-1"
+    aria-hidden="true"
+    [accept]="accept()"
+    [multiple]="multiple()"
+    [disabled]="disabled() || full()"
+    (change)="handleChange($event)"
+  />
+  <button
+    type="button"
+    class="zone"
+    [class.is-dragging]="dragging()"
+    [disabled]="disabled() || full()"
+    [attr.aria-describedby]="describedBy()"
+    (click)="field.click()"
+    (dragenter)="handleDragEnter($event)"
+    (dragover)="handleDragOver($event)"
+    (dragleave)="handleDragLeave()"
+    (drop)="handleDrop($event)"
+  >
+    <i class="bx bx-cloud-upload icon" aria-hidden="true"></i>
+    <span class="zone-label">{{ label() }}</span>
+    <span class="zone-sub" aria-hidden="true">
+      {{
+        full() ? 'Limite atteinte' : 'Glissez-déposez ou cliquez pour parcourir'
+      }}
+    </span>
+  </button>
+  <span class="ui-hint" [id]="fieldId + '-hint'">
+    {{ hint() }}
+    @if (constraints()) {
+      @if (hint()) {
+        ·
+      }
+      {{ constraints() }}
+    }
+  </span>
+  @if (error()) {
+    <span class="ui-error" [id]="fieldId + '-error'">{{ error() }}</span>
+  }
+
+  @if (rejections().length) {
+    <ul class="rejections">
+      @for (rejection of rejections(); track $index) {
+        <li class="ui-error">
+          <i class="bx bx-error-circle" aria-hidden="true"></i>
+          {{ rejection.message }}
+        </li>
+      }
+    </ul>
+  }
+
+  @if (entries().length) {
+    <ul
+      class="files"
+      [class.is-grid]="layout() === 'grid'"
+      [attr.aria-label]="'Fichiers sélectionnés (' + entries().length + ')'"
+    >
+      @for (entry of entries(); track entry; let i = $index) {
+        <li class="file">
+          @if (entry.preview) {
+            <img class="thumb" [src]="entry.preview" alt="" />
+          } @else {
+            <span class="thumb is-icon" aria-hidden="true">
+              <i class="bx bx-file"></i>
+            </span>
+          }
+          <span class="meta">
+            <span class="name" [title]="entry.file.name">{{
+              entry.file.name
+            }}</span>
+            <span class="ui-meta">{{ formatSize(entry.file.size) }}</span>
+          </span>
+          <button
+            type="button"
+            class="ui-btn ui-btn-ghost-danger ui-btn-icon ui-btn-sm remove"
+            [attr.aria-label]="'Retirer ' + entry.file.name"
+            [disabled]="disabled()"
+            (click)="remove(i)"
+          >
+            <i class="bx bx-x" aria-hidden="true"></i>
+          </button>
+        </li>
+      }
+    </ul>
+    @if (entries().length > 1) {
+      <button
+        type="button"
+        class="ui-btn ui-btn-ghost ui-btn-sm clear"
+        [disabled]="disabled()"
+        (click)="clear()"
+      >
+        Tout retirer
+      </button>
+    }
+  }
+
+  <span class="visually-hidden" aria-live="polite">{{ announcement() }}</span>
+</div>

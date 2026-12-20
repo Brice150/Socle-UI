@@ -1,0 +1,50 @@
+:host {
+  display: block;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row {
+  display: inline-flex;
+  /* flex-start pour un long libellé sur plusieurs lignes. */
+  align-items: var(--ui-checkbox-align, center);
+  gap: 10px;
+  min-height: var(--tap-target, 44px);
+  cursor: pointer;
+}
+
+.row:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--ui-checkbox-font-size, var(--font-size-body));
+  font-weight: var(--ui-checkbox-font-weight, 400);
+  line-height: var(--ui-checkbox-line-height, normal);
+  color: var(--ui-checkbox-color, var(--text));
+}
+
+.ui-error {
+  padding-left: 32px;
+}
+
+/* Libellé sur plusieurs lignes : la case reste en face de la première. */
+.row:has(.ui-hint) {
+  align-items: flex-start;
+}
+
+.row:has(.ui-hint) input {
+  margin-top: 2px;
+}

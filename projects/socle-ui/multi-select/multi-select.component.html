@@ -1,0 +1,95 @@
+<div
+  #trigger
+  class="ui-control trigger"
+  cdkOverlayOrigin
+  #origin="cdkOverlayOrigin"
+  role="combobox"
+  aria-haspopup="listbox"
+  [attr.aria-label]="label() || placeholder()"
+  [attr.aria-controls]="panelId"
+  [attr.aria-expanded]="open()"
+  [attr.aria-disabled]="disabled() || null"
+  tabindex="0"
+  [class.is-open]="open()"
+  (click)="toggle()"
+  (keydown.enter)="toggle()"
+  (keydown.space)="$event.preventDefault(); toggle()"
+  (keydown.escape)="close()"
+>
+  @if (summary(); as text) {
+    <span class="value">{{ text }}</span>
+  } @else {
+    <span class="value is-placeholder">{{ placeholder() }}</span>
+  }
+  <i class="bx bx-chevron-down ui-control-icon chevron" aria-hidden="true"></i>
+</div>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="open()"
+  [cdkConnectedOverlayWidth]="panelWidth()"
+  [cdkConnectedOverlayMinWidth]="panelWidth()"
+  [cdkConnectedOverlayOffsetY]="6"
+  (overlayOutsideClick)="close()"
+  (attach)="focusSearch()"
+  (detach)="close()"
+>
+  <!-- Délégation clavier : les touches viennent des éléments focusables enfants. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
+  <div class="ui-select-panel" (keydown.escape)="close()">
+    @if (searchable()) {
+      <div class="ui-control search">
+        <i class="bx bx-search ui-control-icon" aria-hidden="true"></i>
+        <input
+          #search
+          type="search"
+          [placeholder]="searchPlaceholder()"
+          [attr.aria-label]="searchPlaceholder()"
+          [attr.aria-controls]="panelId"
+          [value]="query()"
+          (input)="query.set($any($event.target).value)"
+        />
+      </div>
+    }
+    <div role="listbox" aria-multiselectable="true" [id]="panelId">
+      @for (option of visibleOptions(); track option.value) {
+        <button
+          type="button"
+          class="ui-select-option"
+          role="option"
+          [class.is-selected]="isSelected(option)"
+          [attr.aria-selected]="isSelected(option)"
+          (click)="pick(option)"
+        >
+          <span class="box" [class.is-checked]="isSelected(option)">
+            <i class="bx bx-check" aria-hidden="true"></i>
+          </span>
+          @if (option.icon) {
+            <i
+              class="bx {{ option.icon }}"
+              [style.color]="option.color ?? null"
+              aria-hidden="true"
+            ></i>
+          } @else if (option.color) {
+            <span class="ui-dot" [style.background-color]="option.color"></span>
+          }
+          <span class="option-label">{{ option.label }}</span>
+        </button>
+      } @empty {
+        <p class="ui-meta no-result" role="status">Aucun résultat</p>
+      }
+    </div>
+    @if (value().length) {
+      <div class="panel-foot">
+        <button
+          type="button"
+          class="ui-btn ui-btn-ghost ui-btn-sm"
+          (click)="clear()"
+        >
+          Tout effacer ({{ value().length }})
+        </button>
+      </div>
+    }
+  </div>
+</ng-template>
