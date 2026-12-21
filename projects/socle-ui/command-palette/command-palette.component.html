@@ -2,7 +2,8 @@
   #trigger
   type="button"
   class="ui-btn trigger"
-  [class.ui-btn-icon]="!triggerText()"
+  [class.is-compact]="!triggerText()"
+  [title]="shortcut() ? 'Rechercher (' + shortcutLabel + ')' : 'Rechercher'"
   aria-haspopup="dialog"
   [attr.aria-expanded]="palette.isOpen()"
   [attr.aria-keyshortcuts]="shortcut() ? 'Control+K Meta+K' : null"

@@ -9,7 +9,7 @@ import {
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { UiFormField } from '@brice150/socle-ui/form-field';
 
-/** Types de saisie sur une ligne ; les nombres ont `ui-number-field` et le
+/** Types de saisie sur une ligne ; les nombres ont `ui-number` et le
  * texte sur plusieurs lignes `ui-textarea`. */
 export type InputType =
   'text' | 'email' | 'password' | 'search' | 'url' | 'tel';

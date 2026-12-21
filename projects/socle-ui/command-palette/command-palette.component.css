@@ -7,8 +7,20 @@
   color: var(--text-muted);
 }
 
-.trigger .key {
+.trigger:not(.is-compact) .key {
   margin-left: var(--space-1);
+}
+
+/* Icône seule : bouton bas, la touche collée à la loupe (carré sans clavier). */
+.trigger.is-compact {
+  gap: 6px;
+  height: var(--control-height-sm);
+  min-width: var(--control-height-sm);
+  padding: 0 6px 0 8px;
+}
+
+.trigger.is-compact i {
+  font-size: 19px;
 }
 
 .key {
@@ -30,6 +42,10 @@
   /* Pas de clavier physique : le raccourci n'a pas de sens. */
   .key {
     display: none;
+  }
+
+  .trigger.is-compact {
+    padding: 0;
   }
 }
 

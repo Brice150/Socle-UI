@@ -1,19 +1,19 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { AutocompleteComponent } from '@brice150/socle-ui/autocomplete';
 import { CheckboxComponent } from '@brice150/socle-ui/checkbox';
-import { DateFieldComponent } from '@brice150/socle-ui/date-field';
+import { DateComponent } from '@brice150/socle-ui/date';
 import { FileUploadComponent } from '@brice150/socle-ui/file-upload';
 import { InputComponent } from '@brice150/socle-ui/input';
-import { NumberFieldComponent } from '@brice150/socle-ui/number-field';
+import { NumberComponent } from '@brice150/socle-ui/number';
 import { TextareaComponent } from '@brice150/socle-ui/textarea';
 import { MultiSelectComponent } from '@brice150/socle-ui/multi-select';
-import { NumberStepperComponent } from '@brice150/socle-ui/number-stepper';
+import { QuantityComponent } from '@brice150/socle-ui/quantity';
 import { RadioGroupComponent } from '@brice150/socle-ui/radio-group';
 import { RatingComponent } from '@brice150/socle-ui/rating';
 import { SelectComponent } from '@brice150/socle-ui/select';
 import { SliderComponent } from '@brice150/socle-ui/slider';
 import { SwitchComponent } from '@brice150/socle-ui/switch';
-import { TimeFieldComponent } from '@brice150/socle-ui/time-field';
+import { TimeComponent } from '@brice150/socle-ui/time';
 
 const options = [
   { value: 'logement', label: 'Logement' },
@@ -56,8 +56,8 @@ const fields: { name: string; template: string }[] = [
     template: `<ui-textarea label="Note" placeholder="Écrire une note…" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
   },
   {
-    name: 'ui-number-field',
-    template: `<ui-number-field label="Montant" placeholder="0" suffix="€" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
+    name: 'ui-number',
+    template: `<ui-number label="Montant" placeholder="0" suffix="€" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
   },
   {
     name: 'ui-select',
@@ -72,16 +72,16 @@ const fields: { name: string; template: string }[] = [
     template: `<ui-autocomplete label="Ingrédient" [options]="options" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
   },
   {
-    name: 'ui-date-field',
-    template: `<ui-date-field label="Échéance" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
+    name: 'ui-date',
+    template: `<ui-date label="Échéance" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
   },
   {
-    name: 'ui-time-field',
-    template: `<ui-time-field label="Rappel" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
+    name: 'ui-time',
+    template: `<ui-time label="Rappel" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
   },
   {
-    name: 'ui-number-stepper',
-    template: `<ui-number-stepper label="Parts" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
+    name: 'ui-quantity',
+    template: `<ui-quantity label="Parts" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
   },
   {
     name: 'ui-slider',
@@ -116,19 +116,19 @@ const meta: Meta = {
       imports: [
         AutocompleteComponent,
         CheckboxComponent,
-        DateFieldComponent,
+        DateComponent,
         FileUploadComponent,
         InputComponent,
         MultiSelectComponent,
-        NumberFieldComponent,
-        NumberStepperComponent,
+        NumberComponent,
+        QuantityComponent,
         RadioGroupComponent,
         RatingComponent,
         SelectComponent,
         SliderComponent,
         SwitchComponent,
         TextareaComponent,
-        TimeFieldComponent,
+        TimeComponent,
       ],
     }),
   ],

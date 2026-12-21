@@ -3,19 +3,19 @@ import { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AutocompleteComponent } from '@brice150/socle-ui/autocomplete';
 import { CheckboxComponent } from '@brice150/socle-ui/checkbox';
-import { DateFieldComponent } from '@brice150/socle-ui/date-field';
+import { DateComponent } from '@brice150/socle-ui/date';
 import { FileUploadComponent } from '@brice150/socle-ui/file-upload';
 import { InputComponent } from '@brice150/socle-ui/input';
 import { MultiSelectComponent } from '@brice150/socle-ui/multi-select';
-import { NumberFieldComponent } from '@brice150/socle-ui/number-field';
-import { NumberStepperComponent } from '@brice150/socle-ui/number-stepper';
+import { NumberComponent } from '@brice150/socle-ui/number';
+import { QuantityComponent } from '@brice150/socle-ui/quantity';
 import { RatingComponent } from '@brice150/socle-ui/rating';
 import { RadioGroupComponent } from '@brice150/socle-ui/radio-group';
 import { SelectComponent } from '@brice150/socle-ui/select';
 import { SliderComponent } from '@brice150/socle-ui/slider';
 import { SwitchComponent } from '@brice150/socle-ui/switch';
 import { TextareaComponent } from '@brice150/socle-ui/textarea';
-import { TimeFieldComponent } from '@brice150/socle-ui/time-field';
+import { TimeComponent } from '@brice150/socle-ui/time';
 import { configureTestBed } from '../testing/test-setup';
 import { UiFormField } from './form-field.base';
 
@@ -46,8 +46,8 @@ const cases: Record<string, FieldCase> = {
     inputs: {},
     control: 'textarea',
   },
-  'ui-number-field': {
-    component: NumberFieldComponent,
+  'ui-number': {
+    component: NumberComponent,
     inputs: {},
     control: 'input',
   },
@@ -66,18 +66,18 @@ const cases: Record<string, FieldCase> = {
     inputs: { options },
     control: 'input',
   },
-  'ui-date-field': {
-    component: DateFieldComponent,
+  'ui-date': {
+    component: DateComponent,
     inputs: {},
     control: '[role="combobox"]',
   },
-  'ui-time-field': {
-    component: TimeFieldComponent,
+  'ui-time': {
+    component: TimeComponent,
     inputs: {},
     control: '[role="combobox"]',
   },
-  'ui-number-stepper': {
-    component: NumberStepperComponent,
+  'ui-quantity': {
+    component: QuantityComponent,
     inputs: {},
     control: 'input',
   },

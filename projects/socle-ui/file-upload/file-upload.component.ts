@@ -76,7 +76,7 @@ export function matchesAccept(file: File, accept: string): boolean {
  * et lecteurs d'écran), les refus et ajouts sont annoncés dans une région
  * `aria-live`, chaque fichier a un bouton « Retirer <nom> ».
  *
- * Pour une seule image avec recadrage côté application, `ui-dropzone` reste
+ * Pour une seule image avec recadrage côté application, `ui-image-upload` reste
  * plus simple.
  */
 @Component({
