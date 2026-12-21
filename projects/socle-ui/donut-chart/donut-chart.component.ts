@@ -29,6 +29,10 @@ export class DonutChartComponent {
   readonly thickness = input(22);
   /** Unité lue après chaque valeur dans la description du graphique. */
   readonly unit = input('€');
+  /** Données en cours de chargement : l'anneau pulse, sans parts. */
+  readonly loading = input(false);
+  /** Texte affiché au centre quand aucune part n'est positive. */
+  readonly emptyText = input('Aucune donnée');
 
   /** Alternative textuelle du graphique (RGAA 1.3) : chaque part et sa valeur. */
   readonly summary = computed(() =>

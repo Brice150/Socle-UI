@@ -33,13 +33,16 @@
   </button>
   @if (showsHint()) {
     <span class="ui-hint" [id]="hintId">
-      {{ hint() }}
-      @if (constraints()) {
-        @if (hint()) {
-          ·
+      <i class="bx bx-info-circle" aria-hidden="true"></i>
+      <span>
+        {{ hint() }}
+        @if (constraints()) {
+          @if (hint()) {
+            ·
+          }
+          {{ constraints() }}
         }
-        {{ constraints() }}
-      }
+      </span>
     </span>
   }
   @if (error()) {

@@ -53,3 +53,18 @@
   font-weight: 600;
   letter-spacing: -0.01em;
 }
+
+.donut.is-loading .track {
+  animation: ui-skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donut.is-loading .track {
+    animation: none;
+  }
+}
+
+.empty {
+  max-width: 70%;
+  text-align: center;
+}

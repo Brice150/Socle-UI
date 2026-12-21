@@ -1,4 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import {
+  applicationConfig,
+  type Meta,
+  type StoryObj,
+} from '@storybook/angular';
+import { UI_WORLD_MAP_URL } from '@brice150/socle-ui';
 import { GeoMapComponent } from './geo-map.component';
 
 const meta: Meta<GeoMapComponent> = {
@@ -50,3 +55,14 @@ type Story = StoryObj<GeoMapComponent>;
 
 export const Monde: Story = {};
 export const Europe: Story = { args: { region: 'Europe' } };
+
+export const Indisponible: Story = {
+  name: 'Carte indisponible (erreur de chargement)',
+  decorators: [
+    applicationConfig({
+      providers: [
+        { provide: UI_WORLD_MAP_URL, useValue: 'assets/data/introuvable.json' },
+      ],
+    }),
+  ],
+};

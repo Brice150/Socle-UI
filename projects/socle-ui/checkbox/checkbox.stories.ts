@@ -5,6 +5,7 @@ const meta: Meta<CheckboxComponent> = {
   title: 'Saisie/Case à cocher',
   component: CheckboxComponent,
   args: {
+    disabled: false,
     label: 'Recevoir le récapitulatif hebdomadaire',
     hint: 'Chaque lundi matin',
     error: '',
@@ -43,4 +44,9 @@ export const LibelleRiche: Story = {
       >J’ai lu et j’accepte les <a class="ui-link" href="#cgu">CGU</a></ui-checkbox
     >`,
   }),
+};
+
+export const Desactive: Story = {
+  name: 'Désactivé',
+  args: { disabled: true },
 };

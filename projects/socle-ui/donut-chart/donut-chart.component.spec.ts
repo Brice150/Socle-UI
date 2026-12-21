@@ -63,4 +63,27 @@ describe('DonutChartComponent', () => {
     expect(component.total()).toBe(0);
     expect(component.slices()).toEqual([]);
   });
+
+  it('affiche le texte vide au centre sans part positive', () => {
+    fixture.componentRef.setInput('segments', []);
+    fixture.componentRef.setInput('emptyText', 'Aucune dépense');
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.center')?.textContent).toContain(
+      'Aucune dépense',
+    );
+    expect(element.querySelector('svg')?.getAttribute('aria-label')).toBe(
+      'Aucune dépense',
+    );
+  });
+
+  it('ne dessine aucune part pendant le chargement', () => {
+    fixture.componentRef.setInput('loading', true);
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelectorAll('.slice').length).toBe(0);
+    expect(element.querySelector('.donut')?.getAttribute('aria-busy')).toBe(
+      'true',
+    );
+  });
 });

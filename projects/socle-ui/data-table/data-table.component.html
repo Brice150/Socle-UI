@@ -1,5 +1,9 @@
-@if (rows().length) {
-  <div class="ui-table-wrap" [class.is-sticky]="stickyHeader()">
+@if (rows().length || loading()) {
+  <div
+    class="ui-table-wrap"
+    [class.is-sticky]="stickyHeader()"
+    [attr.aria-busy]="loading() || null"
+  >
     <table class="ui-table" [class.is-dense]="dense()">
       <caption [class.visually-hidden]="!showCaption()">
         {{
@@ -14,6 +18,7 @@
                 type="checkbox"
                 class="ui-check"
                 aria-label="Tout sélectionner"
+                [disabled]="loading()"
                 [checked]="allSelected()"
                 [indeterminate]="someSelected()"
                 (change)="toggleAll()"
@@ -30,6 +35,7 @@
               @if (column.sortable) {
                 <button
                   type="button"
+                  [disabled]="loading()"
                   class="sort"
                   [class.is-active]="sort()?.key === column.key"
                   (click)="toggleSort(column)"
@@ -55,7 +61,23 @@
         </tr>
       </thead>
       <tbody>
-        @for (row of sortedRows(); track track($index, row)) {
+        @if (loading()) {
+          @for (index of skeletonRows(); track index) {
+            <tr class="is-loading" aria-hidden="true">
+              @if (selectable()) {
+                <td class="select-cell">
+                  <span class="ui-skeleton cell-skeleton is-square"></span>
+                </td>
+              }
+              @for (column of columns(); track column.key) {
+                <td [class.is-numeric]="column.numeric">
+                  <span class="ui-skeleton cell-skeleton"></span>
+                </td>
+              }
+            </tr>
+          }
+        }
+        @for (row of loading() ? [] : sortedRows(); track track($index, row)) {
           <tr
             [class.is-selected]="selectable() && isSelected(row)"
             [class.is-clickable]="clickable()"
@@ -96,8 +118,14 @@
       </tbody>
     </table>
   </div>
+  @if (loading()) {
+    <span class="visually-hidden" role="status">Chargement des données</span>
+  }
 } @else {
-  <p class="ui-meta">{{ emptyText() }}</p>
+  <div class="ui-empty">
+    <i class="bx bx-table" aria-hidden="true"></i>
+    <span class="ui-empty-label">{{ emptyText() }}</span>
+  </div>
 }
 
 <ng-template #cellTemplate let-row="row" let-column="column">

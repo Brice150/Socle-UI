@@ -72,3 +72,18 @@ tr.is-clickable:focus-visible {
   outline: var(--focus-outline, 2px solid var(--accent));
   outline-offset: -2px;
 }
+
+.cell-skeleton {
+  display: inline-block;
+  width: 70%;
+  height: 12px;
+}
+
+.is-numeric .cell-skeleton {
+  width: 40%;
+}
+
+.cell-skeleton.is-square {
+  width: 16px;
+  height: 16px;
+}

@@ -20,3 +20,8 @@ export const IconeSeule: Story = {
   name: 'Icône seule',
   args: { iconOnly: true },
 };
+
+export const Desactive: Story = {
+  name: 'Désactivé',
+  args: { disabled: true },
+};

@@ -10,7 +10,7 @@ import {
 } from '@storybook/angular';
 import { setCompodocJson } from '@storybook/addon-docs/angular';
 import { of } from 'rxjs';
-import { UI_ASSISTANT, UI_CONFIRM } from '@brice150/socle-ui';
+import { UI_ASSISTANT, UI_CONFIRM, UI_WORLD_MAP_URL } from '@brice150/socle-ui';
 import { applyThemeMode, type ThemeMode } from '@brice150/socle-ui/utils';
 import docJson from './documentation.json';
 
@@ -30,6 +30,9 @@ const preview: Preview = {
           useValue: { name: () => 'Bob', ask: () => undefined },
         },
         { provide: UI_CONFIRM, useValue: () => of(true) },
+        // Adresse relative : Storybook est publié sous un sous-dossier
+        // (GitHub Pages), où « /assets » ne pointerait pas au bon endroit.
+        { provide: UI_WORLD_MAP_URL, useValue: 'assets/data/world-map.json' },
       ],
     }),
     (story, context) => {

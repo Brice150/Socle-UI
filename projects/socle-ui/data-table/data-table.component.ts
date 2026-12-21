@@ -88,6 +88,10 @@ export class DataTableComponent<T extends object> {
   readonly showCaption = input(false);
   /** Texte affiché quand il n'y a aucune ligne. */
   readonly emptyText = input('Aucune donnée');
+  /** Données en cours de chargement : en-têtes et lignes squelettes. */
+  readonly loading = input(false);
+  /** Nombre de lignes squelettes pendant le chargement. */
+  readonly loadingRows = input(3);
   /** Clé d'identité d'une ligne : suivi des mises à jour et sélection. */
   readonly trackKey = input<keyof T | null>(null);
   readonly sort = model<UiTableSort | null>(null);
@@ -100,6 +104,10 @@ export class DataTableComponent<T extends object> {
   readonly rowClick = output<T>();
 
   readonly cell = contentChild(TableCellDirective, { read: TemplateRef });
+
+  readonly skeletonRows = computed(() =>
+    Array.from({ length: this.loadingRows() }, (_, index) => index),
+  );
 
   readonly sortedRows = computed(() => {
     const sort = this.sort();

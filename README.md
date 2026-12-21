@@ -3,6 +3,9 @@
 Design system Angular partagé entre mes applications, publié sous le nom
 `@brice150/socle-ui` : composants accessibles, jetons, thèmes clair et sombre.
 
+**Storybook en ligne : https://brice150.github.io/Socle-UI/** (publié à
+chaque push sur `main`).
+
 ## Développer
 
 ```bash
@@ -53,14 +56,15 @@ Pour `ui-geo-map`, copier les formes des pays dans les assets
 Chaque composant et chaque directive a son dossier dans `projects/socle-ui`, et
 son propre point d'entrée : une page ne charge que ce qu'elle utilise.
 
-| Import                        | Contenu                                                        |
-| ----------------------------- | -------------------------------------------------------------- |
-| `@brice150/socle-ui`          | Points de branchement (`UI_ASSISTANT`, `UI_CONFIRM`…)          |
-| `@brice150/socle-ui/button`…  | Un composant, préfixe `ui-`                                    |
-| `@brice150/socle-ui/tooltip`… | Une directive, préfixe `ui`                                    |
-| `@brice150/socle-ui/pipes`    | Pipes de mise en forme (`truncate`, `localeString`)            |
-| `@brice150/socle-ui/utils`    | Utilitaires sans dépendance (dates, couches, thème, couleurs…) |
-| `@brice150/socle-ui/styles/*` | `tokens.css`, `base.css`, `primitives.css`, `fonts.css`        |
+| Import                          | Contenu                                                        |
+| ------------------------------- | -------------------------------------------------------------- |
+| `@brice150/socle-ui`            | Points de branchement (`UI_ASSISTANT`, `UI_CONFIRM`…)          |
+| `@brice150/socle-ui/button`…    | Un composant, préfixe `ui-`                                    |
+| `@brice150/socle-ui/tooltip`…   | Une directive, préfixe `ui`                                    |
+| `@brice150/socle-ui/form-field` | Socle commun des champs (`UiFormField`)                        |
+| `@brice150/socle-ui/pipes`      | Pipes de mise en forme (`truncate`, `localeString`)            |
+| `@brice150/socle-ui/utils`      | Utilitaires sans dépendance (dates, couches, thème, couleurs…) |
+| `@brice150/socle-ui/styles/*`   | `tokens.css`, `base.css`, `primitives.css`, `fonts.css`        |
 
 Pour ajouter un composant : un dossier avec ses fichiers, un `index.ts` qui les
 exporte et un `ng-package.json` copié d'un dossier voisin. D'un dossier à
@@ -86,6 +90,54 @@ Côté composants, la bibliothèque couvre :
   chaleur d'activité, légende) et la carte du monde.
 
 Les champs acceptent une entrée `width` (ou le jeton `--ui-control-width`).
+
+## États des composants
+
+Les états se déclarent de la même façon partout ; la story
+« Saisie / États des champs » les montre tous côte à côte.
+
+### Champs de formulaire
+
+Tous les champs (`ui-input`, `ui-select`, `ui-multi-select`,
+`ui-autocomplete`, `ui-date-field`, `ui-time-field`, `ui-number-stepper`,
+`ui-slider`, `ui-rating`, `ui-checkbox`, `ui-switch`, `ui-radio-group`,
+`ui-file-upload`) héritent de `UiFormField` et exposent :
+
+| Entrée      | Effet                                                                             |
+| ----------- | --------------------------------------------------------------------------------- |
+| `label`     | Libellé visible relié au champ (`legend` pour `ui-radio-group`)                   |
+| `hideLabel` | Garde le libellé pour les lecteurs d'écran seulement (champs à libellé au-dessus) |
+| `hint`      | Aide sous le champ                                                                |
+| `error`     | Message d'erreur : remplace l'aide, colore le champ, pose `aria-invalid`          |
+| `disabled`  | Désactive le champ ; `control.disable()` d'un formulaire réactif a le même effet  |
+
+L'aide et l'erreur sont reliées au contrôle par `aria-describedby`. Pour une
+case à cocher, un interrupteur ou un envoi de fichiers, l'aide décrit
+l'option et reste affichée avec l'erreur.
+
+```html
+<ui-select
+  label="Catégorie"
+  [options]="categories"
+  formControlName="category"
+  [error]="form.controls.category.invalid ? 'Choisissez une catégorie' : ''"
+/>
+```
+
+### Données : chargement et vide
+
+| Composant          | Chargement (`loading`)                       | Vide (`emptyText`)          |
+| ------------------ | -------------------------------------------- | --------------------------- |
+| `ui-data-table`    | En-têtes + lignes squelettes (`loadingRows`) | Encadré vide (`ui-empty`)   |
+| `ui-spark-bars`    | Squelette à la hauteur du graphique          | Encadré vide                |
+| `ui-donut-chart`   | Anneau qui pulse                             | Texte au centre de l'anneau |
+| `ui-stat-card`     | Squelette à la place de la valeur            | —                           |
+| `ui-release-notes` | —                                            | Encadré vide                |
+
+Pendant un chargement, la zone porte `aria-busy="true"` et un texte
+« Chargement… » est annoncé. `ui-geo-map` affiche seule un message pendant le
+chargement des formes des pays, puis « La carte n'a pas pu être chargée » si
+le fichier est introuvable (voir `UI_WORLD_MAP_URL`).
 
 ## Thème
 
@@ -196,6 +248,13 @@ Chaque composant a ses stories à côté de lui (`*.stories.ts`), et `docs/`
 réunit l'introduction et les fondations (couleurs, typographie, classes CSS).
 `npm run build-storybook` génère un site statique dans `dist/storybook`.
 
+Le workflow `.github/workflows/storybook.yml` le publie sur GitHub Pages
+(https://brice150.github.io/Socle-UI/) à chaque push sur `main` ; la CI
+vérifie aussi qu'il se construit sur chaque pull request.
+
+Chaque composant montre ses états avec les mêmes noms de stories :
+`Avec aide`, `Avec erreur`, `Désactivé`, `Vide`, `Chargement`.
+
 - Bouton **Thème** de la barre d'outils : clair, sombre ou système.
 - Onglet **Accessibility** : audit axe-core de la story affichée.
 - Onglet **Documentation** : options de chaque composant, lues par Compodoc
@@ -203,6 +262,7 @@ réunit l'introduction et les fondations (couleurs, typographie, classes CSS).
 
 ## Publier une version
 
-1. Augmenter `version` dans `projects/socle-ui/package.json`.
+1. Augmenter `version` dans `projects/socle-ui/package.json` et compléter
+   `CHANGELOG.md`.
 2. `npm run build`, puis `npm publish ./dist/socle-ui` (compte npm propriétaire
    du scope `@brice150`), ou `npm run pack` pour une archive locale.

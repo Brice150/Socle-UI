@@ -4,6 +4,7 @@
   [class.is-fullscreen]="fullscreen()"
   [class.is-zoomable]="fullscreen()"
   [style.aspectRatio]="aspect()"
+  [attr.aria-busy]="status() === 'loading' || null"
   (wheel)="onWheel($event)"
   (pointerdown)="onPointerDown($event)"
   (pointermove)="onPointerMove($event)"
@@ -38,7 +39,7 @@
       }
     </g>
 
-    @for (point of drawnPoints(); track point.id) {
+    @for (point of status() === 'ready' ? drawnPoints() : []; track point.id) {
       <circle
         class="point"
         [class.is-clickable]="interactive()"
@@ -56,6 +57,23 @@
       ></circle>
     }
   </svg>
+
+  @if (status() !== 'ready') {
+    <div class="map-state">
+      @if (status() === 'loading') {
+        <ui-spinner
+          size="sm"
+          label="Chargement de la carte…"
+          [showLabel]="true"
+        />
+      } @else {
+        <span role="alert">
+          <i class="bx bx-error-circle" aria-hidden="true"></i>
+          La carte n’a pas pu être chargée.
+        </span>
+      }
+    </div>
+  }
 
   @if (hint(); as tip) {
     <span

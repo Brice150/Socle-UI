@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
+import { EmptyStateComponent } from '@brice150/socle-ui/empty-state';
 import { KanbanColumnComponent } from './kanban-column.component';
 
 const meta: Meta<KanbanColumnComponent> = {
@@ -24,4 +25,18 @@ const meta: Meta<KanbanColumnComponent> = {
 };
 
 export default meta;
-export const Simple: StoryObj<KanbanColumnComponent> = {};
+type Story = StoryObj<KanbanColumnComponent>;
+export const Simple: Story = {};
+
+export const Vide: Story = {
+  args: { count: 0 },
+  render: (args) => ({
+    props: args,
+    moduleMetadata: { imports: [EmptyStateComponent] },
+    template: `<div style="width:300px">
+      <ui-kanban-column [title]="title" [icon]="icon" [color]="color" [count]="count">
+        <ui-empty-state text="Aucune tâche en cours" icon="bx-task" />
+      </ui-kanban-column>
+    </div>`,
+  }),
+};

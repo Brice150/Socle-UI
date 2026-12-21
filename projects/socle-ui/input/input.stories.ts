@@ -5,6 +5,7 @@ const meta: Meta<InputComponent> = {
   title: 'Saisie/Champ texte',
   component: InputComponent,
   args: {
+    disabled: false,
     label: 'Montant',
     placeholder: '0',
     icon: 'bx-euro',
@@ -62,4 +63,9 @@ export const LargeurFixe: Story = {
     width: '8rem',
     placeholder: '75001',
   },
+};
+
+export const Desactive: Story = {
+  name: 'Désactivé',
+  args: { disabled: true, value: '86,40' },
 };

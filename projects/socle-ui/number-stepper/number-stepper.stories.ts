@@ -5,6 +5,9 @@ const meta: Meta<NumberStepperComponent> = {
   title: 'Saisie/Quantité',
   component: NumberStepperComponent,
   args: {
+    hint: '',
+    error: '',
+    disabled: false,
     label: 'Parts',
     hideLabel: false,
     min: 1,
@@ -32,4 +35,14 @@ export const AvecAide: Story = {
     value: 4,
     hint: 'Recette écrite pour 2 parts',
   },
+};
+
+export const AvecErreur: Story = {
+  name: 'Avec erreur',
+  args: { value: 12, error: 'Douze parts au plus' },
+};
+
+export const Desactive: Story = {
+  name: 'Désactivé',
+  args: { disabled: true },
 };

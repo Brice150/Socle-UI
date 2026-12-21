@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { UI_COUNTRY_NAME } from '@brice150/socle-ui';
+import { SpinnerComponent } from '@brice150/socle-ui/spinner';
 import { shiftHue } from '@brice150/socle-ui/utils';
 import { CountryShape, WorldMapService } from './world-map.service';
 
@@ -80,6 +81,7 @@ const DEFAULT_ACCENT = '#0088ff';
 
 @Component({
   selector: 'ui-geo-map',
+  imports: [SpinnerComponent],
   templateUrl: './geo-map.component.html',
   styleUrl: './geo-map.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -101,6 +103,8 @@ export class GeoMapComponent {
   readonly selectCity = output<string>();
   readonly selectCountry = output<string>();
 
+  /** Chargement des formes des pays : `loading`, `ready` ou `error`. */
+  readonly status = this.worldMapService.status;
   readonly fullscreen = signal(false);
   readonly hint = signal<GeoHint | null>(null);
 

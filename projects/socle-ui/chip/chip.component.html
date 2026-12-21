@@ -16,7 +16,9 @@
       <ng-container [ngTemplateOutlet]="content" />
     </button>
   } @else {
-    <span class="chip-main"><ng-container [ngTemplateOutlet]="content" /></span>
+    <span class="chip-main" [attr.aria-disabled]="disabled() || null"
+      ><ng-container [ngTemplateOutlet]="content"
+    /></span>
   }
   @if (removable()) {
     <button

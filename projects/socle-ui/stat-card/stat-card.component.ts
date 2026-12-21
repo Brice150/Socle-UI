@@ -28,6 +28,8 @@ export class StatCardComponent {
   readonly iconColor = input<string>();
   readonly ratio = input<number>();
   readonly tone = input<StatCardTone>('accent');
+  /** Valeur en cours de chargement : un squelette la remplace. */
+  readonly loading = input(false);
 
   readonly iconTint = computed(() => {
     const color = this.iconColor();

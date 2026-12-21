@@ -50,3 +50,7 @@ i.star.bx-star {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+.rating.is-invalid .star .bx-star {
+  color: var(--danger);
+}

@@ -61,3 +61,11 @@ export const Courbe: Story = {
     yTitle: 'kg',
   },
 };
+
+export const Vide: Story = {
+  args: { values: [], emptyText: 'Aucune tâche cette semaine' },
+};
+
+export const Chargement: Story = {
+  args: { loading: true },
+};

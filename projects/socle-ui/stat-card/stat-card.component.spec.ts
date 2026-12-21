@@ -98,4 +98,15 @@ describe('StatCardComponent', () => {
     expect(link.classList.contains('ui-card-link')).toBe(true);
     expect(link.textContent).toContain('Dépenses de septembre');
   });
+
+  it('remplace la valeur par un squelette en chargement', () => {
+    fixture.componentRef.setInput('loading', true);
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.value-skeleton')).not.toBeNull();
+    expect(element.querySelector('.value')).toBeNull();
+    expect(element.querySelector('.stat-card')?.getAttribute('aria-busy')).toBe(
+      'true',
+    );
+  });
 });
