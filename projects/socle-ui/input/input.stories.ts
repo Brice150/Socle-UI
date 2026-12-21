@@ -27,7 +27,7 @@ const meta: Meta<InputComponent> = {
     docs: {
       description: {
         component:
-          'Saisie sur une ligne. Pour un nombre, utiliser `ui-number-field` (Saisie / Nombre) ; pour plusieurs lignes, `ui-textarea` (Saisie / Zone de texte).',
+          'Saisie sur une ligne. Pour un nombre, utiliser `ui-number` (Saisie / Nombre) ; pour plusieurs lignes, `ui-textarea` (Saisie / Zone de texte).',
       },
     },
   },

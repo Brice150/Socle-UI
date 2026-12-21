@@ -7,7 +7,7 @@ import { DateFieldComponent } from '@brice150/socle-ui/date-field';
 import { FileUploadComponent } from '@brice150/socle-ui/file-upload';
 import { InputComponent } from '@brice150/socle-ui/input';
 import { MultiSelectComponent } from '@brice150/socle-ui/multi-select';
-import { NumberFieldComponent } from '@brice150/socle-ui/number-field';
+import { NumberComponent } from '@brice150/socle-ui/number';
 import { NumberStepperComponent } from '@brice150/socle-ui/number-stepper';
 import { RatingComponent } from '@brice150/socle-ui/rating';
 import { RadioGroupComponent } from '@brice150/socle-ui/radio-group';
@@ -46,8 +46,8 @@ const cases: Record<string, FieldCase> = {
     inputs: {},
     control: 'textarea',
   },
-  'ui-number-field': {
-    component: NumberFieldComponent,
+  'ui-number': {
+    component: NumberComponent,
     inputs: {},
     control: 'input',
   },

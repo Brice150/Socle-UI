@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0
+## 1.1.0
 
 ### Champs texte : trois composants
 
@@ -8,13 +8,13 @@
   `password`, `search`, `url`, `tel`).
 - Nouveau `ui-textarea` (`@brice150/socle-ui/textarea`) pour le texte sur
   plusieurs lignes : `autoGrow`, `submitOnEnter` et `submitted` y passent.
-- Nouveau `ui-number-field` (`@brice150/socle-ui/number-field`) : lettres et
+- Nouveau `ui-number` (`@brice150/socle-ui/number`) : lettres et
   symboles refusés pendant la frappe, `decimals` (virgule ou point permis,
   vrai par défaut) et `negative` (signe moins, faux par défaut). Sa valeur est
   un `number`, ou `null` quand le champ est vide.
 
 **Migration** : `<ui-input [multiline]="true" …>` devient `<ui-textarea …>` ;
-`<ui-input type="number" …>` devient `<ui-number-field …>` (le formulaire
+`<ui-input type="number" …>` devient `<ui-number …>` (le formulaire
 reçoit un nombre et non plus une chaîne comme « 72.5 »).
 
 ### Recherche

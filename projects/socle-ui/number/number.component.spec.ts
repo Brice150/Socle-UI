@@ -1,17 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { configureTestBed } from '../testing/test-setup';
-import { NumberFieldComponent } from './number-field.component';
+import { NumberComponent } from './number.component';
 
-describe('NumberFieldComponent', () => {
-  let component: NumberFieldComponent;
-  let fixture: ComponentFixture<NumberFieldComponent>;
+describe('NumberComponent', () => {
+  let component: NumberComponent;
+  let fixture: ComponentFixture<NumberComponent>;
   let input: HTMLInputElement;
   let onChange: ReturnType<typeof vi.fn<(value: number | null) => void>>;
 
   beforeEach(async () => {
     await configureTestBed();
-    fixture = TestBed.createComponent(NumberFieldComponent);
+    fixture = TestBed.createComponent(NumberComponent);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('label', 'Montant');
     fixture.detectChanges();

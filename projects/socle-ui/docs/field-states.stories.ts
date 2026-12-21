@@ -4,7 +4,7 @@ import { CheckboxComponent } from '@brice150/socle-ui/checkbox';
 import { DateFieldComponent } from '@brice150/socle-ui/date-field';
 import { FileUploadComponent } from '@brice150/socle-ui/file-upload';
 import { InputComponent } from '@brice150/socle-ui/input';
-import { NumberFieldComponent } from '@brice150/socle-ui/number-field';
+import { NumberComponent } from '@brice150/socle-ui/number';
 import { TextareaComponent } from '@brice150/socle-ui/textarea';
 import { MultiSelectComponent } from '@brice150/socle-ui/multi-select';
 import { NumberStepperComponent } from '@brice150/socle-ui/number-stepper';
@@ -56,8 +56,8 @@ const fields: { name: string; template: string }[] = [
     template: `<ui-textarea label="Note" placeholder="Écrire une note…" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
   },
   {
-    name: 'ui-number-field',
-    template: `<ui-number-field label="Montant" placeholder="0" suffix="€" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
+    name: 'ui-number',
+    template: `<ui-number label="Montant" placeholder="0" suffix="€" [hint]="s.hint" [error]="s.error" [disabled]="s.disabled" />`,
   },
   {
     name: 'ui-select',
@@ -120,7 +120,7 @@ const meta: Meta = {
         FileUploadComponent,
         InputComponent,
         MultiSelectComponent,
-        NumberFieldComponent,
+        NumberComponent,
         NumberStepperComponent,
         RadioGroupComponent,
         RatingComponent,

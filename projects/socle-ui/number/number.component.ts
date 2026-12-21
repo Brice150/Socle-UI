@@ -70,21 +70,21 @@ export const NumericText = {
  * signe moins. La valeur est un `number`, ou `null` quand le champ est vide.
  */
 @Component({
-  selector: 'ui-number-field',
+  selector: 'ui-number',
   imports: [],
-  templateUrl: './number-field.component.html',
-  styleUrl: './number-field.component.css',
+  templateUrl: './number.component.html',
+  styleUrl: './number.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[style.width]': 'width()' },
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => NumberFieldComponent),
+      useExisting: forwardRef(() => NumberComponent),
       multi: true,
     },
   ],
 })
-export class NumberFieldComponent extends UiFormField<number | null> {
+export class NumberComponent extends UiFormField<number | null> {
   /** Largeur du champ (« 8rem », « 50% ») ; par défaut, toute la largeur
    * disponible, ou la variable `--ui-control-width`. */
   readonly width = input<string | null>(null);

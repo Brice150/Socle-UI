@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { NumberFieldComponent } from './number-field.component';
+import { NumberComponent } from './number.component';
 
-const meta: Meta<NumberFieldComponent> = {
+const meta: Meta<NumberComponent> = {
   title: 'Saisie/Nombre',
-  component: NumberFieldComponent,
+  component: NumberComponent,
   args: {
     disabled: false,
     label: 'Montant',
@@ -28,7 +28,7 @@ const meta: Meta<NumberFieldComponent> = {
 };
 
 export default meta;
-type Story = StoryObj<NumberFieldComponent>;
+type Story = StoryObj<NumberComponent>;
 
 export const Simple: Story = {};
 
