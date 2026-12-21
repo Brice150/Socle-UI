@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0
+
+### Palette de commandes
+
+- `CommandPaletteService.open(query)` ouvre la palette avec un début de
+  saisie (« tâche » pour proposer directement une création).
+- `recent` : commandes récentes, en tête de la liste de départ.
+- `UiCommand.searchOnly` : commande proposée seulement pendant la saisie
+  (contenus nombreux : notes, recettes…).
+- `UiCommand.pinned` : commande placée en tête des résultats de la saisie.
+- `loading` : indicateur de chargement sous les résultats de la saisie.
+- `showTrigger` : sans le bouton, la palette s'ouvre par le raccourci ou
+  depuis un autre bouton de l'application.
+
 ## 1.1.0
 
 ### Noms plus simples

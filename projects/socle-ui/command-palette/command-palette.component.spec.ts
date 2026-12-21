@@ -174,4 +174,67 @@ describe('CommandPaletteComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.palette')).toBeNull();
   });
+
+  it('should open with the query given to the service', () => {
+    service.open('budg');
+    fixture.detectChanges();
+
+    expect(
+      document.querySelector<HTMLInputElement>('.search-bar input')!.value,
+    ).toBe('budg');
+    expect(results()).toEqual(['Budget']);
+  });
+
+  it('should list recent commands first, only before typing', () => {
+    fixture.componentRef.setInput('recent', [
+      { id: 'recent-budget', label: 'Budget récent', group: 'Récents' },
+    ]);
+    open();
+    expect(results()[0]).toBe('Budget récent');
+
+    type('budget');
+    expect(results()).toEqual(['Budget']);
+  });
+
+  it('should show search-only commands once typing', () => {
+    fixture.componentRef.setInput('commands', [
+      ...commands,
+      { id: 'note', label: 'Note budget', searchOnly: true },
+    ]);
+    open();
+    expect(results()).not.toContain('Note budget');
+
+    type('budget');
+    expect(results()).toEqual(['Budget', 'Note budget']);
+  });
+
+  it('should put pinned commands first', () => {
+    fixture.componentRef.setInput('create', (query: string) => [
+      { id: 'create', label: `Créer ${query}`, pinned: true },
+    ]);
+    open();
+    type('budget');
+
+    expect(results()).toEqual(['Créer budget', 'Budget']);
+  });
+
+  it('should show a loading row while typing', () => {
+    fixture.componentRef.setInput('loading', true);
+    open();
+    expect(fixture.nativeElement.querySelector('.loading')).toBeNull();
+
+    type('zzz');
+    expect(fixture.nativeElement.querySelector('.loading')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.empty')).toBeNull();
+  });
+
+  it('should hide the trigger when asked', () => {
+    fixture.componentRef.setInput('showTrigger', false);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.trigger')).toBeNull();
+
+    service.open();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.palette')).not.toBeNull();
+  });
 });

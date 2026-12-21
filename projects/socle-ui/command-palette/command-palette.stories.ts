@@ -158,3 +158,52 @@ export const IconeSeule: Story = {
   name: 'Icône seule',
   args: { triggerText: '' },
 };
+
+/** Contenus cherchés seulement pendant la saisie (« budget », « courses »). */
+const contents: UiCommand[] = [
+  { label: 'Courses du samedi', icon: 'bx-cart', detail: 'Liste' },
+  { label: 'Budget vacances', icon: 'bx-note', detail: 'Note' },
+  { label: 'Préparer les courses', icon: 'bx-task', detail: 'Tâche' },
+].map((content, index) => ({
+  ...content,
+  id: `content-${index}`,
+  group: 'Résultats',
+  searchOnly: true,
+}));
+
+export const RecentsEtContenus: Story = {
+  name: 'Récents et contenus',
+  args: {
+    commands: [...commands, ...contents],
+    recent: [
+      {
+        id: 'recent-budget',
+        label: 'Budget vacances',
+        icon: 'bx-history',
+        group: 'Récents',
+        detail: 'Note',
+      },
+    ],
+    create: (query: string) =>
+      query
+        ? [
+            {
+              id: 'create-task',
+              label: `Créer la tâche « ${query} »`,
+              icon: 'bx-plus-circle',
+              group: 'Créer',
+              pinned: /^tache /i.test(query),
+              action: () => undefined,
+            },
+          ]
+        : [],
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`recent` passe en tête de la liste de départ. Les commandes `searchOnly` n’apparaissent qu’à la saisie : tapez « courses ». Une commande `pinned` passe en tête : tapez « tache appeler ». `CommandPaletteService.open('tache ')` ouvre la palette avec ce texte déjà saisi ; `showTrigger` à `false` la laisse s’ouvrir depuis un autre bouton.",
+      },
+    },
+  },
+};

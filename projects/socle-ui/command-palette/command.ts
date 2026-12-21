@@ -16,4 +16,10 @@ export interface UiCommand {
   queryParams?: Record<string, unknown>;
   /** Action à lancer au choix, en plus ou à la place de `route`. */
   action?: () => void;
+  /** Proposée seulement pendant la saisie, jamais dans la liste de départ
+   * (contenus nombreux : notes, recettes…). */
+  searchOnly?: boolean;
+  /** Placée en tête des résultats de la saisie (création demandée
+   * explicitement, par exemple). */
+  pinned?: boolean;
 }
