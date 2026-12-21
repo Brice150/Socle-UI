@@ -1,37 +1,41 @@
 name: CI
 
+# Les vérifications tournent sur les pull requests ; le push sur main,
+# déjà vérifié par sa pull request, ne fait que publier Storybook sur
+# GitHub Pages (https://brice150.github.io/Socle-UI/).
+# Un changement qui ne touche ni la bibliothèque ni sa configuration ne lance
+# rien (documentation, réglages d'éditeur).
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
+      - '.vscode/**'
+      - '.claude/**'
   pull_request:
     branches: [main]
+    # `ready_for_review` relance la CI quand un brouillon est prêt.
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore:
+      - '**.md'
+      - '.vscode/**'
+      - '.claude/**'
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
-  library:
-    name: Library
+  checks:
+    name: Checks
+    # Un brouillon ne consomme pas de minutes : la CI part quand il est prêt.
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-          cache: npm
-
-      - run: npm ci
-      - run: npm run format:check
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
-
-  storybook:
-    name: Storybook
-    runs-on: ubuntu-latest
+    # Garde-fou : un run bloqué s'arrête au lieu de brûler 6 h de minutes.
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -39,7 +43,82 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-          cache: npm
 
-      - run: npm ci
-      - run: npm run build-storybook
+      # node_modules restauré tel quel : `npm ci` ne tourne que si le lockfile change.
+      - name: Restore node_modules
+        id: modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+
+      - name: Install dependencies
+        if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci
+
+      # Les contrôles rapides passent d'abord : une erreur de format ou de
+      # lint arrête le job avant les tests et les builds.
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build library
+        run: npm run build
+
+      # Vérifie que Storybook se construit, sans le publier.
+      - name: Build Storybook
+        run: npm run build-storybook
+
+  deploy:
+    name: Deploy Storybook
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    # Un déploiement en cours va au bout ; le suivant attend son tour.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # Même clé que le job Checks : le cache écrit ici sur main sert ensuite
+      # à toutes les pull requests (un cache créé sur une pull request ne sert
+      # qu'à elle).
+      - name: Restore node_modules
+        id: modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+
+      - name: Install dependencies
+        if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci
+
+      - name: Build Storybook
+        run: npm run build-storybook
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/storybook
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

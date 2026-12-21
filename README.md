@@ -267,9 +267,15 @@ Chaque composant a ses stories à côté de lui (`*.stories.ts`), et `docs/`
 réunit l'introduction et les fondations (couleurs, typographie, classes CSS).
 `npm run build-storybook` génère un site statique dans `dist/storybook`.
 
-Le workflow `.github/workflows/storybook.yml` le publie sur GitHub Pages
-(https://brice150.github.io/Socle-UI/) à chaque push sur `main` ; la CI
-vérifie aussi qu'il se construit sur chaque pull request.
+Un seul workflow, `.github/workflows/ci.yml` :
+
+- sur une pull request (hors brouillon) : format, lint, tests, build de la
+  bibliothèque et build de Storybook ;
+- sur `main` : publication de Storybook sur GitHub Pages
+  (https://brice150.github.io/Socle-UI/), sans refaire les vérifications
+  déjà passées sur la pull request.
+
+Un changement limité à la documentation (`*.md`) ne lance rien.
 
 Chaque composant montre ses états avec les mêmes noms de stories :
 `Avec aide`, `Avec erreur`, `Désactivé`, `Vide`, `Chargement`.
