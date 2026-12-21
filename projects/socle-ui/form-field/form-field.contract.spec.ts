@@ -8,6 +8,7 @@ import { FileUploadComponent } from '@brice150/socle-ui/file-upload';
 import { InputComponent } from '@brice150/socle-ui/input';
 import { MultiSelectComponent } from '@brice150/socle-ui/multi-select';
 import { NumberStepperComponent } from '@brice150/socle-ui/number-stepper';
+import { RatingComponent } from '@brice150/socle-ui/rating';
 import { RadioGroupComponent } from '@brice150/socle-ui/radio-group';
 import { SelectComponent } from '@brice150/socle-ui/select';
 import { SliderComponent } from '@brice150/socle-ui/slider';
@@ -79,6 +80,11 @@ const cases: Record<string, FieldCase> = {
     component: RadioGroupComponent,
     inputs: { legend: 'Choix', options },
     control: 'fieldset',
+  },
+  'ui-rating': {
+    component: RatingComponent,
+    inputs: {},
+    control: '.rating',
   },
   'ui-file-upload': {
     component: FileUploadComponent,

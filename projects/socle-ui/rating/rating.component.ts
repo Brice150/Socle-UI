@@ -7,7 +7,8 @@ import {
   model,
   signal,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 
 export type RatingStar = 'full' | 'half' | 'empty';
 
@@ -28,18 +29,14 @@ const STARS = [1, 2, 3, 4, 5];
     },
   ],
 })
-export class RatingComponent implements ControlValueAccessor {
+export class RatingComponent extends UiFormField<number> {
   readonly readonly = input(false);
   readonly color = input<string>();
   readonly size = input(20);
   readonly label = input('Note');
   readonly value = model(0);
 
-  readonly disabled = signal(false);
   readonly hovered = signal<number | null>(null);
-
-  private onChange: (value: number) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
 
   readonly shown = computed(() => this.hovered() ?? this.value());
 
@@ -59,20 +56,14 @@ export class RatingComponent implements ControlValueAccessor {
     this.value.set(value ?? 0);
   }
 
-  registerOnChange(fn: (value: number) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
-  }
-
   get interactive(): boolean {
-    return !this.readonly() && !this.disabled();
+    return !this.readonly() && !this.isDisabled();
+  }
+
+  /** Désactivée mais pas en lecture seule : les étoiles restent des
+   * boutons, inactifs. */
+  get locked(): boolean {
+    return !this.readonly() && this.isDisabled();
   }
 
   starLabel(star: number): string {
