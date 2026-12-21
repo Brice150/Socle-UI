@@ -5,7 +5,7 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .stepper {
@@ -23,8 +23,21 @@
   box-shadow: var(--ring);
 }
 
+.stepper.is-invalid {
+  border-color: var(--danger);
+}
+
+.stepper.is-invalid:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--danger) 22%, transparent);
+}
+
 .stepper.is-disabled {
-  opacity: 0.6;
+  background-color: var(--surface-muted);
+  cursor: not-allowed;
+}
+
+.stepper.is-disabled .count {
+  color: var(--text-subtle);
 }
 
 .step {

@@ -5,11 +5,9 @@ import {
   forwardRef,
   input,
   model,
-  signal,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-
-let nextSliderId = 0;
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 
 /**
  * Curseur de valeur sur une plage (`input type="range"` natif) : clavier,
@@ -29,8 +27,10 @@ let nextSliderId = 0;
     },
   ],
 })
-export class SliderComponent implements ControlValueAccessor {
+export class SliderComponent extends UiFormField<number> {
   readonly label = input.required<string>();
+  /** Masque le libellé à l'écran (il reste lu par les lecteurs d'écran). */
+  readonly hideLabel = input(false);
   readonly min = input(0);
   readonly max = input(100);
   readonly step = input(1);
@@ -40,9 +40,6 @@ export class SliderComponent implements ControlValueAccessor {
   readonly minLabel = input<string>();
   readonly maxLabel = input<string>();
   readonly value = model(0);
-
-  readonly fieldId = `ui-slider-${nextSliderId++}`;
-  readonly disabled = signal(false);
 
   readonly valueText = computed(() =>
     `${this.value().toLocaleString('fr-FR')} ${this.unit()}`.trim(),
@@ -54,23 +51,8 @@ export class SliderComponent implements ControlValueAccessor {
     return span > 0 ? ((this.value() - this.min()) / span) * 100 : 0;
   });
 
-  private onChange: (value: number) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
-
   writeValue(value: number | null): void {
     this.value.set(value ?? this.min());
-  }
-
-  registerOnChange(fn: (value: number) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
   }
 
   handleInput(event: Event): void {

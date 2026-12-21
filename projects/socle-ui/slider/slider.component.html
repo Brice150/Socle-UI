@@ -1,6 +1,12 @@
-<div class="field">
+<div class="field" [class.is-invalid]="error()">
   <div class="head">
-    <label class="ui-label" [attr.for]="fieldId">{{ label() }}</label>
+    <label
+      class="ui-label"
+      [class.visually-hidden]="hideLabel()"
+      [id]="labelId"
+      [attr.for]="fieldId"
+      >{{ label() }}</label
+    >
     @if (showValue()) {
       <output class="ui-num value" [attr.for]="fieldId">{{
         valueText()
@@ -15,8 +21,10 @@
     [max]="max()"
     [step]="step()"
     [value]="value()"
-    [disabled]="disabled()"
+    [disabled]="isDisabled()"
     [attr.aria-valuetext]="valueText()"
+    [attr.aria-invalid]="error() ? true : null"
+    [attr.aria-describedby]="describedBy()"
     [style.--fill.%]="fill()"
     (input)="handleInput($event)"
     (blur)="handleBlur()"
@@ -26,5 +34,16 @@
       <span>{{ minLabel() }}</span>
       <span>{{ maxLabel() }}</span>
     </div>
+  }
+  @if (error()) {
+    <span class="ui-error" [id]="errorId">
+      <i class="bx bx-error-circle" aria-hidden="true"></i>
+      <span>{{ error() }}</span>
+    </span>
+  } @else if (hint()) {
+    <span class="ui-hint" [id]="hintId">
+      <i class="bx bx-info-circle" aria-hidden="true"></i>
+      <span>{{ hint() }}</span>
+    </span>
   }
 </div>

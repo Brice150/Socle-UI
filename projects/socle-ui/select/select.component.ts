@@ -10,7 +10,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 
 export interface SelectOption {
   value: string;
@@ -18,8 +19,6 @@ export interface SelectOption {
   color?: string;
   icon?: string;
 }
-
-let nextSelectId = 0;
 
 /** Comparaison sans casse ni accents (« eleve » trouve « Élevé »). */
 export function normalize(text: string): string {
@@ -45,12 +44,15 @@ export function normalize(text: string): string {
     },
   ],
 })
-export class SelectComponent implements ControlValueAccessor {
+export class SelectComponent extends UiFormField<string> {
   /** Largeur du champ (« 8rem », « 50% ») ; par défaut, toute la largeur
    * disponible, ou la variable `--ui-control-width`. */
   readonly width = input<string | null>(null);
-  /** Nom accessible de la liste ; à défaut, le texte indicatif. */
+  /** Libellé affiché au-dessus du champ ; à défaut, le texte indicatif
+   * sert de nom accessible. */
   readonly label = input<string>();
+  /** Masque le libellé à l'écran (il reste lu par les lecteurs d'écran). */
+  readonly hideLabel = input(false);
   readonly options = input.required<SelectOption[]>();
   readonly placeholder = input('Sélectionner');
   /** Ajoute un champ de recherche en tête de la liste (longues listes). */
@@ -59,17 +61,13 @@ export class SelectComponent implements ControlValueAccessor {
   readonly value = model<string>('');
   readonly query = signal('');
 
-  readonly panelId = `ui-select-panel-${nextSelectId++}`;
+  readonly panelId = `${this.fieldId}-panel`;
   readonly open = signal(false);
   readonly panelWidth = signal(0);
-  readonly disabled = signal(false);
 
   private readonly trigger =
     viewChild.required<ElementRef<HTMLElement>>('trigger');
   private readonly search = viewChild<ElementRef<HTMLInputElement>>('search');
-
-  private onChange: (value: string) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
 
   readonly visibleOptions = computed(() => {
     const query = normalize(this.query());
@@ -88,20 +86,8 @@ export class SelectComponent implements ControlValueAccessor {
     this.value.set(value ?? '');
   }
 
-  registerOnChange(fn: (value: string) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
-  }
-
   toggle(): void {
-    if (this.disabled()) {
+    if (this.isDisabled()) {
       return;
     }
 

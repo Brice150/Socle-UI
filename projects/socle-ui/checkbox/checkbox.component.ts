@@ -1,15 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   forwardRef,
   input,
   model,
-  signal,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-
-let nextCheckboxId = 0;
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 
 /**
  * Case à cocher avec libellé cliquable, aide et erreur reliées au champ
@@ -28,47 +25,17 @@ let nextCheckboxId = 0;
     },
   ],
 })
-export class CheckboxComponent implements ControlValueAccessor {
+export class CheckboxComponent extends UiFormField<boolean> {
   /** Libellé texte ; un libellé riche (lien…) se passe en contenu projeté. */
   readonly label = input('');
-  /** Aide sous le libellé, reliée au champ par `aria-describedby`. */
-  readonly hint = input<string>();
-  readonly error = input<string>();
   /** État « en partie » (case parente d'une liste partiellement cochée). */
   readonly indeterminate = input(false);
-  /** Désactive la case hors formulaire réactif. */
-  readonly disabled = input(false);
   readonly checked = model(false);
 
-  readonly fieldId = `ui-checkbox-${nextCheckboxId++}`;
-  private readonly formDisabled = signal(false);
-  readonly isDisabled = computed(() => this.formDisabled() || this.disabled());
-
-  private onChange: (value: boolean) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
-
-  describedBy(): string | null {
-    const ids = [
-      this.hint() ? `${this.fieldId}-hint` : '',
-      this.error() ? `${this.fieldId}-error` : '',
-    ].filter(Boolean);
-    return ids.length ? ids.join(' ') : null;
-  }
+  protected override readonly keepsHintWithError = true;
 
   writeValue(value: boolean | null): void {
     this.checked.set(!!value);
-  }
-
-  registerOnChange(fn: (value: boolean) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.formDisabled.set(isDisabled);
   }
 
   handleChange(event: Event): void {

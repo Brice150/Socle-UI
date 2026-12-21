@@ -2,10 +2,15 @@
   <label
     class="ui-label"
     [class.visually-hidden]="hideLabel()"
+    [id]="labelId"
     [attr.for]="fieldId"
     >{{ label() }}</label
   >
-  <div class="stepper" [class.is-disabled]="disabled()">
+  <div
+    class="stepper"
+    [class.is-invalid]="error()"
+    [class.is-disabled]="isDisabled()"
+  >
     <button
       type="button"
       class="step"
@@ -21,8 +26,9 @@
       type="text"
       inputmode="decimal"
       [value]="value()"
-      [disabled]="disabled()"
-      [attr.aria-describedby]="hint() ? fieldId + '-hint' : null"
+      [disabled]="isDisabled()"
+      [attr.aria-invalid]="error() ? true : null"
+      [attr.aria-describedby]="describedBy()"
       (input)="handleInput($event)"
       (blur)="handleBlur($event)"
       (keydown)="handleKeydown($event)"
@@ -40,8 +46,13 @@
       <i class="bx bx-plus" aria-hidden="true"></i>
     </button>
   </div>
-  @if (hint()) {
-    <span class="ui-hint" [id]="fieldId + '-hint'">
+  @if (error()) {
+    <span class="ui-error" [id]="errorId">
+      <i class="bx bx-error-circle" aria-hidden="true"></i>
+      <span>{{ error() }}</span>
+    </span>
+  } @else if (hint()) {
+    <span class="ui-hint" [id]="hintId">
       <i class="bx bx-info-circle" aria-hidden="true"></i>
       <span>{{ hint() }}</span>
     </span>

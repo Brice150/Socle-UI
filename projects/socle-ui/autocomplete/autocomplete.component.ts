@@ -12,7 +12,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 import { StringUtility } from '@brice150/socle-ui/utils';
 
 export interface AutocompleteOption {
@@ -24,14 +25,13 @@ export interface AutocompleteOption {
   removable?: boolean;
 }
 
-let nextAutocompleteId = 0;
-
 @Component({
   selector: 'ui-autocomplete',
   imports: [OverlayModule],
   templateUrl: './autocomplete.component.html',
   styleUrl: './autocomplete.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[style.width]': 'width()' },
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -40,13 +40,20 @@ let nextAutocompleteId = 0;
     },
   ],
 })
-export class AutocompleteComponent implements ControlValueAccessor {
+export class AutocompleteComponent extends UiFormField<string> {
+  /** Largeur du champ (« 8rem », « 50% ») ; par défaut, toute la largeur
+   * disponible, ou la variable `--ui-control-width`. */
+  readonly width = input<string | null>(null);
+  /** Libellé affiché au-dessus du champ ; à défaut, le texte indicatif
+   * sert de nom accessible. */
+  readonly label = input<string>();
+  /** Masque le libellé à l'écran (il reste lu par les lecteurs d'écran). */
+  readonly hideLabel = input(false);
   readonly options = input.required<AutocompleteOption[]>();
   readonly placeholder = input('Rechercher…');
   readonly icon = input<string>();
   readonly emptyLabel = input('Aucun résultat');
   readonly createLabel = input<string>();
-  readonly error = input<string>();
   readonly freeText = input(false);
   readonly resetOnSelect = input(false);
   readonly filter = input(true);
@@ -57,10 +64,9 @@ export class AutocompleteComponent implements ControlValueAccessor {
   readonly submitted = output<string>();
   readonly removed = output<AutocompleteOption>();
 
-  readonly panelId = `ui-autocomplete-panel-${nextAutocompleteId++}`;
+  readonly panelId = `${this.fieldId}-panel`;
   readonly open = signal(false);
   readonly panelWidth = signal(0);
-  readonly disabled = signal(false);
   readonly query = model('');
 
   private readonly field =
@@ -69,8 +75,6 @@ export class AutocompleteComponent implements ControlValueAccessor {
     viewChild.required<ElementRef<HTMLInputElement>>('inputRef');
 
   private refocusing = false;
-  private onChange: (value: string) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
 
   readonly selected = computed(() =>
     this.options().find((option) => option.value === this.value()),
@@ -103,6 +107,7 @@ export class AutocompleteComponent implements ControlValueAccessor {
   });
 
   constructor() {
+    super();
     effect(() => {
       const selected = this.selected();
 
@@ -118,18 +123,6 @@ export class AutocompleteComponent implements ControlValueAccessor {
     if (!value) {
       this.query.set('');
     }
-  }
-
-  registerOnChange(fn: (value: string) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
   }
 
   handleInput(event: Event): void {
@@ -149,7 +142,7 @@ export class AutocompleteComponent implements ControlValueAccessor {
   }
 
   openPanel(): void {
-    if (this.disabled() || this.open()) {
+    if (this.isDisabled() || this.open()) {
       return;
     }
 

@@ -9,7 +9,8 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 
 export type FileRejectionReason = 'type' | 'size' | 'count';
 
@@ -24,8 +25,6 @@ interface FileEntry {
   /** URL d'aperçu (images seulement), libérée au retrait. */
   preview: string | null;
 }
-
-let nextFileUploadId = 0;
 
 /** « 1,4 Mo », « 820 Ko », « 12 o ». */
 export function formatFileSize(bytes: number): string {
@@ -93,9 +92,8 @@ export function matchesAccept(file: File, accept: string): boolean {
     },
   ],
 })
-export class FileUploadComponent implements ControlValueAccessor {
+export class FileUploadComponent extends UiFormField<File[]> {
   readonly label = input('Ajouter des fichiers');
-  readonly hint = input<string>();
   /** Filtre au format de l'attribut HTML `accept` (« image/*,.pdf »). */
   readonly accept = input('');
   readonly multiple = input(true);
@@ -106,14 +104,11 @@ export class FileUploadComponent implements ControlValueAccessor {
   readonly previews = input(true);
   /** Présentation des fichiers : liste ou grille de vignettes. */
   readonly layout = input<'list' | 'grid'>('list');
-  readonly error = input<string>();
 
   readonly rejected = output<FileRejection[]>();
 
-  readonly fieldId = `ui-file-upload-${nextFileUploadId++}`;
   readonly entries = signal<FileEntry[]>([]);
   readonly dragging = signal(false);
-  readonly disabled = signal(false);
   readonly announcement = signal('');
   readonly rejections = signal<FileRejection[]>([]);
 
@@ -138,17 +133,17 @@ export class FileUploadComponent implements ControlValueAccessor {
   readonly formatSize = formatFileSize;
 
   private dragDepth = 0;
-  private onChange: (files: File[]) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
 
   constructor() {
+    super();
     inject(DestroyRef).onDestroy(() => this.revokeAll(this.entries()));
   }
 
-  describedBy(): string {
-    return [`${this.fieldId}-hint`, this.error() ? `${this.fieldId}-error` : '']
-      .filter(Boolean)
-      .join(' ');
+  protected override readonly keepsHintWithError = true;
+
+  /** L'aide porte aussi les contraintes (taille, nombre). */
+  override showsHint(): boolean {
+    return !!(this.hint() || this.constraints());
   }
 
   writeValue(files: File[] | null): void {
@@ -156,21 +151,9 @@ export class FileUploadComponent implements ControlValueAccessor {
     this.entries.set((files ?? []).map((file) => this.entry(file)));
   }
 
-  registerOnChange(fn: (files: File[]) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
-  }
-
   handleDragEnter(event: DragEvent): void {
     event.preventDefault();
-    if (this.disabled()) {
+    if (this.isDisabled()) {
       return;
     }
     this.dragDepth++;
@@ -180,7 +163,7 @@ export class FileUploadComponent implements ControlValueAccessor {
   handleDragOver(event: DragEvent): void {
     event.preventDefault();
     if (event.dataTransfer) {
-      event.dataTransfer.dropEffect = this.disabled() ? 'none' : 'copy';
+      event.dataTransfer.dropEffect = this.isDisabled() ? 'none' : 'copy';
     }
   }
 
@@ -195,7 +178,7 @@ export class FileUploadComponent implements ControlValueAccessor {
     event.preventDefault();
     this.dragDepth = 0;
     this.dragging.set(false);
-    if (!this.disabled()) {
+    if (!this.isDisabled()) {
       this.add(Array.from(event.dataTransfer?.files ?? []));
     }
   }

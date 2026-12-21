@@ -10,7 +10,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 import { DateKeyUtility } from '@brice150/socle-ui/utils';
 
 export interface CalendarDay {
@@ -35,8 +36,6 @@ export interface DatePickerCell {
 const WEEK_DAYS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 const YEARS_PER_PAGE = 12;
 
-let nextDateId = 0;
-
 @Component({
   selector: 'ui-date-field',
   imports: [OverlayModule],
@@ -52,31 +51,27 @@ let nextDateId = 0;
     },
   ],
 })
-export class DateFieldComponent implements ControlValueAccessor {
+export class DateFieldComponent extends UiFormField<string> {
   /** Largeur du champ (« 8rem », « 50% ») ; par défaut, toute la largeur
    * disponible, ou la variable `--ui-control-width`. */
   readonly width = input<string | null>(null);
   readonly label = input<string>();
+  /** Masque le libellé à l'écran (il reste lu par les lecteurs d'écran). */
+  readonly hideLabel = input(false);
   readonly placeholder = input('Choisir une date');
   readonly min = input<string>();
   readonly max = input<string>();
-  readonly hint = input<string>();
-  readonly error = input<string>();
   readonly value = model<string>('');
 
-  readonly panelId = `ui-calendar-panel-${nextDateId++}`;
+  readonly panelId = `${this.fieldId}-panel`;
   readonly weekDays = WEEK_DAYS;
   readonly open = signal(false);
-  readonly disabled = signal(false);
   readonly panelWidth = signal(0);
   readonly viewDate = signal(new Date());
   readonly view = signal<CalendarView>('days');
 
   private readonly trigger =
     viewChild.required<ElementRef<HTMLElement>>('trigger');
-
-  private onChange: (value: string) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
 
   readonly display = computed(() => {
     const value = this.value();
@@ -195,20 +190,8 @@ export class DateFieldComponent implements ControlValueAccessor {
     this.syncView();
   }
 
-  registerOnChange(fn: (value: string) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
-  }
-
   toggle(): void {
-    if (this.disabled()) {
+    if (this.isDisabled()) {
       return;
     }
 

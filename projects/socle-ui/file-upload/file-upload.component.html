@@ -8,14 +8,14 @@
     aria-hidden="true"
     [accept]="accept()"
     [multiple]="multiple()"
-    [disabled]="disabled() || full()"
+    [disabled]="isDisabled() || full()"
     (change)="handleChange($event)"
   />
   <button
     type="button"
     class="zone"
     [class.is-dragging]="dragging()"
-    [disabled]="disabled() || full()"
+    [disabled]="isDisabled() || full()"
     [attr.aria-describedby]="describedBy()"
     (click)="field.click()"
     (dragenter)="handleDragEnter($event)"
@@ -31,17 +31,22 @@
       }}
     </span>
   </button>
-  <span class="ui-hint" [id]="fieldId + '-hint'">
-    {{ hint() }}
-    @if (constraints()) {
-      @if (hint()) {
-        ·
+  @if (showsHint()) {
+    <span class="ui-hint" [id]="hintId">
+      {{ hint() }}
+      @if (constraints()) {
+        @if (hint()) {
+          ·
+        }
+        {{ constraints() }}
       }
-      {{ constraints() }}
-    }
-  </span>
+    </span>
+  }
   @if (error()) {
-    <span class="ui-error" [id]="fieldId + '-error'">{{ error() }}</span>
+    <span class="ui-error" [id]="errorId">
+      <i class="bx bx-error-circle" aria-hidden="true"></i>
+      <span>{{ error() }}</span>
+    </span>
   }
 
   @if (rejections().length) {
@@ -80,7 +85,7 @@
             type="button"
             class="ui-btn ui-btn-ghost-danger ui-btn-icon ui-btn-sm remove"
             [attr.aria-label]="'Retirer ' + entry.file.name"
-            [disabled]="disabled()"
+            [disabled]="isDisabled()"
             (click)="remove(i)"
           >
             <i class="bx bx-x" aria-hidden="true"></i>
@@ -92,7 +97,7 @@
       <button
         type="button"
         class="ui-btn ui-btn-ghost ui-btn-sm clear"
-        [disabled]="disabled()"
+        [disabled]="isDisabled()"
         (click)="clear()"
       >
         Tout retirer
