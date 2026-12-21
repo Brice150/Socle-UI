@@ -21,6 +21,7 @@ import {
   ScrollLockUtility,
   StringUtility,
 } from '@brice150/socle-ui/utils';
+import { SpinnerComponent } from '@brice150/socle-ui/spinner';
 import { UiCommand } from './command';
 import { CommandPaletteService } from './command-palette.service';
 
@@ -35,10 +36,14 @@ let nextPaletteId = 0;
  * Les commandes viennent de `commands`, de celles ajoutées à la volée par
  * les pages (`CommandPaletteService.register`) et, pour une saisie donnée,
  * de `create` (« Créer la tâche “appeler la banque” »).
+ *
+ * Sans saisie, la liste montre `recent` puis les commandes, sauf celles
+ * marquées `searchOnly`. Pendant la saisie, les commandes `pinned` passent
+ * en tête.
  */
 @Component({
   selector: 'ui-command-palette',
-  imports: [A11yModule],
+  imports: [A11yModule, SpinnerComponent],
   templateUrl: './command-palette.component.html',
   styleUrl: './command-palette.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -46,6 +51,9 @@ let nextPaletteId = 0;
 export class CommandPaletteComponent {
   /** Commandes fixes de l'application (pages, actions fréquentes). */
   readonly commands = input<readonly UiCommand[]>([]);
+  /** Commandes récentes, en tête de la liste de départ et absentes des
+   * résultats de la saisie. */
+  readonly recent = input<readonly UiCommand[]>([]);
   /** Commandes calculées d'après la saisie (créations), affichées après
    * les résultats. */
   readonly create = input<((query: string) => UiCommand[]) | null>(null);
@@ -55,6 +63,12 @@ export class CommandPaletteComponent {
   /** Écoute Ctrl K / ⌘ K sur toute la page. */
   readonly shortcut = input(true);
   readonly emptyText = input('Aucun résultat');
+  /** Des commandes sont en cours de chargement : un indicateur suit les
+   * résultats de la saisie. */
+  readonly loading = input(false);
+  /** Affiche le bouton d'ouverture ; sans lui, la palette s'ouvre par le
+   * raccourci ou par `CommandPaletteService.open()` depuis un autre bouton. */
+  readonly showTrigger = input(true);
   /** Nombre maximal de résultats affichés pendant la saisie. */
   readonly limit = input(40);
   /** Commande choisie (après navigation et action éventuelles). */
@@ -67,7 +81,7 @@ export class CommandPaletteComponent {
   private readonly searchInput =
     viewChild<ElementRef<HTMLInputElement>>('searchInput');
   private readonly trigger =
-    viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
+    viewChild<ElementRef<HTMLButtonElement>>('trigger');
   private previousFocus: HTMLElement | null = null;
 
   private readonly id = nextPaletteId++;
@@ -99,7 +113,10 @@ export class CommandPaletteComponent {
       .filter(Boolean);
 
     if (!words.length) {
-      return [...this.all()];
+      return [
+        ...this.recent(),
+        ...this.all().filter((command) => !command.searchOnly),
+      ];
     }
 
     const matches = this.all()
@@ -111,7 +128,12 @@ export class CommandPaletteComponent {
       })
       .slice(0, this.limit());
 
-    return [...matches, ...(this.create()?.(this.query().trim()) ?? [])];
+    const found = [...matches, ...(this.create()?.(this.query().trim()) ?? [])];
+
+    return [
+      ...found.filter((command) => command.pinned),
+      ...found.filter((command) => !command.pinned),
+    ];
   });
 
   readonly activeId = computed(() =>
@@ -240,13 +262,14 @@ export class CommandPaletteComponent {
   }
 
   private onOpen(): void {
-    this.query.set('');
+    this.query.set(this.palette.initialQuery());
     this.activeIndex.set(0);
     this.layer.set(LayerUtility.next());
     ScrollLockUtility.lock(this.document);
     this.previousFocus =
       (this.document.activeElement as HTMLElement | null) ??
-      this.trigger().nativeElement;
+      this.trigger()?.nativeElement ??
+      null;
     setTimeout(() => this.searchInput()?.nativeElement.focus());
   }
 

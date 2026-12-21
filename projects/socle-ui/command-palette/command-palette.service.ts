@@ -9,13 +9,18 @@ import { UiCommand } from './command';
 @Injectable({ providedIn: 'root' })
 export class CommandPaletteService {
   readonly isOpen = signal(false);
+  /** Texte placé dans le champ à la dernière ouverture. */
+  readonly initialQuery = signal('');
 
   private readonly sets = signal<readonly (readonly UiCommand[])[]>([]);
 
   /** Commandes ajoutées à la volée, dans leur ordre d'ajout. */
   readonly registered = computed(() => this.sets().flat());
 
-  open(): void {
+  /** Ouvre la palette, avec éventuellement un début de saisie
+   * (« tâche  » pour proposer directement une création). */
+  open(query = ''): void {
+    this.initialQuery.set(query);
     this.isOpen.set(true);
   }
 
@@ -24,7 +29,11 @@ export class CommandPaletteService {
   }
 
   toggle(): void {
-    this.isOpen.update((open) => !open);
+    if (this.isOpen()) {
+      this.close();
+    } else {
+      this.open();
+    }
   }
 
   /**
