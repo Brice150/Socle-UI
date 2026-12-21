@@ -101,7 +101,7 @@ Les états se déclarent de la même façon partout ; la story
 ### Champs de formulaire
 
 Tous les champs (`ui-input`, `ui-textarea`, `ui-number`, `ui-select`, `ui-multi-select`,
-`ui-autocomplete`, `ui-date-field`, `ui-time-field`, `ui-number-stepper`,
+`ui-autocomplete`, `ui-date`, `ui-time`, `ui-quantity`,
 `ui-slider`, `ui-rating`, `ui-checkbox`, `ui-switch`, `ui-radio-group`,
 `ui-file-upload`) héritent de `UiFormField` et exposent :
 

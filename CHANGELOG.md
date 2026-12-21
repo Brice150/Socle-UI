@@ -2,6 +2,22 @@
 
 ## 1.1.0
 
+### Noms plus simples
+
+Plusieurs composants changent de nom (sélecteur, classe et point d'entrée) :
+
+| Avant                                          | Après                                      |
+| ---------------------------------------------- | ------------------------------------------ |
+| `ui-date-field` (`DateFieldComponent`)         | `ui-date` (`DateComponent`)                |
+| `ui-time-field` (`TimeFieldComponent`)         | `ui-time` (`TimeComponent`)                |
+| `ui-search-field` (`SearchFieldComponent`)     | `ui-search` (`SearchComponent`)            |
+| `ui-number-stepper` (`NumberStepperComponent`) | `ui-quantity` (`QuantityComponent`)        |
+| `ui-user-avatar` (`UserAvatarComponent`)       | `ui-avatar` (`AvatarComponent`)            |
+| `ui-dropzone` (`DropzoneComponent`)            | `ui-image-upload` (`ImageUploadComponent`) |
+
+Les imports suivent : `@brice150/socle-ui/date`, `/time`, `/search`,
+`/quantity`, `/avatar`, `/image-upload`. Les entrées et sorties ne changent pas.
+
 ### Champs texte : trois composants
 
 - `ui-input` ne sert plus qu'à la saisie sur une ligne (`text`, `email`,
@@ -25,7 +41,7 @@ reçoit un nombre et non plus une chaîne comme « 72.5 »).
   Entrée, Échap ; raccourci Ctrl K ou ⌘ K). Les pages ajoutent leurs
   commandes à la volée avec `CommandPaletteService.register()` ; `create`
   propose des créations d'après la saisie.
-- `ui-search-field` perd l'entrée `shortcut` : le raccourci appartient à la
+- `ui-search` perd l'entrée `shortcut` : le raccourci appartient à la
   palette.
 
 ### Correctifs
@@ -42,13 +58,13 @@ reçoit un nombre et non plus une chaîne comme « 72.5 »).
   commun de tous les champs (`hint`, `error`, `disabled`, branchement
   `ControlValueAccessor`, liaisons `aria-describedby` / `aria-invalid`).
 - `ui-select`, `ui-multi-select`, `ui-autocomplete`, `ui-slider`,
-  `ui-number-stepper`, `ui-rating` et `ui-radio-group` gagnent les entrées
+  `ui-quantity`, `ui-rating` et `ui-radio-group` gagnent les entrées
   qui leur manquaient (`hint`, `error`, `disabled`).
 - `disabled` s'utilise désormais sur tous les champs, en plus de
   `control.disable()`.
 - Champs à déclencheur (listes, date, heure) désactivés : hors de l'ordre de
   tabulation et `aria-disabled`.
-- `ui-input`, `ui-date-field`, `ui-time-field`, `ui-autocomplete` : aide et
+- `ui-input`, `ui-date`, `ui-time`, `ui-autocomplete` : aide et
   erreur reliées au champ par `aria-describedby` (elles ne l'étaient pas).
 - `ui-autocomplete` : nom accessible (il n'en avait pas) et entrée `width`.
 

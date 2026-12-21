@@ -5,7 +5,7 @@ import {
   model,
 } from '@angular/core';
 import { DateKeyUtility } from '@brice150/socle-ui/utils';
-import { DateFieldComponent } from '@brice150/socle-ui/date-field';
+import { DateComponent } from '@brice150/socle-ui/date';
 
 export interface DateRange {
   from: string;
@@ -15,17 +15,17 @@ export interface DateRange {
 /** Deux dates « du … au … », chacune facultative (clés AAAA-MM-JJ). */
 @Component({
   selector: 'ui-date-range',
-  imports: [DateFieldComponent],
+  imports: [DateComponent],
   template: `
     <div class="range">
-      <ui-date-field
+      <ui-date
         label="Du"
         placeholder="Début"
         [max]="to() || undefined"
         [value]="from()"
         (valueChange)="from.set($event)"
       />
-      <ui-date-field
+      <ui-date
         label="Au"
         placeholder="Fin"
         [min]="from() || undefined"

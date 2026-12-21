@@ -25,7 +25,7 @@ describe('DateRangeComponent', () => {
   it('n affiche pas le bouton d effacement sans date', async () => {
     const element = await mount('', '');
 
-    expect(element.querySelectorAll('ui-date-field')).toHaveLength(2);
+    expect(element.querySelectorAll('ui-date')).toHaveLength(2);
     expect(element.querySelector('.clear')).toBeNull();
   });
 
@@ -44,7 +44,7 @@ describe('DateRangeComponent', () => {
 
   it('reprend une date choisie dans chaque champ', async () => {
     const element = await mount('', '');
-    const fields = element.querySelectorAll('ui-date-field');
+    const fields = element.querySelectorAll('ui-date');
     expect(fields).toHaveLength(2);
 
     fixture.componentInstance.from.set('2026-03-01');
