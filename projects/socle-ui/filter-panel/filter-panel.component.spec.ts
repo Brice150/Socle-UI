@@ -173,9 +173,11 @@ describe('FilterPanelComponent', () => {
       kinds: ['a', 'b'],
       done: true,
     });
-    expect(element.querySelector('.active-filter')?.textContent).toContain(
-      'A, B',
-    );
+    // Plusieurs valeurs : la première puis « +1 », la liste complète au
+    // survol et pour les lecteurs d'écran.
+    const edit = element.querySelector<HTMLElement>('.active-filter-edit')!;
+    expect(edit.textContent?.replace(/\s+/g, '')).toBe('A+1');
+    expect(edit.getAttribute('aria-label')).toBe('Modifier le filtre : A, B');
 
     panel.closeEdit();
     host.detectChanges();

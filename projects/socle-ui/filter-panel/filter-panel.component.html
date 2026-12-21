@@ -22,7 +22,9 @@
     <button
       type="button"
       class="active-filter-edit"
-      [title]="'Modifier le filtre : ' + filter.label"
+      [uiTooltip]="filter.label"
+      tooltipPlacement="bottom"
+      [attr.aria-label]="'Modifier le filtre : ' + filter.label"
       aria-haspopup="dialog"
       [attr.aria-expanded]="isEditing(filter)"
       (click)="edit(filter, chip)"
@@ -30,7 +32,11 @@
       @if (filter.icon) {
         <i class="bx {{ filter.icon }}" aria-hidden="true"></i>
       }
-      <span>{{ filter.label }}</span>
+      @let shown = chipText(filter);
+      <span>{{ shown.text }}</span>
+      @if (shown.more) {
+        <span class="active-filter-more ui-num">+{{ shown.more }}</span>
+      }
     </button>
     <button
       type="button"

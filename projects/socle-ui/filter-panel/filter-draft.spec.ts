@@ -143,6 +143,73 @@ describe('FilterDraft', () => {
     expect(draft.appliedCount()).toBe(0);
   });
 
+  it('combine plusieurs espaces en OU dans une seule puce', () => {
+    const spaces = signal<string[]>(['Pro']);
+    const applied = signal<Sample>(DEFAULTS);
+    const draft = new FilterDraft<Sample>({
+      read: () => applied(),
+      write: (value) => applied.set(value),
+      defaults: () => DEFAULTS,
+      describe: () => [],
+      spaces: {
+        read: () => spaces(),
+        write: (value) => spaces.set(value),
+        icon: () => 'bxs-briefcase',
+      },
+    });
+
+    draft.open();
+    expect(draft.spaces()).toEqual(['Pro']);
+    draft.toggleSpace('Projets');
+    expect(draft.hasSpace('Projets')).toBe(true);
+    expect(draft.draftCount()).toBe(1);
+    draft.apply();
+    expect(spaces()).toEqual(['Pro', 'Projets']);
+
+    // Une seule puce, un seul filtre compté.
+    const [chip] = draft.chips();
+    expect(chip).toEqual(
+      expect.objectContaining({
+        label: 'Pro, Projets',
+        items: ['Pro', 'Projets'],
+        icon: 'bxs-briefcase',
+        space: true,
+      }),
+    );
+    expect(draft.appliedCount()).toBe(1);
+
+    // La croix retire tout le filtre d'espace.
+    draft.remove(chip);
+    expect(spaces()).toEqual([]);
+    expect(draft.chips()).toEqual([]);
+  });
+
+  it('remplace l espace unique au lieu de l ajouter', () => {
+    let space: string | null = 'Pro';
+    const draft = new FilterDraft<Sample>({
+      read: () => DEFAULTS,
+      write: () => undefined,
+      defaults: () => DEFAULTS,
+      describe: () => [],
+      space: { read: () => space, write: (value) => (space = value) },
+    });
+
+    draft.open();
+    draft.toggleSpace('Perso');
+    expect(draft.space()).toBe('Perso');
+    draft.toggleSpace('Perso');
+    expect(draft.space()).toBeNull();
+  });
+
+  it('garde la liste des valeurs d un choix multiple pour sa puce', () => {
+    const value = { ...DEFAULTS, kinds: ['a', 'b'] };
+    const [chip] = ActiveFilters.many(value, 'kinds', (item) =>
+      item.toUpperCase(),
+    );
+    expect(chip.label).toBe('A, B');
+    expect(chip.items).toEqual(['A', 'B']);
+  });
+
   it('retire un filtre a la fois depuis sa puce', () => {
     const { applied, draft } = build();
     applied.set({

@@ -90,4 +90,68 @@ const meta: Meta<FilterPanelComponent> = {
 };
 
 export default meta;
-export const Simple: StoryObj<FilterPanelComponent> = {};
+type Story = StoryObj<FilterPanelComponent>;
+
+export const Simple: Story = {};
+
+const spaces = [
+  { value: 'Perso', label: 'Perso', icon: 'bxs-home' },
+  { value: 'Pro', label: 'Pro', icon: 'bxs-briefcase' },
+  { value: 'Projets', label: 'Projets', icon: 'bxs-rocket' },
+];
+
+function multiSpaceDraft(): FilterDraft<Filters> {
+  const applied = signal<Filters>({
+    priorities: ['high', 'medium'],
+    from: '',
+    to: '',
+    late: false,
+  });
+  const chosen = signal<string[]>(['Pro', 'Projets']);
+  return new FilterDraft<Filters>({
+    read: () => applied(),
+    write: (value) => applied.set(value),
+    defaults: () => ({ priorities: [], from: '', to: '', late: false }),
+    describe: (value) =>
+      ActiveFilters.many(
+        value,
+        'priorities',
+        (item) => priorities.find((chip) => chip.value === item)?.label ?? item,
+        'bx-flag',
+      ),
+    spaces: {
+      read: () => chosen(),
+      write: (value) => chosen.set(value),
+      icon: (space) =>
+        spaces.find((chip) => chip.value === space)?.icon ?? 'bx-folder',
+    },
+  });
+}
+
+export const PlusieursValeurs: Story = {
+  name: 'Plusieurs valeurs en « OU » (spaces)',
+  render: () => ({
+    props: { draft: multiSpaceDraft(), priorities, spaces },
+    moduleMetadata: {
+      imports: [FilterSectionComponent, FilterOptionsComponent],
+    },
+    template: `<ui-filter-panel page="Tâches" [draft]="draft" noun="tâches">
+      <ui-filter-section label="Espace" [space]="true">
+        <ui-filter-options [chips]="spaces" [values]="draft.spaces()"
+          (valuesChange)="draft.spaces.set($event)" />
+      </ui-filter-section>
+      <ui-filter-section label="Priorité" [keys]="['priorities']">
+        <ui-filter-options [chips]="priorities" [values]="draft.value().priorities"
+          (valuesChange)="draft.set('priorities', $event)" />
+      </ui-filter-section>
+    </ui-filter-panel>`,
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Plusieurs valeurs d’une même catégorie se combinent en « OU » : la puce affiche « Pro +1 » et la liste complète au survol. Un clic sur la puce rouvre ses choix, sa croix retire toute la catégorie. Avec `spaces` (au lieu de `space`), l’espace de la page accepte lui aussi plusieurs valeurs.',
+      },
+    },
+  },
+};

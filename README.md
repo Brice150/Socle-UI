@@ -139,6 +139,25 @@ Pendant un chargement, la zone porte `aria-busy="true"` et un texte
 chargement des formes des pays, puis « La carte n'a pas pu être chargée » si
 le fichier est introuvable (voir `UI_WORLD_MAP_URL`).
 
+### Filtres à plusieurs valeurs
+
+Plusieurs valeurs d'une même catégorie se combinent en « OU ». La puce du
+volet de filtres affiche la première suivie de « +N » (« Pro +1 ») et la liste
+complète au survol ; un clic rouvre ses choix, sa croix retire la catégorie.
+Pour l'espace de la page, passer `spaces` (plusieurs espaces) au lieu de
+`space` (un seul) à `FilterDraft` :
+
+```ts
+new FilterDraft<Filters>({
+  // …
+  spaces: {
+    read: () => this.spaces(), // string[] ; vide = tous
+    write: (spaces) => this.spaces.set(spaces),
+    icon: (space) => SPACE_ICONS[space],
+  },
+});
+```
+
 ## Thème
 
 ### Clair et sombre

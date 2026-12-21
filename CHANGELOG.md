@@ -32,6 +32,18 @@ seulement), ajouter `[hideLabel]="true"`.
 - `ui-geo-map` : message pendant le chargement de la carte et en cas
   d'échec (`WorldMapService.status`).
 
+### Filtres : plusieurs valeurs en « OU »
+
+- Une puce de filtre à plusieurs valeurs affiche la première suivie de
+  « +N » (« Pro +1 »), et la liste complète au survol (`uiTooltip`) et pour
+  les lecteurs d'écran. Un clic rouvre ses choix ; sa croix retire toute la
+  catégorie.
+- `ActiveFilter.items` : valeurs d'un filtre à choix multiples
+  (`ActiveFilters.many` le remplit).
+- `FilterDraftConfig.spaces` : comme `space`, mais plusieurs espaces à la
+  fois (`draft.spaces`, `draft.toggleSpace()`, `draft.hasSpace()`). `space`
+  ne change pas.
+
 ### Corrections
 
 - Boutons radio : options trop espacées quand l'application ne pose pas
