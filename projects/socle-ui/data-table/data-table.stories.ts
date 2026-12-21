@@ -121,8 +121,3 @@ export const Vide: Story = { args: { rows: [] } };
 export const Chargement: Story = {
   args: { loading: true, rows: [] },
 };
-
-export const Rechargement: Story = {
-  name: 'Rechargement (lignes masquées)',
-  args: { loading: true, loadingRows: 5 },
-};

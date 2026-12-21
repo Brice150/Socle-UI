@@ -1,5 +1,6 @@
 import { registerLocaleData } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
+import { provideLocationMocks } from '@angular/common/testing';
 import localeFr from '@angular/common/locales/fr';
 import { LOCALE_ID } from '@angular/core';
 import { provideRouter, withDisabledInitialNavigation } from '@angular/router';
@@ -24,6 +25,10 @@ const preview: Preview = {
         { provide: LOCALE_ID, useValue: 'fr-FR' },
         provideHttpClient(),
         provideRouter([], withDisabledInitialNavigation()),
+        // Un clic sur un lien de story (fil d'Ariane, rail…) navigue en
+        // mémoire, sans changer l'URL de l'iframe : sinon les stories
+        // suivantes ne se chargent plus (« Loading chunk … failed »).
+        provideLocationMocks(),
         // Branchements de démonstration : chaque application fournit les siens.
         {
           provide: UI_ASSISTANT,

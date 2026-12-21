@@ -27,18 +27,42 @@ const meta: Meta<AlertComponent & { text: string }> = {
 export default meta;
 type Story = StoryObj<AlertComponent & { text: string }>;
 
-export const Info: Story = {};
+export const Info: Story = {
+  args: {
+    tone: 'info',
+    title: 'À savoir',
+    text: 'Votre abonnement se renouvelle le 3 janvier.',
+  },
+};
 
-export const Tons: Story = {
-  render: () => ({
-    template: `<div style="display:flex;flex-direction:column;gap:12px">
-      <ui-alert [live]="false" title="Information">La synchronisation reprend toutes les 5 minutes.</ui-alert>
-      <ui-alert [live]="false" tone="success" title="Enregistré">Vos préférences sont à jour.</ui-alert>
-      <ui-alert [live]="false" tone="warning" title="Hors ligne">Les modifications seront envoyées au retour du réseau.</ui-alert>
-      <ui-alert [live]="false" tone="danger" title="Échec du paiement" [dismissible]="true">
-        La carte a été refusée.
-        <button uiAlertActions class="ui-btn ui-btn-sm" type="button">Réessayer</button>
-      </ui-alert>
-    </div>`,
+export const Succes: Story = {
+  name: 'Succès',
+  args: {
+    tone: 'success',
+    title: 'Enregistré',
+    text: 'Vos préférences sont à jour.',
+  },
+};
+
+export const Alerte: Story = {
+  args: {
+    tone: 'warning',
+    title: 'Hors ligne',
+    text: 'Les modifications seront envoyées au retour du réseau.',
+  },
+};
+
+export const Erreur: Story = {
+  args: {
+    tone: 'danger',
+    title: 'Échec du paiement',
+    text: 'La carte a été refusée.',
+  },
+  render: (args) => ({
+    props: args,
+    template: `<ui-alert [tone]="tone" [title]="title" [dismissible]="dismissible" [live]="live" [(visible)]="visible">
+      {{ text }}
+      <button uiAlertActions class="ui-btn ui-btn-sm" type="button">Réessayer</button>
+    </ui-alert>`,
   }),
 };

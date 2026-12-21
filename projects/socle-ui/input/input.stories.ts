@@ -6,17 +6,30 @@ const meta: Meta<InputComponent> = {
   component: InputComponent,
   args: {
     disabled: false,
-    label: 'Montant',
-    placeholder: '0',
-    icon: 'bx-euro',
-    suffix: '€',
-    hint: 'Montant TTC',
+    label: 'Nom',
+    placeholder: 'Camille Martin',
+    type: 'text',
+    icon: 'bx-user',
+    suffix: undefined,
+    hint: 'Tel qu’affiché sur votre profil',
     error: '',
     width: null,
-    multiline: false,
-    autoGrow: false,
     revealable: false,
     value: '',
+  },
+  argTypes: {
+    type: {
+      control: 'select',
+      options: ['text', 'email', 'password', 'search', 'url', 'tel'],
+    },
+  },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Saisie sur une ligne. Pour un nombre, utiliser `ui-number-field` (Saisie / Nombre) ; pour plusieurs lignes, `ui-textarea` (Saisie / Zone de texte).',
+      },
+    },
   },
 };
 
@@ -25,31 +38,32 @@ type Story = StoryObj<InputComponent>;
 
 export const Simple: Story = {};
 
+export const Email: Story = {
+  name: 'Adresse e-mail',
+  args: {
+    label: 'Adresse e-mail',
+    type: 'email',
+    icon: 'bx-envelope',
+    placeholder: 'camille@exemple.fr',
+    hint: undefined,
+    autocomplete: 'email',
+  },
+};
+
 export const AvecErreur: Story = {
-  args: { value: 'abc', error: 'Saisissez un nombre' },
+  args: { value: 'camille@', error: 'Adresse e-mail incomplète' },
 };
 
 export const MotDePasse: Story = {
   name: 'Mot de passe (révélable)',
   args: {
     label: 'Mot de passe',
+    type: 'password',
     icon: 'bx-lock-alt',
-    suffix: undefined,
+    placeholder: '',
     hint: 'Six caractères au minimum',
     revealable: true,
     autocomplete: 'current-password',
-  },
-};
-
-export const MultiLigne: Story = {
-  args: {
-    label: 'Note',
-    icon: undefined,
-    suffix: undefined,
-    hint: undefined,
-    multiline: true,
-    autoGrow: true,
-    placeholder: 'Écrire une note…',
   },
 };
 
@@ -58,7 +72,6 @@ export const LargeurFixe: Story = {
   args: {
     label: 'Code postal',
     icon: undefined,
-    suffix: undefined,
     hint: undefined,
     width: '8rem',
     placeholder: '75001',
@@ -67,5 +80,5 @@ export const LargeurFixe: Story = {
 
 export const Desactive: Story = {
   name: 'Désactivé',
-  args: { disabled: true, value: '86,40' },
+  args: { disabled: true, value: 'Camille Martin' },
 };

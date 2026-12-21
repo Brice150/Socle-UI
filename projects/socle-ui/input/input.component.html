@@ -10,43 +10,24 @@
   }
   <div
     class="ui-control"
-    [class.ui-control-multiline]="multiline() && !autoGrow()"
-    [class.ui-control-autogrow]="multiline() && autoGrow()"
     [class.is-invalid]="error()"
     [class.is-disabled]="isDisabled()"
   >
     @if (icon()) {
       <i class="bx {{ icon() }} ui-control-icon" aria-hidden="true"></i>
     }
-    @if (multiline()) {
-      <textarea
-        [id]="fieldId"
-        [attr.rows]="autoGrow() ? 1 : null"
-        [placeholder]="placeholder()"
-        [value]="text()"
-        [disabled]="isDisabled()"
-        [attr.aria-invalid]="error() ? true : null"
-        [attr.aria-describedby]="describedBy()"
-        (input)="handleInput($event)"
-        (keydown)="handleKeydown($event)"
-        (blur)="handleBlur()"
-      ></textarea>
-    } @else {
-      <input
-        uiDisableScroll
-        [id]="fieldId"
-        [type]="effectiveType()"
-        [attr.inputmode]="inputMode()"
-        [attr.autocomplete]="autocomplete()"
-        [placeholder]="placeholder()"
-        [value]="text()"
-        [disabled]="isDisabled()"
-        [attr.aria-invalid]="error() ? true : null"
-        [attr.aria-describedby]="describedBy()"
-        (input)="handleInput($event)"
-        (blur)="handleBlur()"
-      />
-    }
+    <input
+      [id]="fieldId"
+      [type]="effectiveType()"
+      [attr.autocomplete]="autocomplete()"
+      [placeholder]="placeholder()"
+      [value]="value()"
+      [disabled]="isDisabled()"
+      [attr.aria-invalid]="error() ? true : null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="handleInput($event)"
+      (blur)="handleBlur()"
+    />
     @if (revealable()) {
       <button
         type="button"

@@ -16,8 +16,3 @@ const meta: Meta<UserAvatarComponent> = {
 export default meta;
 type Story = StoryObj<UserAvatarComponent>;
 export const Initiales: Story = {};
-
-export const PhotoIndisponible: Story = {
-  name: 'Photo indisponible (repli sur l’initiale)',
-  args: { photo: 'assets/introuvable.jpg' },
-};

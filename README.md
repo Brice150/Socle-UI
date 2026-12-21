@@ -72,12 +72,14 @@ l'autre, importer par le nom du paquet, jamais par chemin relatif.
 
 Côté composants, la bibliothèque couvre :
 
-- les saisies : champs texte, listes simples et multiples avec recherche,
+- les saisies : texte sur une ligne (`ui-input`), sur plusieurs lignes
+  (`ui-textarea`), nombres (`ui-number-field`), listes simples et multiples avec recherche,
   dates, heures, notes, cases à cocher, interrupteurs, boutons radio,
   curseur, quantité (−/+), envoi de fichiers et d'images par glisser-déposer ;
 - les actions : boutons (`button[uiButton]`, état de chargement), copie dans
   le presse-papiers, puces sélectionnables ou supprimables ;
-- la navigation : fil d'Ariane, onglets de contenu (`ui-tabs`) et de pages
+- la navigation : palette de commandes (`ui-command-palette`, Ctrl K),
+  fil d'Ariane, onglets de contenu (`ui-tabs`) et de pages
   (`ui-tab-bar`), rail, pagination, menus, étapes de parcours, lien
   d'évitement ;
 - les retours : messages en ligne (`ui-alert`), barre de progression,
@@ -98,7 +100,7 @@ Les états se déclarent de la même façon partout ; la story
 
 ### Champs de formulaire
 
-Tous les champs (`ui-input`, `ui-select`, `ui-multi-select`,
+Tous les champs (`ui-input`, `ui-textarea`, `ui-number-field`, `ui-select`, `ui-multi-select`,
 `ui-autocomplete`, `ui-date-field`, `ui-time-field`, `ui-number-stepper`,
 `ui-slider`, `ui-rating`, `ui-checkbox`, `ui-switch`, `ui-radio-group`,
 `ui-file-upload`) héritent de `UiFormField` et exposent :

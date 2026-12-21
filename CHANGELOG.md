@@ -1,6 +1,40 @@
 # Changelog
 
-## 1.1.0
+## 2.0.0
+
+### Champs texte : trois composants
+
+- `ui-input` ne sert plus qu'à la saisie sur une ligne (`text`, `email`,
+  `password`, `search`, `url`, `tel`).
+- Nouveau `ui-textarea` (`@brice150/socle-ui/textarea`) pour le texte sur
+  plusieurs lignes : `autoGrow`, `submitOnEnter` et `submitted` y passent.
+- Nouveau `ui-number-field` (`@brice150/socle-ui/number-field`) : lettres et
+  symboles refusés pendant la frappe, `decimals` (virgule ou point permis,
+  vrai par défaut) et `negative` (signe moins, faux par défaut). Sa valeur est
+  un `number`, ou `null` quand le champ est vide.
+
+**Migration** : `<ui-input [multiline]="true" …>` devient `<ui-textarea …>` ;
+`<ui-input type="number" …>` devient `<ui-number-field …>` (le formulaire
+reçoit un nombre et non plus une chaîne comme « 72.5 »).
+
+### Recherche
+
+- Nouveau `ui-command-palette` (`@brice150/socle-ui/command-palette`) : bouton
+  « Rechercher · Ctrl K » à placer en haut de page, qui ouvre une fenêtre de
+  recherche vers les pages et actions de l'application (clavier : flèches,
+  Entrée, Échap ; raccourci Ctrl K ou ⌘ K). Les pages ajoutent leurs
+  commandes à la volée avec `CommandPaletteService.register()` ; `create`
+  propose des créations d'après la saisie.
+- `ui-search-field` perd l'entrée `shortcut` : le raccourci appartient à la
+  palette.
+
+### Correctifs
+
+- Listes, date, heure, menus : un clic sous le contenu de la page ferme
+  désormais le volet ouvert (`base.css` donne à `body` toute la hauteur de
+  l'écran ; le clic extérieur est écouté sur `body`).
+- Filtres : la liste complète d'une puce à plusieurs valeurs s'affiche au
+  survol par l'attribut `title`, comme les autres boutons.
 
 ### Champs de formulaire : une seule API d'état
 
@@ -35,7 +69,7 @@ seulement), ajouter `[hideLabel]="true"`.
 ### Filtres : plusieurs valeurs en « OU »
 
 - Une puce de filtre à plusieurs valeurs affiche la première suivie de
-  « +N » (« Pro +1 »), et la liste complète au survol (`uiTooltip`) et pour
+  « +N » (« Pro +1 »), et la liste complète au survol (attribut `title`, comme les autres boutons) et pour
   les lecteurs d'écran. Un clic rouvre ses choix ; sa croix retire toute la
   catégorie.
 - `ActiveFilter.items` : valeurs d'un filtre à choix multiples

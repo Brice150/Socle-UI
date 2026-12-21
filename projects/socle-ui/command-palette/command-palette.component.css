@@ -1,0 +1,233 @@
+:host {
+  display: inline-flex;
+}
+
+.trigger {
+  gap: var(--space-2);
+  color: var(--text-muted);
+}
+
+.trigger .key {
+  margin-left: var(--space-1);
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--surface-muted);
+  color: var(--text-subtle);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+@media (hover: none), (pointer: coarse) {
+  /* Pas de clavier physique : le raccourci n'a pas de sens. */
+  .key {
+    display: none;
+  }
+}
+
+.backdrop {
+  appearance: none;
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  border: none;
+  cursor: default;
+  background-color: var(--scrim);
+  animation: palette-fade 0.2s ease;
+}
+
+.palette {
+  position: fixed;
+  top: 12vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(620px, calc(100vw - 32px));
+  max-height: 70vh;
+  max-height: 70dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-overlay);
+  color: var(--text);
+  font-family: var(--font-sans);
+  animation: palette-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-bar > i {
+  flex-shrink: 0;
+  font-size: 20px;
+  color: var(--text-subtle);
+}
+
+.search-bar:focus-within > i {
+  color: var(--accent);
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-subtle);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.group {
+  padding: 10px 12px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.result > i {
+  flex-shrink: 0;
+  font-size: 20px;
+  color: var(--text-subtle);
+}
+
+.result.is-active {
+  background-color: var(--accent-soft);
+}
+
+.result.is-active > i {
+  color: var(--accent);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--font-size-body);
+}
+
+.result.is-active .label {
+  font-weight: 500;
+}
+
+.detail {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 20px;
+  color: var(--text-muted);
+  font-size: var(--font-size-body);
+  text-align: center;
+}
+
+.empty i {
+  font-size: 32px;
+  color: var(--text-subtle);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-subtle);
+  font-size: var(--font-size-meta);
+}
+
+.foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .foot {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .palette {
+    top: 8vh;
+  }
+
+  .trigger-text {
+    display: none;
+  }
+}
+
+@keyframes palette-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes palette-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .palette {
+    animation: none;
+  }
+}

@@ -1,0 +1,103 @@
+<button
+  #trigger
+  type="button"
+  class="ui-btn trigger"
+  [class.ui-btn-icon]="!triggerText()"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="palette.isOpen()"
+  [attr.aria-keyshortcuts]="shortcut() ? 'Control+K Meta+K' : null"
+  [attr.aria-label]="triggerText() ? null : 'Rechercher'"
+  (click)="open()"
+>
+  <i class="bx bx-search" aria-hidden="true"></i>
+  @if (triggerText()) {
+    <span class="trigger-text">{{ triggerText() }}</span>
+  }
+  @if (shortcut()) {
+    <kbd class="key" aria-hidden="true">{{ shortcutLabel }}</kbd>
+  }
+</button>
+
+@if (palette.isOpen()) {
+  <button
+    type="button"
+    class="backdrop"
+    tabindex="-1"
+    aria-label="Fermer la recherche"
+    [style.z-index]="layer()"
+    (click)="close()"
+  ></button>
+
+  <div
+    class="palette"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="titleId"
+    [style.z-index]="layer() + 1"
+    cdkTrapFocus
+  >
+    <span class="visually-hidden" [id]="titleId">Recherche</span>
+    <div class="search-bar">
+      <i class="bx bx-search" aria-hidden="true"></i>
+      <input
+        #searchInput
+        type="text"
+        autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="true"
+        aria-label="Rechercher"
+        [attr.aria-controls]="listId"
+        [attr.aria-activedescendant]="activeId()"
+        [placeholder]="placeholder()"
+        [value]="query()"
+        (input)="onQueryChange($any($event.target).value)"
+        (keydown)="onKeydown($event)"
+      />
+      <kbd class="key">Échap</kbd>
+    </div>
+
+    <ul class="results" role="listbox" [id]="listId" aria-label="Résultats">
+      @for (command of results(); track command.id; let index = $index) {
+        @if (groupBefore(index); as group) {
+          <li class="group" role="presentation">{{ group }}</li>
+        }
+        <!-- Le clavier passe par le champ de recherche (aria-activedescendant) :
+             l'option n'a pas besoin du focus ni de ses propres touches. -->
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+        <li
+          class="result"
+          role="option"
+          [id]="optionId(index)"
+          [class.is-active]="index === activeIndex()"
+          [attr.aria-selected]="index === activeIndex()"
+          (mousedown)="$event.preventDefault()"
+          (mousemove)="index !== activeIndex() && activeIndex.set(index)"
+          (click)="select(command)"
+        >
+          <i
+            class="bx {{ command.icon ?? 'bx-right-arrow-alt' }}"
+            aria-hidden="true"
+          ></i>
+          <span class="label">{{ command.label }}</span>
+          @if (command.detail) {
+            <span class="detail">{{ command.detail }}</span>
+          }
+        </li>
+      } @empty {
+        <li class="empty" role="presentation">
+          <i class="bx bx-ghost" aria-hidden="true"></i>
+          <span>{{
+            query() ? emptyText() + ' pour « ' + query() + ' »' : emptyText()
+          }}</span>
+        </li>
+      }
+    </ul>
+
+    <p class="foot" aria-hidden="true">
+      <span><kbd class="key">↑</kbd><kbd class="key">↓</kbd> naviguer</span>
+      <span><kbd class="key">Entrée</kbd> ouvrir</span>
+      <span><kbd class="key">Échap</kbd> fermer</span>
+    </p>
+  </div>
+}

@@ -6,11 +6,10 @@
   [class.is-stack]="mobileLayout() === 'stack'"
   [class.is-wrap]="mobileLayout() === 'wrap'"
 >
-  <ui-input
+  <ui-textarea
     class="quick-field"
     icon="bx-plus"
     [placeholder]="placeholder()"
-    [multiline]="true"
     [autoGrow]="true"
     [submitOnEnter]="true"
     [(value)]="value"

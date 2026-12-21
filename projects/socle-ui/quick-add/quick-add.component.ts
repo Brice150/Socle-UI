@@ -5,13 +5,13 @@ import {
   model,
   output,
 } from '@angular/core';
-import { InputComponent } from '@brice150/socle-ui/input';
+import { TextareaComponent } from '@brice150/socle-ui/textarea';
 
 export type QuickAddMobileLayout = 'stack' | 'wrap' | 'inline';
 
 @Component({
   selector: 'ui-quick-add',
-  imports: [InputComponent],
+  imports: [TextareaComponent],
   templateUrl: './quick-add.component.html',
   styleUrl: './quick-add.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
