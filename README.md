@@ -1,7 +1,7 @@
 # Socle UI
 
-Design system Angular partagé entre mes applications, publié sous le nom
-`@brice150/socle-ui` : composants accessibles, jetons, thèmes clair et sombre.
+Design system Angular partagé entre mes applications, publié sur npm sous le
+nom `@brice150/socle-ui` : composants accessibles, jetons, thèmes clair et sombre.
 
 **Storybook en ligne : https://brice150.github.io/Socle-UI/** (publié à
 chaque push sur `main`).
@@ -20,9 +20,13 @@ npm run pack       # archive dist/brice150-socle-ui-<version>.tgz
 ## Installer dans une application
 
 ```bash
-npm install ./vendor/brice150-socle-ui-1.0.0.tgz   # archive locale
-npm install @brice150/socle-ui                     # une fois publié sur npm
+npm install @brice150/socle-ui
 ```
+
+Paquet sur npm : https://www.npmjs.com/package/@brice150/socle-ui. Une archive
+locale (`npm run pack`) s'installe aussi avec
+`npm install ./vendor/brice150-socle-ui-<version>.tgz`, pour essayer une
+version avant de la publier.
 
 ```css
 /* styles.css */
@@ -291,5 +295,8 @@ Chaque composant montre ses états avec les mêmes noms de stories :
 
 1. Augmenter `version` dans `projects/socle-ui/package.json` et compléter
    `CHANGELOG.md`.
-2. `npm run build`, puis `npm publish ./dist/socle-ui` (compte npm propriétaire
-   du scope `@brice150`), ou `npm run pack` pour une archive locale.
+2. `npm run build`, puis `npm publish ./dist/socle-ui` (compte npm `brice150`,
+   2FA obligatoire : npm demande le code, ou `--otp=<code>`).
+3. Si npm garde la version en attente (`npm stage list`), l'approuver avec
+   `npm stage approve <identifiant>`, puis vérifier avec
+   `npm view @brice150/socle-ui versions`.
