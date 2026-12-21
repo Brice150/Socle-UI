@@ -1,9 +1,17 @@
-<div class="donut" [style.width.px]="size()" [style.height.px]="size()">
+<div
+  class="donut"
+  [class.is-loading]="loading()"
+  [style.width.px]="size()"
+  [style.height.px]="size()"
+  [attr.aria-busy]="loading() || null"
+>
   <svg
     [attr.width]="size()"
     [attr.height]="size()"
     role="img"
-    [attr.aria-label]="summary() || 'Aucune donnée'"
+    [attr.aria-label]="
+      loading() ? 'Chargement du graphique' : summary() || emptyText()
+    "
   >
     <circle
       [attr.cx]="center()"
@@ -13,7 +21,7 @@
       [attr.stroke-width]="thickness()"
       class="track"
     ></circle>
-    @for (slice of slices(); track slice.label) {
+    @for (slice of loading() ? [] : slices(); track slice.label) {
       <circle
         [attr.cx]="center()"
         [attr.cy]="center()"
@@ -39,7 +47,11 @@
     }
   </svg>
   <div class="center">
-    @if (activeSlice(); as slice) {
+    @if (loading()) {
+      <!-- L'anneau pulse : rien au centre. -->
+    } @else if (!slices().length) {
+      <span class="ui-meta empty">{{ emptyText() }}</span>
+    } @else if (activeSlice(); as slice) {
       <span class="active-label">{{ slice.label }}</span>
       <span class="ui-num active-percent">{{ slice.percent }} %</span>
     } @else {

@@ -435,8 +435,12 @@
   cursor: not-allowed;
 }
 
-.ui-control.is-disabled input {
+.ui-control.is-disabled input,
+.ui-control.is-disabled textarea,
+.ui-control.is-disabled .value,
+.ui-control.is-disabled .ui-control-icon {
   color: var(--text-subtle);
+  cursor: not-allowed;
 }
 
 .ui-hint {

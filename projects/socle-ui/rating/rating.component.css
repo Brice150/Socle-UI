@@ -1,5 +1,7 @@
 :host {
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
 .rating {
@@ -42,4 +44,13 @@ i.star.bx-star {
 
 .reset {
   margin-left: var(--space-2);
+}
+
+.rating.is-disabled .star {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rating.is-invalid .star .bx-star {
+  color: var(--danger);
 }

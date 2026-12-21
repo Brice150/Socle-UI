@@ -5,11 +5,9 @@ import {
   forwardRef,
   input,
   model,
-  signal,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-
-let nextStepperId = 0;
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 
 /**
  * Quantité avec boutons − et + (panier, portions, nombre de places). La
@@ -29,7 +27,7 @@ let nextStepperId = 0;
     },
   ],
 })
-export class NumberStepperComponent implements ControlValueAccessor {
+export class NumberStepperComponent extends UiFormField<number> {
   readonly label = input.required<string>();
   /** Masque le libellé à l'écran (il reste lu par les lecteurs d'écran). */
   readonly hideLabel = input(false);
@@ -38,36 +36,17 @@ export class NumberStepperComponent implements ControlValueAccessor {
   readonly step = input(1);
   readonly unit = input('');
   /** Aide sous le champ, reliée par `aria-describedby`. */
-  readonly hint = input<string>();
   readonly value = model(0);
 
-  readonly fieldId = `ui-number-stepper-${nextStepperId++}`;
-  readonly disabled = signal(false);
-
   readonly canDecrease = computed(
-    () => !this.disabled() && this.value() > this.min(),
+    () => !this.isDisabled() && this.value() > this.min(),
   );
   readonly canIncrease = computed(
-    () => !this.disabled() && this.value() < this.max(),
+    () => !this.isDisabled() && this.value() < this.max(),
   );
-
-  private onChange: (value: number) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
 
   writeValue(value: number | null): void {
     this.value.set(this.clamp(value ?? this.min()));
-  }
-
-  registerOnChange(fn: (value: number) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
   }
 
   decrease(): void {

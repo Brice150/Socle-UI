@@ -1,6 +1,11 @@
 <div class="ui-field">
   @if (label()) {
-    <span class="ui-label">{{ label() }}</span>
+    <span
+      class="ui-label"
+      [class.visually-hidden]="hideLabel()"
+      [id]="labelId"
+      >{{ label() }}</span
+    >
   }
 
   <div
@@ -10,13 +15,17 @@
     #origin="cdkOverlayOrigin"
     role="combobox"
     aria-haspopup="dialog"
-    tabindex="0"
+    [tabindex]="isDisabled() ? -1 : 0"
     [class.is-open]="open()"
     [class.is-invalid]="error()"
-    [class.is-disabled]="disabled()"
+    [class.is-disabled]="isDisabled()"
     [attr.aria-expanded]="open()"
     [attr.aria-controls]="panelId"
-    [attr.aria-label]="label()"
+    [attr.aria-labelledby]="label() ? labelId : null"
+    [attr.aria-label]="label() ? null : placeholder()"
+    [attr.aria-describedby]="describedBy()"
+    [attr.aria-invalid]="error() ? true : null"
+    [attr.aria-disabled]="isDisabled() || null"
     (click)="toggle()"
     (keydown.enter)="toggle()"
     (keydown.space)="toggle()"
@@ -35,12 +44,12 @@
   </div>
 
   @if (error()) {
-    <span class="ui-error">
+    <span class="ui-error" [id]="errorId">
       <i class="bx bx-error-circle" aria-hidden="true"></i>
       <span>{{ error() }}</span>
     </span>
   } @else if (hint()) {
-    <span class="ui-hint">
+    <span class="ui-hint" [id]="hintId">
       <i class="bx bx-info-circle" aria-hidden="true"></i>
       <span>{{ hint() }}</span>
     </span>

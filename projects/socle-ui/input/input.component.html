@@ -1,25 +1,32 @@
 <div class="ui-field">
   @if (label()) {
-    <label class="ui-label" [attr.for]="inputId">{{ label() }}</label>
+    <label
+      class="ui-label"
+      [class.visually-hidden]="hideLabel()"
+      [id]="labelId"
+      [attr.for]="fieldId"
+      >{{ label() }}</label
+    >
   }
   <div
     class="ui-control"
     [class.ui-control-multiline]="multiline() && !autoGrow()"
     [class.ui-control-autogrow]="multiline() && autoGrow()"
     [class.is-invalid]="error()"
-    [class.is-disabled]="disabled()"
+    [class.is-disabled]="isDisabled()"
   >
     @if (icon()) {
       <i class="bx {{ icon() }} ui-control-icon" aria-hidden="true"></i>
     }
     @if (multiline()) {
       <textarea
-        [id]="inputId"
+        [id]="fieldId"
         [attr.rows]="autoGrow() ? 1 : null"
         [placeholder]="placeholder()"
         [value]="text()"
-        [disabled]="disabled()"
+        [disabled]="isDisabled()"
         [attr.aria-invalid]="error() ? true : null"
+        [attr.aria-describedby]="describedBy()"
         (input)="handleInput($event)"
         (keydown)="handleKeydown($event)"
         (blur)="handleBlur()"
@@ -27,14 +34,15 @@
     } @else {
       <input
         uiDisableScroll
-        [id]="inputId"
+        [id]="fieldId"
         [type]="effectiveType()"
         [attr.inputmode]="inputMode()"
         [attr.autocomplete]="autocomplete()"
         [placeholder]="placeholder()"
         [value]="text()"
-        [disabled]="disabled()"
+        [disabled]="isDisabled()"
         [attr.aria-invalid]="error() ? true : null"
+        [attr.aria-describedby]="describedBy()"
         (input)="handleInput($event)"
         (blur)="handleBlur()"
       />
@@ -47,6 +55,7 @@
           revealed() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
         "
         [attr.aria-pressed]="revealed()"
+        [disabled]="isDisabled()"
         (click)="toggleReveal()"
       >
         <i
@@ -62,12 +71,12 @@
     }
   </div>
   @if (error()) {
-    <span class="ui-error">
+    <span class="ui-error" [id]="errorId">
       <i class="bx bx-error-circle" aria-hidden="true"></i>
       <span>{{ error() }}</span>
     </span>
   } @else if (hint()) {
-    <span class="ui-hint">
+    <span class="ui-hint" [id]="hintId">
       <i class="bx bx-info-circle" aria-hidden="true"></i>
       <span>{{ hint() }}</span>
     </span>

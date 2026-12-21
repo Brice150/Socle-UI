@@ -1,8 +1,9 @@
 {
   "name": "@brice150/socle-ui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Design system Angular : composants accessibles, jetons et thèmes clair et sombre.",
   "author": "Brice150",
+  "homepage": "https://brice150.github.io/Socle-UI/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Brice150/Socle-UI.git"

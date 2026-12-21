@@ -18,6 +18,12 @@ export interface FilterDraftConfig<T> {
    * comme les autres filtres, mais reste dans l'adresse de la page.
    */
   space?: FilterSpace;
+  /**
+   * Comme `space`, mais plusieurs espaces à la fois, combinés en « OU »
+   * (« Pro » ou « Projets ») : la puce affiche « Pro +1 », la liste complète
+   * au survol, et sa croix les retire tous. Aucun espace veut dire « tous ».
+   */
+  spaces?: FilterSpaces;
 }
 
 export interface FilterSpace {
@@ -27,8 +33,22 @@ export interface FilterSpace {
   icon?: (space: string) => string;
 }
 
+/** Plusieurs espaces à la fois (voir `FilterDraftConfig.spaces`). */
+export interface FilterSpaces {
+  read: () => string[];
+  write: (spaces: string[]) => void;
+  /** Icône de la puce, d'après le premier espace (classe Boxicons). */
+  icon?: (space: string) => string;
+}
+
 export interface ActiveFilter<T = unknown> {
+  /** Libellé complet, lu par les lecteurs d'écran (« Pro, Projets »). */
   label: string;
+  /**
+   * Valeurs d'un filtre à choix multiples : à partir de deux, la puce
+   * affiche la première suivie de « +N », et toutes au survol.
+   */
+  items?: string[];
   icon?: string;
   /** Clés remises à leur valeur par défaut quand on retire ce filtre. */
   keys?: (keyof T)[];
@@ -46,14 +66,17 @@ export class FilterDraft<T extends object> {
   readonly active = computed(() => this.config.describe(this.config.read()));
   /** Filtres actifs sur la page, espace compris, tels qu'affichés en puces. */
   readonly chips = computed<ActiveFilter<T>[]>(() => {
-    const space = this.config.space?.read();
+    const spaces = this.appliedSpaces();
 
     return [
-      ...(space
+      ...(spaces.length
         ? [
             {
-              label: space,
-              icon: this.config.space?.icon?.(space),
+              label: spaces.join(', '),
+              items: spaces,
+              icon: (this.config.spaces ?? this.config.space)?.icon?.(
+                spaces[0],
+              ),
               space: true,
             },
           ]
@@ -61,14 +84,26 @@ export class FilterDraft<T extends object> {
       ...this.active(),
     ];
   });
-  /** Espace choisi dans le volet, avant application. */
+  /** Espace choisi dans le volet, avant application (un seul espace). */
   readonly space = signal<string | null>(null);
+  /** Espaces choisis dans le volet, avant application (`spaces`). */
+  readonly spaces = signal<string[]>([]);
+  /** Espaces choisis dans le volet, quel que soit le mode. */
+  readonly selectedSpaces = computed(() => {
+    if (this.config.spaces) {
+      return this.spaces();
+    }
+    const space = this.space();
+    return space ? [space] : [];
+  });
   readonly appliedCount = computed(
-    () => this.active().length + (this.config.space?.read() ? 1 : 0),
+    () => this.active().length + (this.appliedSpaces().length ? 1 : 0),
   );
   /** Filtres actifs dans le volet, avant application. */
   readonly draftCount = computed(
-    () => this.config.describe(this.value()).length + (this.space() ? 1 : 0),
+    () =>
+      this.config.describe(this.value()).length +
+      (this.selectedSpaces().length ? 1 : 0),
   );
 
   constructor(private readonly config: FilterDraftConfig<T>) {
@@ -78,7 +113,24 @@ export class FilterDraft<T extends object> {
   /** Repart des filtres de la page à l'ouverture du volet. */
   open(): void {
     this.value.set(this.config.read());
-    this.space.set(this.config.space?.read() ?? null);
+    this.setSpaces(this.appliedSpaces());
+  }
+
+  /** Coche ou décoche un espace (`spaces`) ; avec `space`, le choisit ou
+   * revient à « tous ». */
+  toggleSpace(space: string): void {
+    const current = this.selectedSpaces();
+    this.setSpaces(
+      current.includes(space)
+        ? current.filter((item) => item !== space)
+        : this.config.spaces
+          ? [...current, space]
+          : [space],
+    );
+  }
+
+  hasSpace(space: string): boolean {
+    return this.selectedSpaces().includes(space);
   }
 
   set<K extends keyof T>(key: K, value: T[K]): void {
@@ -101,11 +153,11 @@ export class FilterDraft<T extends object> {
   /** Vide le volet sans toucher à la page. */
   clear(): void {
     this.value.set(this.config.defaults());
-    this.space.set(null);
+    this.setSpaces([]);
   }
 
   apply(): void {
-    this.config.space?.write(this.space());
+    this.writeSpaces(this.selectedSpaces());
     this.config.write(this.value());
   }
 
@@ -114,11 +166,12 @@ export class FilterDraft<T extends object> {
    * puce applique ainsi chaque choix aussitôt.
    */
   commit(): void {
-    const space = this.space();
     const value = this.value();
 
     if (
-      (this.config.space && space !== (this.config.space.read() ?? null)) ||
+      ((this.config.space || this.config.spaces) &&
+        JSON.stringify(this.selectedSpaces()) !==
+          JSON.stringify(this.appliedSpaces())) ||
       JSON.stringify(value) !== JSON.stringify(this.config.read())
     ) {
       this.apply();
@@ -128,7 +181,7 @@ export class FilterDraft<T extends object> {
   /** Retire un seul filtre de la page, sans ouvrir le volet. */
   remove(filter: ActiveFilter<T>): void {
     if (filter.space) {
-      this.config.space?.write(null);
+      this.writeSpaces([]);
       return;
     }
 
@@ -150,9 +203,32 @@ export class FilterDraft<T extends object> {
   reset(): void {
     const defaults = this.config.defaults();
     this.value.set(defaults);
-    this.space.set(null);
-    this.config.space?.write(null);
+    this.setSpaces([]);
+    this.writeSpaces([]);
     this.config.write(defaults);
+  }
+
+  /** Espaces appliqués à la page, quel que soit le mode. */
+  private appliedSpaces(): string[] {
+    if (this.config.spaces) return this.config.spaces.read();
+    const one = this.config.space?.read();
+    return one ? [one] : [];
+  }
+
+  private setSpaces(spaces: string[]): void {
+    if (this.config.spaces) {
+      this.spaces.set(spaces);
+    } else {
+      this.space.set(spaces[0] ?? null);
+    }
+  }
+
+  private writeSpaces(spaces: string[]): void {
+    if (this.config.spaces) {
+      this.config.spaces.write(spaces);
+    } else {
+      this.config.space?.write(spaces[0] ?? null);
+    }
   }
 }
 
@@ -172,10 +248,13 @@ export const ActiveFilters = {
   ): ActiveFilter<T>[] {
     const items = value[key] as unknown as string[];
 
+    const labels = items.map(label);
+
     return items.length
       ? [
           {
-            label: items.map(label).join(', '),
+            label: labels.join(', '),
+            items: labels,
             icon,
             keys: [key],
           },

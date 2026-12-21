@@ -5,6 +5,8 @@ const meta: Meta<SwitchComponent> = {
   title: 'Saisie/Interrupteur',
   component: SwitchComponent,
   args: {
+    error: '',
+    disabled: false,
     label: 'Notifications',
     hint: 'Rappels des tâches du jour',
     checked: true,
@@ -30,4 +32,12 @@ export const LigneDeReglage: Story = {
 export const Desactive: Story = {
   name: 'Désactivé',
   args: { disabled: true },
+};
+
+export const AvecErreur: Story = {
+  name: 'Avec erreur',
+  args: {
+    checked: false,
+    error: 'Autorisez les notifications dans le navigateur',
+  },
 };

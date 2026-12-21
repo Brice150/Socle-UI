@@ -1,15 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   forwardRef,
   input,
   model,
-  signal,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-
-let nextSwitchId = 0;
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 
 /**
  * Interrupteur marche/arrêt (`role="switch"`) pour un réglage appliqué
@@ -32,48 +29,18 @@ let nextSwitchId = 0;
     },
   ],
 })
-export class SwitchComponent implements ControlValueAccessor {
+export class SwitchComponent extends UiFormField<boolean> {
   readonly label = input.required<string>();
-  /** Aide sous le libellé, reliée au champ par `aria-describedby`. */
-  readonly hint = input<string>();
-  readonly error = input<string>();
   /** `inline` : interrupteur puis libellé ; `row` : ligne de réglage. */
   readonly layout = input<'inline' | 'row'>('inline');
   /** Icône Boxicons affichée en tête de ligne (`bx-bell`…). */
   readonly icon = input<string>();
-  /** Désactive l'interrupteur hors formulaire réactif. */
-  readonly disabled = input(false);
   readonly checked = model(false);
 
-  readonly fieldId = `ui-switch-${nextSwitchId++}`;
-  private readonly formDisabled = signal(false);
-  readonly isDisabled = computed(() => this.formDisabled() || this.disabled());
-
-  private onChange: (value: boolean) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
-
-  describedBy(): string | null {
-    const ids = [
-      this.hint() ? `${this.fieldId}-hint` : '',
-      this.error() ? `${this.fieldId}-error` : '',
-    ].filter(Boolean);
-    return ids.length ? ids.join(' ') : null;
-  }
+  protected override readonly keepsHintWithError = true;
 
   writeValue(value: boolean | null): void {
     this.checked.set(!!value);
-  }
-
-  registerOnChange(fn: (value: boolean) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.formDisabled.set(isDisabled);
   }
 
   handleChange(event: Event): void {

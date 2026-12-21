@@ -13,7 +13,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 
 const pad = (value: number): string => String(value).padStart(2, '0');
 
@@ -30,8 +31,6 @@ const grid = (step: number, selected: string): string[] => {
   return list;
 };
 
-let nextTimeId = 0;
-
 @Component({
   selector: 'ui-time-field',
   imports: [OverlayModule],
@@ -47,25 +46,24 @@ let nextTimeId = 0;
     },
   ],
 })
-export class TimeFieldComponent implements ControlValueAccessor {
+export class TimeFieldComponent extends UiFormField<string> {
   /** Largeur du champ (« 8rem », « 50% ») ; par défaut, toute la largeur
    * disponible, ou la variable `--ui-control-width`. */
   readonly width = input<string | null>(null);
   readonly label = input<string>();
+  /** Masque le libellé à l'écran (il reste lu par les lecteurs d'écran). */
+  readonly hideLabel = input(false);
   readonly placeholder = input('Choisir une heure');
   readonly minuteStep = input(5);
   readonly secondStep = input(5);
   readonly withSeconds = input(false);
   readonly withNow = input(true);
   readonly icon = input('bx-time-five');
-  readonly hint = input<string>();
-  readonly error = input<string>();
   readonly value = model<string>('');
 
-  readonly panelId = `ui-time-panel-${nextTimeId++}`;
+  readonly panelId = `${this.fieldId}-panel`;
   readonly hours = Array.from({ length: 24 }, (unusedHour, hour) => pad(hour));
   readonly open = signal(false);
-  readonly disabled = signal(false);
 
   private readonly injector = inject(Injector);
   private readonly trigger =
@@ -75,9 +73,6 @@ export class TimeFieldComponent implements ControlValueAccessor {
     viewChild<ElementRef<HTMLElement>>('minuteList');
   private readonly secondList =
     viewChild<ElementRef<HTMLElement>>('secondList');
-
-  private onChange: (value: string) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
 
   readonly selectedHour = computed(() => this.value().slice(0, 2));
   readonly selectedMinute = computed(() => this.value().slice(3, 5));
@@ -95,20 +90,8 @@ export class TimeFieldComponent implements ControlValueAccessor {
     this.value.set(this.normalize(value));
   }
 
-  registerOnChange(fn: (value: string) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
-  }
-
   toggle(): void {
-    if (this.disabled()) {
+    if (this.isDisabled()) {
       return;
     }
 

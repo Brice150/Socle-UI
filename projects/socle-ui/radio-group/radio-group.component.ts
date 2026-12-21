@@ -4,9 +4,9 @@ import {
   forwardRef,
   input,
   model,
-  signal,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 
 export interface RadioOption {
   value: string;
@@ -14,8 +14,6 @@ export interface RadioOption {
   hint?: string;
   disabled?: boolean;
 }
-
-let nextRadioGroupId = 0;
 
 /**
  * Choix unique dans une liste, en boutons radio natifs regroupés dans un
@@ -35,35 +33,19 @@ let nextRadioGroupId = 0;
     },
   ],
 })
-export class RadioGroupComponent implements ControlValueAccessor {
+export class RadioGroupComponent extends UiFormField<string> {
   readonly legend = input.required<string>();
   readonly options = input.required<RadioOption[]>();
   readonly orientation = input<'vertical' | 'horizontal'>('vertical');
   /** Options présentées en cartes (bordure, aide sous le libellé). */
   readonly cards = input(false);
-  readonly error = input<string>();
   readonly value = model<string>('');
 
-  readonly name = `ui-radio-group-${nextRadioGroupId++}`;
-  readonly disabled = signal(false);
-
-  private onChange: (value: string) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
+  /** Nom commun des boutons radio du groupe. */
+  readonly name = this.fieldId;
 
   writeValue(value: string | null): void {
     this.value.set(value ?? '');
-  }
-
-  registerOnChange(fn: (value: string) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
   }
 
   select(option: RadioOption): void {

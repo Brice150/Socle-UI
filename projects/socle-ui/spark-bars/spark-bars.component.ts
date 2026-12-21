@@ -1,11 +1,9 @@
 import {
-  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
-  DestroyRef,
+  effect,
   ElementRef,
-  inject,
   input,
   signal,
   viewChild,
@@ -66,6 +64,10 @@ export class SparkBarsComponent {
   readonly yTitle = input('');
   readonly decimals = input(0);
   readonly positions = input<number[]>([]);
+  /** Données en cours de chargement : un squelette remplace le graphique. */
+  readonly loading = input(false);
+  /** Texte affiché quand il n'y a aucune valeur. */
+  readonly emptyText = input('Aucune donnée');
 
   readonly active = signal<number | null>(null);
   readonly activeSegment = signal<string | null>(null);
@@ -78,9 +80,9 @@ export class SparkBarsComponent {
   private readonly plot = viewChild<ElementRef<HTMLElement>>('plot');
 
   constructor() {
-    const destroyRef = inject(DestroyRef);
-
-    afterNextRender(() => {
+    // Le graphique n'est dessiné qu'une fois chargé et non vide : on suit
+    // la largeur du tracé dès qu'il apparaît.
+    effect((onCleanup) => {
       const element = this.plot()?.nativeElement;
 
       if (!element || typeof ResizeObserver === 'undefined') {
@@ -91,13 +93,18 @@ export class SparkBarsComponent {
         this.plotWidth.set(Math.round(entry.contentRect.width)),
       );
       observer.observe(element);
-      destroyRef.onDestroy(() => observer.disconnect());
+      onCleanup(() => observer.disconnect());
     });
   }
 
   readonly stacked = computed(() => this.series().length > 0);
 
   readonly hasBars = computed(() => this.stacked() || this.values().length > 0);
+
+  /** Ni barres ni courbes : le graphique laisse place à un état vide. */
+  readonly isEmpty = computed(
+    () => !this.hasBars() && this.lines().length === 0,
+  );
 
   readonly visibleSeries = computed(() =>
     this.series().filter((entry) => !this.hiddenLabels().includes(entry.label)),

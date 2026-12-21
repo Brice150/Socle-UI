@@ -71,6 +71,8 @@ export class ReleaseNotesComponent {
   readonly releases = input.required<Release[]>();
   /** Version en service, signalée dans la liste. */
   readonly current = input<string>();
+  /** Texte affiché quand aucune version n'est publiée. */
+  readonly emptyText = input('Aucune note de version pour le moment');
 
   readonly bumpLabels = BUMP_LABELS;
 

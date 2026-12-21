@@ -8,11 +8,10 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 import { DisableScrollDirective } from '@brice150/socle-ui/disable-scroll';
 import { EnterKeyUtility } from '@brice150/socle-ui/utils';
-
-let nextInputId = 0;
 
 /**
  * Champs numériques : on n'utilise pas `type="number"`, dont la valeur
@@ -69,19 +68,19 @@ const NumericText = {
     },
   ],
 })
-export class InputComponent implements ControlValueAccessor {
+export class InputComponent extends UiFormField<string> {
   /** Largeur du champ (« 8rem », « 50% ») ; par défaut, toute la largeur
    * disponible, ou la variable `--ui-control-width`. */
   readonly width = input<string | null>(null);
   readonly label = input<string>();
+  /** Masque le libellé à l'écran (il reste lu par les lecteurs d'écran). */
+  readonly hideLabel = input(false);
   readonly placeholder = input('');
   readonly type = input<
     'text' | 'number' | 'email' | 'password' | 'search' | 'url' | 'tel'
   >('text');
   readonly icon = input<string>();
   readonly suffix = input<string>();
-  readonly hint = input<string>();
-  readonly error = input<string>();
   readonly multiline = input(false);
   readonly autoGrow = input(false);
   /**
@@ -94,8 +93,6 @@ export class InputComponent implements ControlValueAccessor {
   readonly autocomplete = input<string>();
   readonly value = model<string>('');
 
-  readonly inputId = `ui-input-${nextInputId++}`;
-  readonly disabled = signal(false);
   readonly revealed = signal(false);
 
   /**
@@ -130,23 +127,8 @@ export class InputComponent implements ControlValueAccessor {
     this.revealed.update((revealed) => !revealed);
   }
 
-  private onChange: (value: string) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
-
   writeValue(value: string | null): void {
     this.value.set(value ?? '');
-  }
-
-  registerOnChange(fn: (value: string) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
   }
 
   handleInput(event: Event): void {

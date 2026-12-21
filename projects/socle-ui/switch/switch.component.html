@@ -15,20 +15,23 @@
       role="switch"
       [checked]="checked()"
       [disabled]="isDisabled()"
-      [attr.aria-labelledby]="fieldId + '-label'"
+      [attr.aria-labelledby]="labelId"
       [attr.aria-invalid]="error() ? true : null"
       [attr.aria-describedby]="describedBy()"
       (change)="handleChange($event)"
       (blur)="handleBlur()"
     />
     <span class="text">
-      <span class="label" [id]="fieldId + '-label'">{{ label() }}</span>
+      <span class="label" [id]="labelId">{{ label() }}</span>
       @if (hint()) {
-        <span class="ui-hint" [id]="fieldId + '-hint'">{{ hint() }}</span>
+        <span class="ui-hint" [id]="hintId">{{ hint() }}</span>
       }
     </span>
   </label>
   @if (error()) {
-    <span class="ui-error" [id]="fieldId + '-error'">{{ error() }}</span>
+    <span class="ui-error" [id]="errorId">
+      <i class="bx bx-error-circle" aria-hidden="true"></i>
+      <span>{{ error() }}</span>
+    </span>
   }
 </div>

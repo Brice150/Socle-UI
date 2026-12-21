@@ -33,6 +33,7 @@ legend {
   display: flex;
   align-items: flex-start;
   gap: 10px;
+  box-sizing: border-box;
   min-height: var(--tap-target, 44px);
   padding: 10px 0;
   cursor: pointer;
@@ -101,4 +102,8 @@ legend {
 .option-label {
   font-size: var(--font-size-body);
   color: var(--text);
+}
+
+.is-invalid .radio {
+  border-color: var(--danger);
 }

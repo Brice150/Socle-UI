@@ -34,3 +34,8 @@ export const Rangee: Story = {
     </div>`,
   }),
 };
+
+export const Desactive: Story = {
+  name: 'Désactivé',
+  args: { disabled: true },
+};

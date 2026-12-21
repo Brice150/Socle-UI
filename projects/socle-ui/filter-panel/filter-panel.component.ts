@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { FilterResetComponent } from '@brice150/socle-ui/filter-reset';
 import { SidePanelComponent } from '@brice150/socle-ui/side-panel';
+import { TooltipDirective } from '@brice150/socle-ui/tooltip';
 import { ActiveFilter, FilterDraft } from './filter-draft';
 import {
   FILTER_SECTIONS,
@@ -44,6 +45,7 @@ interface ChipEdit {
     OverlayModule,
     PortalModule,
     SidePanelComponent,
+    TooltipDirective,
   ],
   templateUrl: './filter-panel.component.html',
   styleUrl: './filter-panel.component.css',
@@ -118,6 +120,7 @@ export class FilterPanelComponent implements FilterSectionRegistry {
       const draft = this.draft();
       draft.value();
       draft.space();
+      draft.spaces();
 
       if (untracked(this.editing)) {
         untracked(() => draft.commit());
@@ -149,6 +152,15 @@ export class FilterPanelComponent implements FilterSectionRegistry {
     return filter.space
       ? '@space'
       : (filter.keys ?? []).join(',') || filter.label;
+  }
+
+  /** Première valeur d'une puce, suivie de « +N » quand il y en a plus. */
+  chipText(filter: ActiveFilter): { text: string; more: number } {
+    const items = filter.items ?? [];
+
+    return items.length > 1
+      ? { text: items[0], more: items.length - 1 }
+      : { text: filter.label, more: 0 };
   }
 
   isEditing(filter: ActiveFilter): boolean {

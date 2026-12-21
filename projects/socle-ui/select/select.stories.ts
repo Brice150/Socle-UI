@@ -20,6 +20,9 @@ const meta: Meta<SelectComponent> = {
   title: 'Saisie/Liste déroulante',
   component: SelectComponent,
   args: {
+    hint: '',
+    error: '',
+    disabled: false,
     options: [
       {
         value: 'logement',
@@ -59,4 +62,19 @@ export const AvecRecherche: Story = {
     value: '',
     width: '16rem',
   },
+};
+
+export const AvecAide: Story = {
+  name: 'Avec aide',
+  args: { hint: 'Classe la dépense dans le budget' },
+};
+
+export const AvecErreur: Story = {
+  name: 'Avec erreur',
+  args: { value: '', error: 'Choisissez une catégorie' },
+};
+
+export const Desactive: Story = {
+  name: 'Désactivé',
+  args: { disabled: true },
 };

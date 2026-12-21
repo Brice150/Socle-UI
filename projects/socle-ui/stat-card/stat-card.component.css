@@ -48,3 +48,8 @@
   align-items: center;
   gap: 9px;
 }
+
+.value-skeleton {
+  width: 5rem;
+  height: 30px;
+}

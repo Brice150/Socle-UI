@@ -204,4 +204,46 @@ describe('DataTableComponent', () => {
       expect(compareValues(null, '')).toBe(0);
     });
   });
+
+  describe('etats', () => {
+    function renderWith(rows: Row[], inputs: Record<string, unknown>) {
+      TestBed.configureTestingModule({ imports: [DataTableComponent] });
+      const fixture = TestBed.createComponent(DataTableComponent<Row>);
+      fixture.componentRef.setInput('columns', COLUMNS);
+      fixture.componentRef.setInput('rows', rows);
+      fixture.componentRef.setInput('caption', 'Cohortes');
+      Object.entries(inputs).forEach(([key, value]) =>
+        fixture.componentRef.setInput(key, value),
+      );
+      fixture.detectChanges();
+      return fixture.nativeElement as HTMLElement;
+    }
+
+    it('affiche un etat vide avec le texte fourni', () => {
+      const element = renderWith([], { emptyText: 'Aucune cohorte' });
+      expect(element.querySelector('table')).toBeNull();
+      expect(element.querySelector('.ui-empty')?.textContent).toContain(
+        'Aucune cohorte',
+      );
+    });
+
+    it('garde les en-tetes et montre des lignes squelettes en chargement', () => {
+      const element = renderWith([], { loading: true, loadingRows: 4 });
+      expect(element.querySelectorAll('thead th').length).toBe(2);
+      expect(element.querySelectorAll('tbody tr.is-loading').length).toBe(4);
+      expect(
+        element.querySelector('.ui-table-wrap')?.getAttribute('aria-busy'),
+      ).toBe('true');
+      expect(element.querySelector('[role="status"]')?.textContent).toContain(
+        'Chargement',
+      );
+    });
+
+    it('masque les lignes existantes pendant un rechargement', () => {
+      const element = renderWith([{ name: 'Google', count: 12 }], {
+        loading: true,
+      });
+      expect(element.textContent).not.toContain('Google');
+    });
+  });
 });

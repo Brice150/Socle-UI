@@ -23,6 +23,16 @@ import { ButtonComponent } from '@brice150/socle-ui/button';
   (`ControlValueAccessor`) ou en liaison directe `[(value)]`.
 - Icônes : classes [Boxicons](https://boxicons.com) (`bx-…`), sans le préfixe `bx`.
 
+## États des composants
+
+Chaque composant montre ses états dans des stories aux mêmes noms :
+**Avec aide**, **Avec erreur**, **Désactivé**, **Vide**, **Chargement**.
+
+- Les champs partagent la même API : `label`, `hideLabel`, `hint`, `error`,
+  `disabled` (voir « Saisie / États des champs »).
+- Les composants de données acceptent `loading` (squelette, `aria-busy`) et
+  `emptyText` (état vide).
+
 ## Thème clair et sombre
 
 Le bouton **Thème** de la barre d'outils bascule toutes les stories. Les

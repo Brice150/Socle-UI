@@ -5,6 +5,9 @@ const meta: Meta<SliderComponent> = {
   title: 'Saisie/Curseur',
   component: SliderComponent,
   args: {
+    hint: '',
+    error: '',
+    disabled: false,
     label: 'Objectif de sommeil',
     min: 5,
     max: 10,
@@ -18,4 +21,20 @@ const meta: Meta<SliderComponent> = {
 };
 
 export default meta;
-export const Simple: StoryObj<SliderComponent> = {};
+type Story = StoryObj<SliderComponent>;
+export const Simple: Story = {};
+
+export const AvecAide: Story = {
+  name: 'Avec aide',
+  args: { hint: 'Recommandé : entre 7 et 9 heures' },
+};
+
+export const AvecErreur: Story = {
+  name: 'Avec erreur',
+  args: { value: 5, error: 'Visez au moins 6 heures' },
+};
+
+export const Desactive: Story = {
+  name: 'Désactivé',
+  args: { disabled: true },
+};

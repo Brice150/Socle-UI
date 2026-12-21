@@ -81,6 +81,18 @@
   white-space: nowrap;
 }
 
+/* « +1 » : les valeurs en plus de la première, jamais tronqué. */
+.active-filter .active-filter-more {
+  flex-shrink: 0;
+  overflow: visible;
+  margin-left: 2px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, currentColor 16%, transparent);
+  font-size: 12px;
+  line-height: 18px;
+}
+
 .active-filter i {
   flex-shrink: 0;
   font-size: 15px;

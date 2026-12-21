@@ -5,6 +5,8 @@ const meta: Meta<FileUploadComponent> = {
   title: 'Saisie/Envoi de fichiers',
   component: FileUploadComponent,
   args: {
+    error: '',
+    disabled: false,
     label: 'Ajouter des justificatifs',
     hint: 'Images ou PDF',
     accept: 'image/*,.pdf',
@@ -52,4 +54,14 @@ export const UnSeulFichier: Story = {
     multiple: false,
     maxSize: null,
   },
+};
+
+export const AvecErreur: Story = {
+  name: 'Avec erreur',
+  args: { error: 'Ajoutez au moins un justificatif' },
+};
+
+export const Desactive: Story = {
+  name: 'Désactivé',
+  args: { disabled: true },
 };

@@ -330,4 +330,22 @@ describe('SparkBarsComponent', () => {
     expect(component.timed()).toBe(false);
     expect(component.bars()[0].x).toBeCloseTo(12.5);
   });
+
+  it('affiche un etat vide sans valeur', () => {
+    fixture.componentRef.setInput('values', []);
+    fixture.componentRef.setInput('emptyText', 'Rien cette semaine');
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.ui-empty')?.textContent).toContain(
+      'Rien cette semaine',
+    );
+  });
+
+  it('remplace le graphique par un squelette en chargement', () => {
+    fixture.componentRef.setInput('loading', true);
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.ui-skeleton')).not.toBeNull();
+    expect(element.querySelector('.plot')).toBeNull();
+  });
 });

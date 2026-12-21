@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -18,13 +19,19 @@ describe('GeoMapComponent', () => {
   let component: GeoMapComponent;
   let fixture: ComponentFixture<GeoMapComponent>;
 
-  async function mount(inputs: Record<string, unknown> = {}): Promise<void> {
+  async function mount(
+    inputs: Record<string, unknown> = {},
+    status: 'loading' | 'ready' | 'error' = 'ready',
+  ): Promise<void> {
     TestBed.resetTestingModule();
 
     await configureTestBed({
       imports: [GeoMapComponent],
       providers: [
-        { provide: WorldMapService, useValue: { getShapes: () => of(SHAPES) } },
+        {
+          provide: WorldMapService,
+          useValue: { getShapes: () => of(SHAPES), status: signal(status) },
+        },
         {
           provide: UI_COUNTRY_NAME,
           useValue: (code: string) => (code === '250' ? 'France' : null),
@@ -41,6 +48,25 @@ describe('GeoMapComponent', () => {
   }
 
   beforeEach(() => mount());
+
+  describe('chargement', () => {
+    it('annonce le chargement des formes', async () => {
+      await mount({}, 'loading');
+      const map: HTMLElement = fixture.nativeElement.querySelector('.map');
+      expect(map.getAttribute('aria-busy')).toBe('true');
+      expect(map.textContent).toContain('Chargement de la carte');
+    });
+
+    it('signale une carte indisponible', async () => {
+      await mount({}, 'error');
+      const alert = fixture.nativeElement.querySelector('[role="alert"]');
+      expect(alert?.textContent).toContain('n’a pas pu être chargée');
+    });
+
+    it('n’affiche aucun message une fois la carte prête', () => {
+      expect(fixture.nativeElement.querySelector('.map-state')).toBeNull();
+    });
+  });
 
   describe('monde', () => {
     it('cadre la planete entiere', () => {

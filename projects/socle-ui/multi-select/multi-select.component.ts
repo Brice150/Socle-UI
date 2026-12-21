@@ -10,10 +10,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { UiFormField } from '@brice150/socle-ui/form-field';
 import { normalize, SelectOption } from '@brice150/socle-ui/select';
-
-let nextMultiSelectId = 0;
 
 /**
  * Liste déroulante à choix multiples : chaque option se coche, la recherche
@@ -35,11 +34,14 @@ let nextMultiSelectId = 0;
     },
   ],
 })
-export class MultiSelectComponent implements ControlValueAccessor {
+export class MultiSelectComponent extends UiFormField<string[]> {
   readonly options = input.required<SelectOption[]>();
   readonly placeholder = input('Sélectionner');
-  /** Nom accessible du champ quand aucun libellé visible ne le nomme. */
+  /** Libellé affiché au-dessus du champ ; à défaut, le texte indicatif
+   * sert de nom accessible. */
   readonly label = input<string>();
+  /** Masque le libellé à l'écran (il reste lu par les lecteurs d'écran). */
+  readonly hideLabel = input(false);
   readonly searchable = input(false);
   readonly searchPlaceholder = input('Rechercher…');
   /** Au-delà, le résumé affiche un nombre plutôt que les libellés. */
@@ -47,11 +49,10 @@ export class MultiSelectComponent implements ControlValueAccessor {
   readonly width = input<string | null>(null);
   readonly value = model<string[]>([]);
 
-  readonly panelId = `ui-multi-select-${nextMultiSelectId++}`;
+  readonly panelId = `${this.fieldId}-panel`;
   readonly open = signal(false);
   readonly query = signal('');
   readonly panelWidth = signal(0);
-  readonly disabled = signal(false);
 
   private readonly trigger =
     viewChild.required<ElementRef<HTMLElement>>('trigger');
@@ -78,23 +79,8 @@ export class MultiSelectComponent implements ControlValueAccessor {
     return selected.map((option) => option.label).join(', ');
   });
 
-  private onChange: (value: string[]) => void = () => undefined;
-  private onTouched: () => void = () => undefined;
-
   writeValue(value: string[] | null): void {
     this.value.set(value ?? []);
-  }
-
-  registerOnChange(fn: (value: string[]) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled.set(isDisabled);
   }
 
   isSelected(option: SelectOption): boolean {
@@ -102,7 +88,7 @@ export class MultiSelectComponent implements ControlValueAccessor {
   }
 
   toggle(): void {
-    if (this.disabled()) return;
+    if (this.isDisabled()) return;
 
     if (this.open()) {
       this.close();

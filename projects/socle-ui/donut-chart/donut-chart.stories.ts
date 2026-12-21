@@ -25,4 +25,15 @@ const meta: Meta<DonutChartComponent> = {
 };
 
 export default meta;
-export const Simple: StoryObj<DonutChartComponent> = {};
+type Story = StoryObj<DonutChartComponent>;
+export const Simple: Story = {};
+
+export const Vide: Story = {
+  args: { segments: [], emptyText: 'Aucune dépense ce mois-ci' },
+  render: (args) => ({ props: args }),
+};
+
+export const Chargement: Story = {
+  args: { loading: true },
+  render: (args) => ({ props: args }),
+};

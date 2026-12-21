@@ -50,3 +50,15 @@ export const Variantes: Story = {
     </div>`,
   }),
 };
+
+export const Desactive: Story = {
+  name: 'Désactivé',
+  render: () => ({
+    template: `<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <button uiButton type="button" disabled>Secondaire</button>
+      <button uiButton type="button" variant="primary" icon="bx-save" disabled>Principal</button>
+      <button uiButton type="button" variant="danger" icon="bx-trash" disabled>Supprimer</button>
+      <button uiButton type="button" variant="ghost" disabled>Discret</button>
+    </div>`,
+  }),
+};

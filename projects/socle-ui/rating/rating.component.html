@@ -1,20 +1,26 @@
 <div
   class="rating"
   [class.is-readonly]="!interactive"
-  [attr.role]="interactive ? 'radiogroup' : 'img'"
+  [class.is-disabled]="locked"
+  [class.is-invalid]="error()"
+  [attr.role]="interactive || locked ? 'group' : 'img'"
   [attr.aria-label]="
-    interactive ? label() : label() + ' : ' + value() + ' sur 5'
+    interactive || locked ? label() : label() + ' : ' + value() + ' sur 5'
   "
+  [attr.aria-describedby]="describedBy()"
+  [attr.aria-disabled]="locked || null"
   (mouseleave)="clearHover()"
 >
   @for (shape of shapes(); track $index) {
-    @if (interactive) {
+    @if (interactive || locked) {
       <button
         type="button"
         class="star"
         [style.font-size.px]="size()"
         [attr.aria-label]="starLabel($index + 1)"
         [attr.aria-pressed]="value() >= $index + 1"
+        [attr.aria-invalid]="error() ? true : null"
+        [disabled]="locked"
         (mousemove)="hover($event, $index + 1)"
         (click)="pick($event, $index + 1)"
         (keydown.enter)="pickWhole($index + 1)"
@@ -54,3 +60,14 @@
     </button>
   }
 </div>
+@if (error()) {
+  <span class="ui-error" [id]="errorId">
+    <i class="bx bx-error-circle" aria-hidden="true"></i>
+    <span>{{ error() }}</span>
+  </span>
+} @else if (hint()) {
+  <span class="ui-hint" [id]="hintId">
+    <i class="bx bx-info-circle" aria-hidden="true"></i>
+    <span>{{ hint() }}</span>
+  </span>
+}

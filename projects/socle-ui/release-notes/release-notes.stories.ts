@@ -27,4 +27,9 @@ const meta: Meta<ReleaseNotesComponent> = {
 };
 
 export default meta;
-export const Simple: StoryObj<ReleaseNotesComponent> = {};
+type Story = StoryObj<ReleaseNotesComponent>;
+export const Simple: Story = {};
+
+export const Vide: Story = {
+  args: { releases: [] },
+};

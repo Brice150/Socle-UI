@@ -23,4 +23,9 @@ const meta: Meta<StatCardComponent> = {
 };
 
 export default meta;
-export const Simple: StoryObj<StatCardComponent> = {};
+type Story = StoryObj<StatCardComponent>;
+export const Simple: Story = {};
+
+export const Chargement: Story = {
+  args: { loading: true },
+};
