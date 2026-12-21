@@ -25,7 +25,6 @@ const meta: Meta<MenuComponent> = {
     placement: { control: 'inline-radio', options: ['below', 'above'] },
     align: { control: 'inline-radio', options: ['start', 'end'] },
   },
-  parameters: { layout: 'centered' },
 };
 
 export default meta;

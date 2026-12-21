@@ -18,28 +18,16 @@ describe('SearchFieldComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should show the shortcut while empty', () => {
-    fixture.componentRef.setInput('shortcut', 'Ctrl K');
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.querySelector('.clear')).toBeFalsy();
-    expect(
-      fixture.nativeElement.querySelector('.ui-control-suffix').textContent,
-    ).toContain('Ctrl K');
-  });
-
-  it('should swap the shortcut for the clear button once typed', () => {
-    fixture.componentRef.setInput('shortcut', 'Ctrl K');
+  it('should show the clear button once typed', () => {
     const input: HTMLInputElement =
       fixture.nativeElement.querySelector('input');
+    expect(fixture.nativeElement.querySelector('.clear')).toBeFalsy();
+
     input.value = 'loyer';
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
     expect(component.value()).toBe('loyer');
-    expect(
-      fixture.nativeElement.querySelector('.ui-control-suffix'),
-    ).toBeFalsy();
     expect(fixture.nativeElement.querySelector('.clear')).toBeTruthy();
   });
 

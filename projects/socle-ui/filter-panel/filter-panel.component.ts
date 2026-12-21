@@ -13,7 +13,6 @@ import {
 } from '@angular/core';
 import { FilterResetComponent } from '@brice150/socle-ui/filter-reset';
 import { SidePanelComponent } from '@brice150/socle-ui/side-panel';
-import { TooltipDirective } from '@brice150/socle-ui/tooltip';
 import { ActiveFilter, FilterDraft } from './filter-draft';
 import {
   FILTER_SECTIONS,
@@ -45,7 +44,6 @@ interface ChipEdit {
     OverlayModule,
     PortalModule,
     SidePanelComponent,
-    TooltipDirective,
   ],
   templateUrl: './filter-panel.component.html',
   styleUrl: './filter-panel.component.css',

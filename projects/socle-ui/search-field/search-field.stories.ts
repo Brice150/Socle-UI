@@ -7,7 +7,6 @@ const meta: Meta<SearchFieldComponent> = {
   args: {
     placeholder: 'Rechercher une tâche…',
     label: 'Rechercher',
-    shortcut: 'Ctrl+K',
     value: '',
   },
 };

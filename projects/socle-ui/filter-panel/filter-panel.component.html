@@ -22,8 +22,7 @@
     <button
       type="button"
       class="active-filter-edit"
-      [uiTooltip]="filter.label"
-      tooltipPlacement="bottom"
+      [title]="filter.label"
       [attr.aria-label]="'Modifier le filtre : ' + filter.label"
       aria-haspopup="dialog"
       [attr.aria-expanded]="isEditing(filter)"

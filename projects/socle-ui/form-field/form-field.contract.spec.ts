@@ -7,12 +7,14 @@ import { DateFieldComponent } from '@brice150/socle-ui/date-field';
 import { FileUploadComponent } from '@brice150/socle-ui/file-upload';
 import { InputComponent } from '@brice150/socle-ui/input';
 import { MultiSelectComponent } from '@brice150/socle-ui/multi-select';
+import { NumberFieldComponent } from '@brice150/socle-ui/number-field';
 import { NumberStepperComponent } from '@brice150/socle-ui/number-stepper';
 import { RatingComponent } from '@brice150/socle-ui/rating';
 import { RadioGroupComponent } from '@brice150/socle-ui/radio-group';
 import { SelectComponent } from '@brice150/socle-ui/select';
 import { SliderComponent } from '@brice150/socle-ui/slider';
 import { SwitchComponent } from '@brice150/socle-ui/switch';
+import { TextareaComponent } from '@brice150/socle-ui/textarea';
 import { TimeFieldComponent } from '@brice150/socle-ui/time-field';
 import { configureTestBed } from '../testing/test-setup';
 import { UiFormField } from './form-field.base';
@@ -39,6 +41,16 @@ const options = [
 
 const cases: Record<string, FieldCase> = {
   'ui-input': { component: InputComponent, inputs: {}, control: 'input' },
+  'ui-textarea': {
+    component: TextareaComponent,
+    inputs: {},
+    control: 'textarea',
+  },
+  'ui-number-field': {
+    component: NumberFieldComponent,
+    inputs: {},
+    control: 'input',
+  },
   'ui-select': {
     component: SelectComponent,
     inputs: { options },

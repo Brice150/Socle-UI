@@ -18,7 +18,6 @@ let nextSearchId = 0;
 export class SearchFieldComponent {
   readonly placeholder = input('Rechercher…');
   readonly label = input<string>();
-  readonly shortcut = input<string>();
   readonly value = model<string>('');
   readonly cleared = output<void>();
 

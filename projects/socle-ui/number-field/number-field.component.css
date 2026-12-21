@@ -1,0 +1,9 @@
+:host {
+  display: block;
+  width: var(--ui-control-width, auto);
+  max-width: 100%;
+}
+
+input {
+  font-variant-numeric: tabular-nums;
+}

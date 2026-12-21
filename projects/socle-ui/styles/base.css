@@ -4,6 +4,11 @@
 body {
   margin: 0;
   box-sizing: border-box;
+  /* Toute la hauteur de la fenêtre : les volets (listes, date, heure…) se
+     ferment sur un clic écouté par <body>. Un body plus court que l'écran
+     laisserait une zone en dessous où cliquer ne fermerait rien. */
+  min-height: 100vh;
+  min-height: 100dvh;
   font-family: var(--font-sans);
   color: var(--text);
   background-color: var(--surface-sunken);

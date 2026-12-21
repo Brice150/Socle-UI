@@ -1,0 +1,5 @@
+:host {
+  display: block;
+  width: var(--ui-control-width, auto);
+  max-width: 100%;
+}

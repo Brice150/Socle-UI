@@ -7,8 +7,8 @@ const meta: Meta<SegmentedComponent> = {
   args: {
     label: 'Période',
     options: [
-      { value: 'semaine', label: 'Semaine' },
-      { value: 'mois', label: 'Mois' },
+      { value: 'semaine', label: 'Semaine', icon: 'bx-calendar-week' },
+      { value: 'mois', label: 'Mois', icon: 'bx-calendar-alt' },
       { value: 'annee', label: 'Année', icon: 'bx-calendar' },
     ],
     block: false,
