@@ -69,6 +69,7 @@ export function compareValues(a: unknown, b: unknown): number {
  *   restent en fin de liste.
  * - Sélection : `selectable` ajoute une case par ligne et une case « tout
  *   sélectionner » ; `[(selection)]` contient les clés (`trackKey`).
+ * - `totals` ajoute une ligne de total en pied de tableau.
  * - `rowClick` rend les lignes cliquables (et activables au clavier).
  * - `stickyHeader` fige l'en-tête pendant le défilement, `dense` resserre.
  */
@@ -94,6 +95,11 @@ export class DataTableComponent<T extends object> {
   readonly loadingRows = input(3);
   /** Clé d'identité d'une ligne : suivi des mises à jour et sélection. */
   readonly trackKey = input<keyof T | null>(null);
+  /** Ligne de total : valeurs par clé de colonne. La première colonne sert
+   * d'en-tête à la ligne (« Total » si elle n'a pas de valeur). */
+  readonly totals = input<Partial<Record<keyof T & string, unknown>> | null>(
+    null,
+  );
   readonly sort = model<UiTableSort | null>(null);
   readonly selectable = input(false);
   readonly selection = model<unknown[]>([]);

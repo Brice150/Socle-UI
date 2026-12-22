@@ -25,6 +25,7 @@ export class FilterChipsComponent {
   readonly value = model<string>('');
   /** Sur mobile, une seule ligne qui défile au lieu de passer à la ligne. */
   readonly scroll = input(false);
+  readonly disabled = input(false);
 
   select(chip: FilterChip): void {
     this.value.set(chip.value);

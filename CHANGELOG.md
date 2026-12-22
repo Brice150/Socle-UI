@@ -2,6 +2,19 @@
 
 ## 1.3.0
 
+### Composants
+
+- `ui-accordion` : `keepContent` garde le contenu fermé dans la page.
+- `ui-nav-rail` : `itemClick`, `childClick`, `queryParams`, badges texte
+  (`badgeTone` neutre) et `horizontalOnMobile`. Les entrées sans lien sont
+  désormais des boutons.
+- `ui-filter-chips` et `ui-segmented` : `disabled` ; couleurs du choix actif
+  par `--ui-chip-active-bg`, `--ui-chip-active-color`,
+  `--ui-segmented-active-bg` et `--ui-segmented-active-color`.
+- `ui-pagination` : `[(page)]` et `total` à la place de `state`.
+- `ui-avatar` : `emoji`.
+- `ui-data-table` : ligne de total (`totals`).
+
 ### Limites de saisie
 
 - `ui-input` et `ui-textarea` : `minLength` et `maxLength`. `ui-number` :

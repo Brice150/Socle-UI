@@ -54,4 +54,16 @@ describe('PaginationComponent', () => {
 
     expect(element().querySelector('.pagination')).toBeNull();
   });
+
+  it('should page from page and total, without a PageState', () => {
+    const plain = TestBed.createComponent(PaginationComponent);
+    plain.componentRef.setInput('total', 3);
+    plain.detectChanges();
+
+    plain.nativeElement.querySelectorAll('button')[1].click();
+    plain.detectChanges();
+
+    expect(plain.componentInstance.page()).toBe(2);
+    expect(plain.nativeElement.textContent).toContain('2 / 3');
+  });
 });

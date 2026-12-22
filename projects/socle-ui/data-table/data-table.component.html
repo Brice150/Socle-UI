@@ -116,6 +116,28 @@
           </tr>
         }
       </tbody>
+      @if (totals(); as total) {
+        @if (!loading()) {
+          <tfoot>
+            <tr>
+              @if (selectable()) {
+                <td class="select-cell"></td>
+              }
+              @for (column of columns(); track column.key; let first = $first) {
+                @if (first) {
+                  <th scope="row" [class.is-numeric]="column.numeric">
+                    {{ total[column.key] ?? 'Total' }}
+                  </th>
+                } @else {
+                  <td [class.is-numeric]="column.numeric">
+                    {{ total[column.key] }}
+                  </td>
+                }
+              }
+            </tr>
+          </tfoot>
+        }
+      }
     </table>
   </div>
   @if (loading()) {

@@ -86,3 +86,7 @@
   border-top: 1px solid var(--border);
   padding-top: var(--space-3);
 }
+
+.accordion-body[hidden] {
+  display: none;
+}

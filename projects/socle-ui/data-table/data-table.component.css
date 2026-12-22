@@ -87,3 +87,8 @@ tr.is-clickable:focus-visible {
   width: 16px;
   height: 16px;
 }
+
+tfoot > tr > * {
+  border-bottom: none;
+  font-weight: 600;
+}

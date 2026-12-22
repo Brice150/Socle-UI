@@ -5,6 +5,7 @@
       class="ui-chip"
       [class.is-active]="chip.value === value()"
       [attr.aria-pressed]="chip.value === value()"
+      [disabled]="disabled()"
       (click)="select(chip)"
     >
       @if (chip.icon) {

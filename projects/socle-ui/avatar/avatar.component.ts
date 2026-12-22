@@ -24,6 +24,8 @@ export class AvatarComponent {
   readonly name = input<string>('');
   readonly color = input<string>('var(--accent)');
   readonly photo = input<string>('');
+  /** Remplace l'initiale ; la photo reste prioritaire. */
+  readonly emoji = input<string>('');
   readonly size = input<number>(30);
   readonly tooltip = input<boolean>(true);
 

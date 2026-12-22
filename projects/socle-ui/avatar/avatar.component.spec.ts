@@ -9,6 +9,7 @@ interface AvatarInputs {
   photo?: string;
   size?: number;
   tooltip?: boolean;
+  emoji?: string;
 }
 
 describe('AvatarComponent', () => {
@@ -116,5 +117,11 @@ describe('AvatarComponent', () => {
         (fixture.nativeElement as HTMLElement).getAttribute('title'),
       ).toBeNull();
     });
+  });
+
+  it('should show an emoji instead of the initial', async () => {
+    await mount({ name: 'Alice', emoji: '🦊' });
+
+    expect(fixture.nativeElement.textContent.trim()).toBe('🦊');
   });
 });

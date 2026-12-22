@@ -22,6 +22,9 @@ export class AccordionComponent {
   readonly icon = input<string>();
   readonly iconColor = input<string>();
   readonly open = model(false);
+  /** Garde le contenu dans la page une fois fermé (masqué) : son état, ses
+   * champs de formulaire et les ancres qui le visent sont conservés. */
+  readonly keepContent = input(false);
 
   readonly panelId = `ui-accordion-panel-${nextAccordionId++}`;
 

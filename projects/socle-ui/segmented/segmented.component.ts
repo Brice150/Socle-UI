@@ -26,6 +26,7 @@ export class SegmentedComponent {
   readonly options = input.required<SegmentedOption[]>();
   readonly value = model<string>('');
   readonly block = input(false);
+  readonly disabled = input(false);
   /** Nom du groupe pour les lecteurs d'écran (« Période », « Affichage »…). */
   readonly label = input('');
 
