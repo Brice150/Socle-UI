@@ -117,6 +117,11 @@ Tous les champs (`ui-input`, `ui-textarea`, `ui-number`, `ui-select`, `ui-multi-
 | `error`     | Message d'erreur : remplace l'aide, colore le champ, pose `aria-invalid`          |
 | `disabled`  | Désactive le champ ; `control.disable()` d'un formulaire réactif a le même effet  |
 
+`ui-input` et `ui-textarea` acceptent aussi `minLength` et `maxLength`,
+`ui-number` `min` et `max` : le formulaire reçoit les erreurs d'Angular
+(`minlength`, `max`…) et le champ quitté affiche son message, `error` restant
+prioritaire. `ui-autocomplete` accepte `maxLength`.
+
 L'aide et l'erreur sont reliées au contrôle par `aria-describedby`. Pour une
 case à cocher, un interrupteur ou un envoi de fichiers, l'aide décrit
 l'option et reste affichée avec l'erreur.

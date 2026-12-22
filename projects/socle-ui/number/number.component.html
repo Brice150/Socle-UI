@@ -10,7 +10,7 @@
   }
   <div
     class="ui-control"
-    [class.is-invalid]="error()"
+    [class.is-invalid]="shownError()"
     [class.is-disabled]="isDisabled()"
   >
     @if (icon()) {
@@ -24,7 +24,7 @@
       [placeholder]="placeholder()"
       [value]="text()"
       [disabled]="isDisabled()"
-      [attr.aria-invalid]="error() ? true : null"
+      [attr.aria-invalid]="shownError() ? true : null"
       [attr.aria-describedby]="describedBy()"
       (input)="handleInput($event)"
       (blur)="handleBlur()"
@@ -33,10 +33,10 @@
       <span class="ui-control-suffix">{{ suffix() }}</span>
     }
   </div>
-  @if (error()) {
+  @if (shownError()) {
     <span class="ui-error" [id]="errorId">
       <i class="bx bx-error-circle" aria-hidden="true"></i>
-      <span>{{ error() }}</span>
+      <span>{{ shownError() }}</span>
     </span>
   } @else if (hint()) {
     <span class="ui-hint" [id]="hintId">

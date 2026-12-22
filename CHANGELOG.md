@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0
+
+### Limites de saisie
+
+- `ui-input` et `ui-textarea` : `minLength` et `maxLength`. `ui-number` :
+  `min` et `max`.
+- Ces limites valent comme validateurs du formulaire (mêmes clés d'erreur
+  que ceux d'Angular) ; une fois le champ quitté, il affiche son message,
+  sauf si `error` en donne un autre.
+- `ui-autocomplete` : `maxLength` borne la saisie.
+
 ## 1.2.0
 
 ### Palette de commandes

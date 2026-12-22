@@ -1,4 +1,4 @@
-import { computed, Directive, input, signal } from '@angular/core';
+import { computed, Directive, input, Signal, signal } from '@angular/core';
 import { ControlValueAccessor } from '@angular/forms';
 
 let nextFieldId = 0;
@@ -35,6 +35,10 @@ export abstract class UiFormField<T> implements ControlValueAccessor {
   private readonly formDisabled = signal(false);
   /** Désactivé par l'entrée `disabled` ou par le formulaire. */
   readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+  /** Erreur affichée : `error`, ou celle d'une limite du champ. */
+  readonly shownError: Signal<string | undefined> = computed(() =>
+    this.error(),
+  );
 
   /**
    * L'aide reste-t-elle affichée avec l'erreur ? Non pour les champs de
@@ -50,14 +54,14 @@ export abstract class UiFormField<T> implements ControlValueAccessor {
   describedBy(): string | null {
     const ids = [
       this.showsHint() ? this.hintId : '',
-      this.error() ? this.errorId : '',
+      this.shownError() ? this.errorId : '',
     ].filter(Boolean);
     return ids.length ? ids.join(' ') : null;
   }
 
   /** L'aide est-elle affichée ? */
   showsHint(): boolean {
-    return !!this.hint() && (this.keepsHintWithError || !this.error());
+    return !!this.hint() && (this.keepsHintWithError || !this.shownError());
   }
 
   abstract writeValue(value: T | null): void;
