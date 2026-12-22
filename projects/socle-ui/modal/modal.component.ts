@@ -40,6 +40,8 @@ export class ModalComponent {
    * plus large que l'écran. */
   readonly width = input<string | null>(null);
   readonly landscape = input(false);
+  /** Petite fenêtre (confirmation, code) : centrée aussi sur téléphone, sans
+   * glissement pour la fermer. */
   readonly compact = input(false);
   /** Place le focus sur le premier champ à l'ouverture (saisie immédiate
    * attendue : code PIN, mot de passe). Par défaut, aucun champ n'est

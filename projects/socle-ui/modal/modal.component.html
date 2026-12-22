@@ -31,7 +31,7 @@
     <div
       class="sheet-handle"
       [uiSheetSwipe]="sheet"
-      sheetSwipeMedia="(max-width: 700px)"
+      [sheetSwipeMedia]="compact() ? 'not all' : '(max-width: 700px)'"
       (sheetDismiss)="close()"
     >
       <span class="ui-sheet-grip" aria-hidden="true"></span>

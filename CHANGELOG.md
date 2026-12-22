@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- `ui-modal` : une fenêtre `compact` reste centrée sur téléphone, avec sa
+  croix, au lieu de monter du bas en feuille.
+
 ## 1.3.0
 
 ### Composants
