@@ -12,7 +12,11 @@ import {
   NG_VALUE_ACCESSOR,
   ValidationErrors,
 } from '@angular/forms';
-import { lengthErrors, UiLimitedField } from '@brice150/socle-ui/form-field';
+import {
+  formatErrors,
+  lengthErrors,
+  UiLimitedField,
+} from '@brice150/socle-ui/form-field';
 
 /** Types de saisie sur une ligne ; les nombres ont `ui-number` et le
  * texte sur plusieurs lignes `ui-textarea`. */
@@ -58,15 +62,30 @@ export class InputComponent extends UiLimitedField<string> {
   readonly minLength = input<number>();
   /** Longueur maximale : la frappe s'arrête, erreur `maxlength` au-delà. */
   readonly maxLength = input<number>();
+  /** Format attendu (erreur `pattern`), ancré comme `Validators.pattern`. */
+  readonly pattern = input<string | RegExp>();
+  /** Message d'un format non respecté. */
+  readonly patternMessage = input<string>();
   readonly value = model<string>('');
 
   protected readonly limits = computed(() => [
     this.minLength(),
     this.maxLength(),
+    this.type(),
+    String(this.pattern() ?? ''),
   ]);
 
   protected limitErrors(value: unknown): ValidationErrors | null {
-    return lengthErrors(value, this.minLength(), this.maxLength());
+    return (
+      lengthErrors(value, this.minLength(), this.maxLength()) ??
+      formatErrors(value, this.type(), this.pattern())
+    );
+  }
+
+  protected override message(errors: ValidationErrors | null): string {
+    return (
+      (errors?.['pattern'] && this.patternMessage()) || super.message(errors)
+    );
   }
 
   readonly revealed = signal(false);

@@ -10,6 +10,8 @@
   que ceux d'Angular) ; une fois le champ quitté, il affiche son message,
   sauf si `error` en donne un autre.
 - `ui-autocomplete` : `maxLength` borne la saisie.
+- `ui-input` vérifie le format des types `email` et `url` (protocole
+  facultatif) et accepte `pattern` avec `patternMessage`.
 
 ## 1.2.0
 

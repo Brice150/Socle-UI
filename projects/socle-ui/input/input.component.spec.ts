@@ -83,6 +83,33 @@ describe('InputComponent', () => {
     ).toContain('2 caractères minimum');
   });
 
+  it('should check e-mail, web address and pattern formats', () => {
+    fixture.componentRef.setInput('type', 'email');
+    expect(component.validate(new FormControl('camille@'))).toEqual({
+      email: true,
+    });
+
+    fixture.componentRef.setInput('type', 'url');
+    expect(component.validate(new FormControl('pas une adresse'))).toEqual({
+      url: true,
+    });
+    expect(component.validate(new FormControl('exemple.fr/page'))).toBeNull();
+    expect(
+      component.validate(new FormControl('webcal://exemple.fr/a.ics')),
+    ).toBeNull();
+
+    fixture.componentRef.setInput('type', 'text');
+    fixture.componentRef.setInput('pattern', '\\d{4}');
+    fixture.componentRef.setInput('patternMessage', 'Quatre chiffres');
+    component.writeValue('12a');
+    component.handleBlur();
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelector('.ui-error').textContent,
+    ).toContain('Quatre chiffres');
+  });
+
   it('should disable itself from the form', () => {
     component.setDisabledState(true);
     fixture.detectChanges();
