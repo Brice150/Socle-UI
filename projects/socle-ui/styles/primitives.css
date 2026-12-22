@@ -265,8 +265,8 @@
 
 .ui-chip.is-active {
   border-color: transparent;
-  background-color: var(--text);
-  color: var(--surface);
+  background-color: var(--ui-chip-active-bg, var(--text));
+  color: var(--ui-chip-active-color, var(--surface));
   font-weight: 500;
 }
 
@@ -746,6 +746,13 @@
 .ui-chip:hover {
   box-shadow: var(--shadow-button);
   transform: translateY(-1px);
+}
+
+.ui-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
 .ui-list-row {

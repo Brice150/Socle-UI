@@ -61,4 +61,14 @@ describe('AccordionComponent', () => {
       fixture.nativeElement.querySelector('.ui-chip-count').textContent,
     ).toContain('4');
   });
+
+  it('should keep closed content in the page on demand', () => {
+    fixture.componentRef.setInput('keepContent', true);
+    fixture.componentRef.setInput('open', false);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.accordion-body').hidden).toBe(
+      true,
+    );
+  });
 });

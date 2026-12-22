@@ -1,13 +1,18 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   forwardRef,
   input,
   model,
   output,
 } from '@angular/core';
-import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { UiFormField } from '@brice150/socle-ui/form-field';
+import {
+  NG_VALIDATORS,
+  NG_VALUE_ACCESSOR,
+  ValidationErrors,
+} from '@angular/forms';
+import { lengthErrors, UiLimitedField } from '@brice150/socle-ui/form-field';
 import { EnterKeyUtility } from '@brice150/socle-ui/utils';
 
 /** Champ texte sur plusieurs lignes. */
@@ -24,9 +29,14 @@ import { EnterKeyUtility } from '@brice150/socle-ui/utils';
       useExisting: forwardRef(() => TextareaComponent),
       multi: true,
     },
+    {
+      provide: NG_VALIDATORS,
+      useExisting: forwardRef(() => TextareaComponent),
+      multi: true,
+    },
   ],
 })
-export class TextareaComponent extends UiFormField<string> {
+export class TextareaComponent extends UiLimitedField<string> {
   /** Largeur du champ (« 20rem », « 50% ») ; par défaut, toute la largeur
    * disponible, ou la variable `--ui-control-width`. */
   readonly width = input<string | null>(null);
@@ -43,7 +53,20 @@ export class TextareaComponent extends UiFormField<string> {
    */
   readonly submitOnEnter = input(false);
   readonly submitted = output<void>();
+  /** Longueur minimale (erreur `minlength` en dessous). */
+  readonly minLength = input<number>();
+  /** Longueur maximale : la frappe s'arrête, erreur `maxlength` au-delà. */
+  readonly maxLength = input<number>();
   readonly value = model<string>('');
+
+  protected readonly limits = computed(() => [
+    this.minLength(),
+    this.maxLength(),
+  ]);
+
+  protected limitErrors(value: unknown): ValidationErrors | null {
+    return lengthErrors(value, this.minLength(), this.maxLength());
+  }
 
   writeValue(value: string | null): void {
     this.value.set(value ?? '');
@@ -69,6 +92,6 @@ export class TextareaComponent extends UiFormField<string> {
   }
 
   handleBlur(): void {
-    this.onTouched();
+    this.touch();
   }
 }

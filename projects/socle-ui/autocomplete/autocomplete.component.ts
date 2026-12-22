@@ -54,6 +54,8 @@ export class AutocompleteComponent extends UiFormField<string> {
   readonly icon = input<string>();
   readonly emptyLabel = input('Aucun résultat');
   readonly createLabel = input<string>();
+  /** Longueur maximale de la saisie. */
+  readonly maxLength = input<number>();
   readonly freeText = input(false);
   readonly resetOnSelect = input(false);
   readonly filter = input(true);

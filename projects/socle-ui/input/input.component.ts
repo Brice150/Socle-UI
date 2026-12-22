@@ -1,13 +1,22 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   forwardRef,
   input,
   model,
   signal,
 } from '@angular/core';
-import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { UiFormField } from '@brice150/socle-ui/form-field';
+import {
+  NG_VALIDATORS,
+  NG_VALUE_ACCESSOR,
+  ValidationErrors,
+} from '@angular/forms';
+import {
+  formatErrors,
+  lengthErrors,
+  UiLimitedField,
+} from '@brice150/socle-ui/form-field';
 
 /** Types de saisie sur une ligne ; les nombres ont `ui-number` et le
  * texte sur plusieurs lignes `ui-textarea`. */
@@ -28,9 +37,14 @@ export type InputType =
       useExisting: forwardRef(() => InputComponent),
       multi: true,
     },
+    {
+      provide: NG_VALIDATORS,
+      useExisting: forwardRef(() => InputComponent),
+      multi: true,
+    },
   ],
 })
-export class InputComponent extends UiFormField<string> {
+export class InputComponent extends UiLimitedField<string> {
   /** Largeur du champ (« 8rem », « 50% ») ; par défaut, toute la largeur
    * disponible, ou la variable `--ui-control-width`. */
   readonly width = input<string | null>(null);
@@ -44,7 +58,35 @@ export class InputComponent extends UiFormField<string> {
   /** Bouton œil pour afficher un mot de passe en clair. */
   readonly revealable = input(false);
   readonly autocomplete = input<string>();
+  /** Longueur minimale (erreur `minlength` en dessous). */
+  readonly minLength = input<number>();
+  /** Longueur maximale : la frappe s'arrête, erreur `maxlength` au-delà. */
+  readonly maxLength = input<number>();
+  /** Format attendu (erreur `pattern`), ancré comme `Validators.pattern`. */
+  readonly pattern = input<string | RegExp>();
+  /** Message d'un format non respecté. */
+  readonly patternMessage = input<string>();
   readonly value = model<string>('');
+
+  protected readonly limits = computed(() => [
+    this.minLength(),
+    this.maxLength(),
+    this.type(),
+    String(this.pattern() ?? ''),
+  ]);
+
+  protected limitErrors(value: unknown): ValidationErrors | null {
+    return (
+      lengthErrors(value, this.minLength(), this.maxLength()) ??
+      formatErrors(value, this.type(), this.pattern())
+    );
+  }
+
+  protected override message(errors: ValidationErrors | null): string {
+    return (
+      (errors?.['pattern'] && this.patternMessage()) || super.message(errors)
+    );
+  }
 
   readonly revealed = signal(false);
 
@@ -67,6 +109,6 @@ export class InputComponent extends UiFormField<string> {
   }
 
   handleBlur(): void {
-    this.onTouched();
+    this.touch();
   }
 }

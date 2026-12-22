@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormControl } from '@angular/forms';
 import { configureTestBed } from '../testing/test-setup';
 import { InputComponent } from './input.component';
 
@@ -51,6 +52,62 @@ describe('InputComponent', () => {
     expect(
       fixture.nativeElement.querySelector('.ui-control').classList,
     ).toContain('is-invalid');
+  });
+
+  it('should cap typing and report length errors to the form', () => {
+    fixture.componentRef.setInput('minLength', 2);
+    fixture.componentRef.setInput('maxLength', 5);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('input').maxLength).toBe(5);
+    expect(component.validate(new FormControl('a'))).toEqual({
+      minlength: { requiredLength: 2, actualLength: 1 },
+    });
+    expect(component.validate(new FormControl('abcdef'))).toEqual({
+      maxlength: { requiredLength: 5, actualLength: 6 },
+    });
+    expect(component.validate(new FormControl(''))).toBeNull();
+  });
+
+  it('should show the limit message once the field is left', () => {
+    fixture.componentRef.setInput('minLength', 2);
+    component.writeValue('a');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.ui-error')).toBeFalsy();
+
+    component.handleBlur();
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelector('.ui-error').textContent,
+    ).toContain('2 caractères minimum');
+  });
+
+  it('should check e-mail, web address and pattern formats', () => {
+    fixture.componentRef.setInput('type', 'email');
+    expect(component.validate(new FormControl('camille@'))).toEqual({
+      email: true,
+    });
+
+    fixture.componentRef.setInput('type', 'url');
+    expect(component.validate(new FormControl('pas une adresse'))).toEqual({
+      url: true,
+    });
+    expect(component.validate(new FormControl('exemple.fr/page'))).toBeNull();
+    expect(
+      component.validate(new FormControl('webcal://exemple.fr/a.ics')),
+    ).toBeNull();
+
+    fixture.componentRef.setInput('type', 'text');
+    fixture.componentRef.setInput('pattern', '\\d{4}');
+    fixture.componentRef.setInput('patternMessage', 'Quatre chiffres');
+    component.writeValue('12a');
+    component.handleBlur();
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelector('.ui-error').textContent,
+    ).toContain('Quatre chiffres');
   });
 
   it('should disable itself from the form', () => {

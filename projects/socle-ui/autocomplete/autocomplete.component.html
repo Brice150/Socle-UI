@@ -32,6 +32,7 @@
       [attr.aria-invalid]="error() ? true : null"
       [attr.aria-describedby]="describedBy()"
       [placeholder]="placeholder()"
+      [attr.maxlength]="maxLength() ?? null"
       [value]="query()"
       [disabled]="isDisabled()"
       (input)="handleInput($event)"

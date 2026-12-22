@@ -6,6 +6,7 @@
       role="radio"
       [class.is-active]="option.value === value()"
       [attr.aria-checked]="option.value === value()"
+      [disabled]="disabled()"
       [attr.tabindex]="i === focusIndex() ? 0 : -1"
       (click)="select(option)"
       (keydown)="onKeydown($event)"

@@ -7,8 +7,12 @@ import {
   linkedSignal,
   model,
 } from '@angular/core';
-import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { UiFormField } from '@brice150/socle-ui/form-field';
+import {
+  NG_VALIDATORS,
+  NG_VALUE_ACCESSOR,
+  ValidationErrors,
+} from '@angular/forms';
+import { rangeErrors, UiLimitedField } from '@brice150/socle-ui/form-field';
 
 /** Règles de saisie : séparateur décimal et signe permis ou non. */
 interface NumericRules {
@@ -82,9 +86,14 @@ export const NumericText = {
       useExisting: forwardRef(() => NumberComponent),
       multi: true,
     },
+    {
+      provide: NG_VALIDATORS,
+      useExisting: forwardRef(() => NumberComponent),
+      multi: true,
+    },
   ],
 })
-export class NumberComponent extends UiFormField<number | null> {
+export class NumberComponent extends UiLimitedField<number | null> {
   /** Largeur du champ (« 8rem », « 50% ») ; par défaut, toute la largeur
    * disponible, ou la variable `--ui-control-width`. */
   readonly width = input<string | null>(null);
@@ -99,7 +108,17 @@ export class NumberComponent extends UiFormField<number | null> {
   readonly decimals = input(true);
   /** Autorise les nombres négatifs (signe moins en tête). */
   readonly negative = input(false);
+  /** Plus petite valeur admise (erreur `min` en dessous). */
+  readonly min = input<number>();
+  /** Plus grande valeur admise (erreur `max` au-dessus). */
+  readonly max = input<number>();
   readonly value = model<number | null>(null);
+
+  protected readonly limits = computed(() => [this.min(), this.max()]);
+
+  protected limitErrors(value: unknown): ValidationErrors | null {
+    return rangeErrors(value, this.min(), this.max());
+  }
 
   private readonly rules = computed<NumericRules>(() => ({
     decimals: this.decimals(),
@@ -154,6 +173,6 @@ export class NumberComponent extends UiFormField<number | null> {
   }
 
   handleBlur(): void {
-    this.onTouched();
+    this.touch();
   }
 }

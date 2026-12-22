@@ -117,6 +117,13 @@ Tous les champs (`ui-input`, `ui-textarea`, `ui-number`, `ui-select`, `ui-multi-
 | `error`     | Message d'erreur : remplace l'aide, colore le champ, pose `aria-invalid`          |
 | `disabled`  | Désactive le champ ; `control.disable()` d'un formulaire réactif a le même effet  |
 
+`ui-input` et `ui-textarea` acceptent aussi `minLength` et `maxLength`,
+`ui-number` `min` et `max` : le formulaire reçoit les erreurs d'Angular
+(`minlength`, `max`…) et le champ quitté affiche son message, `error` restant
+prioritaire. `ui-autocomplete` accepte `maxLength`.
+`ui-input` vérifie aussi le format des types `email` et `url`, et un `pattern`
+facultatif (message : `patternMessage`).
+
 L'aide et l'erreur sont reliées au contrôle par `aria-describedby`. Pour une
 case à cocher, un interrupteur ou un envoi de fichiers, l'aide décrit
 l'option et reste affichée avec l'erreur.
@@ -293,10 +300,10 @@ Chaque composant montre ses états avec les mêmes noms de stories :
 
 ## Publier une version
 
-1. Augmenter `version` dans `projects/socle-ui/package.json` et compléter
-   `CHANGELOG.md`.
-2. `npm run build`, puis `npm publish ./dist/socle-ui` (compte npm `brice150`,
-   2FA obligatoire : npm demande le code, ou `--otp=<code>`).
-3. Si npm garde la version en attente (`npm stage list`), l'approuver avec
-   `npm stage approve <identifiant>`, puis vérifier avec
-   `npm view @brice150/socle-ui versions`.
+Augmenter `version` dans `projects/socle-ui/package.json` et compléter
+`CHANGELOG.md`. Une fois la pull request fusionnée, le workflow `publish.yml`
+teste, construit et publie la version sur npm.
+
+Réglage à faire une fois sur npmjs.com (paquet → Settings → Trusted
+Publisher) : GitHub Actions, `Brice150`, `Socle-UI`, `publish.yml`, sans
+environnement, avec `npm publish` coché dans « Allowed actions ».

@@ -45,9 +45,14 @@
   box-shadow: var(--ring);
 }
 
+.segment:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .segment.is-active {
-  background-color: var(--surface);
-  color: var(--text);
+  background-color: var(--ui-segmented-active-bg, var(--surface));
+  color: var(--ui-segmented-active-color, var(--text));
   font-weight: 500;
   box-shadow: var(--shadow-button);
 }

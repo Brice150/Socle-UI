@@ -1,7 +1,18 @@
+import { Component, signal } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { configureTestBed } from '../testing/test-setup';
 import { NumberComponent } from './number.component';
+
+@Component({
+  imports: [NumberComponent, ReactiveFormsModule],
+  template: '<ui-number [formControl]="control" [max]="max()" />',
+})
+class RangeHost {
+  readonly control = new FormControl(12);
+  readonly max = signal(10);
+}
 
 describe('NumberComponent', () => {
   let component: NumberComponent;
@@ -124,5 +135,19 @@ describe('NumberComponent', () => {
     fixture.detectChanges();
 
     expect(input.value).toBe('');
+  });
+
+  it('should report range errors and revalidate when a limit changes', async () => {
+    const host = TestBed.createComponent(RangeHost);
+    host.detectChanges();
+    const control = host.componentInstance.control;
+
+    expect(control.errors).toEqual({ max: { max: 10, actual: 12 } });
+
+    host.componentInstance.max.set(20);
+    host.detectChanges();
+    await host.whenStable();
+
+    expect(control.valid).toBe(true);
   });
 });

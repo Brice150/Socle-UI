@@ -12,7 +12,7 @@
     class="ui-control"
     [class.ui-control-multiline]="!autoGrow()"
     [class.ui-control-autogrow]="autoGrow()"
-    [class.is-invalid]="error()"
+    [class.is-invalid]="shownError()"
     [class.is-disabled]="isDisabled()"
   >
     @if (icon()) {
@@ -22,19 +22,21 @@
       [id]="fieldId"
       [attr.rows]="autoGrow() ? 1 : null"
       [placeholder]="placeholder()"
+      [attr.minlength]="minLength() ?? null"
+      [attr.maxlength]="maxLength() ?? null"
       [value]="value()"
       [disabled]="isDisabled()"
-      [attr.aria-invalid]="error() ? true : null"
+      [attr.aria-invalid]="shownError() ? true : null"
       [attr.aria-describedby]="describedBy()"
       (input)="handleInput($event)"
       (keydown)="handleKeydown($event)"
       (blur)="handleBlur()"
     ></textarea>
   </div>
-  @if (error()) {
+  @if (shownError()) {
     <span class="ui-error" [id]="errorId">
       <i class="bx bx-error-circle" aria-hidden="true"></i>
-      <span>{{ error() }}</span>
+      <span>{{ shownError() }}</span>
     </span>
   } @else if (hint()) {
     <span class="ui-hint" [id]="hintId">

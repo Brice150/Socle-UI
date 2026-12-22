@@ -24,8 +24,8 @@
     }
     <i class="bx bx-chevron-down chevron" aria-hidden="true"></i>
   </button>
-  @if (open()) {
-    <div class="accordion-body" [id]="panelId">
+  @if (open() || keepContent()) {
+    <div class="accordion-body" [id]="panelId" [hidden]="!open()">
       <ng-content></ng-content>
     </div>
   }

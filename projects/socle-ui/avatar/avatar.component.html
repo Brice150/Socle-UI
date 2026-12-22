@@ -6,6 +6,8 @@
     loading="lazy"
     (error)="failed.set(true)"
   />
+} @else if (emoji()) {
+  <span role="img" [attr.aria-label]="name() || 'Avatar'">{{ emoji() }}</span>
 } @else {
   {{ letter() }}
 }

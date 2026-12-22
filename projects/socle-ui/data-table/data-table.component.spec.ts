@@ -246,4 +246,17 @@ describe('DataTableComponent', () => {
       expect(element.textContent).not.toContain('Google');
     });
   });
+
+  it('should add a total row', () => {
+    const table = TestBed.createComponent(DataTableComponent<{ name: string }>);
+    table.componentRef.setInput('caption', 'Scores');
+    table.componentRef.setInput('columns', [{ key: 'name', label: 'Nom' }]);
+    table.componentRef.setInput('rows', [{ name: 'Camille' }]);
+    table.componentRef.setInput('totals', {});
+    table.detectChanges();
+
+    expect(
+      table.nativeElement.querySelector('tfoot th').textContent.trim(),
+    ).toBe('Total');
+  });
 });

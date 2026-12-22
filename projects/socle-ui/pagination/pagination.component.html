@@ -1,23 +1,23 @@
-@if (state().count() > 1) {
+@if (count() > 1) {
   <nav class="pagination" aria-label="Pagination">
     <button
       type="button"
       class="ui-btn ui-btn-icon"
       aria-label="Page précédente"
-      [disabled]="state().index() === 0"
-      (click)="state().previous()"
+      [disabled]="current() <= 1"
+      (click)="go(current() - 1)"
     >
       <i class="bx bx-chevron-left" aria-hidden="true"></i>
     </button>
     <span class="ui-num page-info" aria-live="polite">
-      {{ state().index() + 1 }} / {{ state().count() }}
+      {{ current() }} / {{ count() }}
     </span>
     <button
       type="button"
       class="ui-btn ui-btn-icon"
       aria-label="Page suivante"
-      [disabled]="state().index() >= state().count() - 1"
-      (click)="state().next()"
+      [disabled]="current() >= count()"
+      (click)="go(current() + 1)"
     >
       <i class="bx bx-chevron-right" aria-hidden="true"></i>
     </button>

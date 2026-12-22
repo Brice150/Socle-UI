@@ -38,7 +38,7 @@ describe('NavRailComponent', () => {
 
   it('should show the children of the active item only', () => {
     expect(
-      fixture.nativeElement.querySelectorAll('.ui-navrail-sub span').length,
+      fixture.nativeElement.querySelectorAll('.ui-navrail-sub button').length,
     ).toBe(2);
 
     fixture.componentRef.setInput('active', "Aujourd'hui");

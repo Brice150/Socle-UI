@@ -1,26 +1,42 @@
-<nav class="ui-navrail">
+<nav class="ui-navrail" [class.is-row-mobile]="horizontalOnMobile()">
   @for (item of items(); track item.label) {
     @if (item.link) {
       <a
         class="ui-navrail-item"
         [routerLink]="item.link"
+        [queryParams]="item.queryParams"
         routerLinkActive="is-active"
         ariaCurrentWhenActive="page"
+        (click)="itemClick.emit(item)"
       >
         <i class="bx {{ item.icon }}" aria-hidden="true"></i>
         <span class="label">{{ item.label }}</span>
         @if (item.badge) {
-          <span class="ui-nav-badge">{{ item.badge }}</span>
+          <span
+            class="ui-nav-badge"
+            [class.is-neutral]="item.badgeTone === 'neutral'"
+            >{{ item.badge }}</span
+          >
         }
       </a>
     } @else {
-      <span class="ui-navrail-item" [class.is-active]="isActive(item)">
+      <button
+        type="button"
+        class="ui-navrail-item"
+        [class.is-active]="isActive(item)"
+        [attr.aria-current]="isActive(item) ? 'true' : null"
+        (click)="itemClick.emit(item)"
+      >
         <i class="bx {{ item.icon }}" aria-hidden="true"></i>
         <span class="label">{{ item.label }}</span>
         @if (item.badge) {
-          <span class="ui-nav-badge">{{ item.badge }}</span>
+          <span
+            class="ui-nav-badge"
+            [class.is-neutral]="item.badgeTone === 'neutral'"
+            >{{ item.badge }}</span
+          >
         }
-      </span>
+      </button>
     }
     @if (item.children?.length && isActive(item)) {
       <span class="ui-navrail-sub">
@@ -28,15 +44,21 @@
           @if (child.link) {
             <a
               [routerLink]="child.link"
+              [queryParams]="child.queryParams"
               routerLinkActive="is-active"
               ariaCurrentWhenActive="page"
+              (click)="childClick.emit(child)"
             >
               {{ child.label }}
             </a>
           } @else {
-            <span [class.is-active]="child.label === activeChild()">
+            <button
+              type="button"
+              [class.is-active]="child.label === activeChild()"
+              (click)="childClick.emit(child)"
+            >
               {{ child.label }}
-            </span>
+            </button>
           }
         }
       </span>
