@@ -300,10 +300,10 @@ Chaque composant montre ses états avec les mêmes noms de stories :
 
 ## Publier une version
 
-1. Augmenter `version` dans `projects/socle-ui/package.json` et compléter
-   `CHANGELOG.md`.
-2. `npm run build`, puis `npm publish ./dist/socle-ui` (compte npm `brice150`,
-   2FA obligatoire : npm demande le code, ou `--otp=<code>`).
-3. Si npm garde la version en attente (`npm stage list`), l'approuver avec
-   `npm stage approve <identifiant>`, puis vérifier avec
-   `npm view @brice150/socle-ui versions`.
+Augmenter `version` dans `projects/socle-ui/package.json` et compléter
+`CHANGELOG.md`. Une fois la pull request fusionnée, le workflow `publish.yml`
+teste, construit et publie la version sur npm.
+
+Réglage à faire une fois sur npmjs.com (paquet → Settings → Trusted
+Publisher) : GitHub Actions, `Brice150`, `Socle-UI`, `publish.yml`, sans
+environnement, avec `npm publish` coché dans « Allowed actions ».

@@ -1,0 +1,62 @@
+name: Publish
+
+# Publie le paquet sur npm quand sa version change sur main. npm fait
+# confiance à ce fichier (« trusted publishing ») : ni jeton ni code 2FA.
+# Renommer le fichier impose de refaire le réglage sur npmjs.com.
+on:
+  push:
+    branches: [main]
+  # Pour relancer une publication qui a échoué.
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish to npm
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check whether this version is already published
+        id: version
+        run: |
+          version=$(node -p "require('./projects/socle-ui/package.json').version")
+          if [ -z "$(npm view "@brice150/socle-ui@$version" version 2>/dev/null)" ]; then
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Node 24 fournit un npm assez récent pour la publication de confiance.
+      # Pas de cache : la version publiée part d'une installation propre.
+      - uses: actions/setup-node@v7
+        if: steps.version.outputs.new
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Install dependencies
+        if: steps.version.outputs.new
+        run: npm ci
+
+      - name: Test
+        if: steps.version.outputs.new
+        run: npm test
+
+      - name: Build library
+        if: steps.version.outputs.new
+        run: npm run build
+
+      - name: Publish
+        if: steps.version.outputs.new
+        run: npm publish ./dist/socle-ui --access public
