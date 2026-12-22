@@ -132,12 +132,14 @@
   }
 }
 
-/* Mobile : toutes les fenêtres deviennent une feuille qui monte du bas, sur
-   88 % de l'écran, fermée en la glissant vers le bas. */
+/* Mobile : les fenêtres deviennent une feuille qui monte du bas, sur 88 % de
+   l'écran, fermée en la glissant vers le bas. Les fenêtres compactes restent
+   centrées. `:where` garde la spécificité d'origine, pour que `is-full` garde
+   ses dimensions. */
 @media screen and (max-width: 700px) {
-  .modal,
-  .modal.is-medium,
-  .modal.is-large {
+  .modal:where(:not(.is-compact)),
+  .modal.is-medium:where(:not(.is-compact)),
+  .modal.is-large:where(:not(.is-compact)) {
     top: auto;
     bottom: 0;
     left: 0;
@@ -153,19 +155,19 @@
     animation: modal-sheet 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .ui-sheet-grip {
+  .modal:not(.is-compact) .ui-sheet-grip {
     display: block;
   }
 
-  .modal .modal-head {
+  .modal:not(.is-compact) .modal-head {
     padding-top: var(--space-3);
   }
 
-  .sheet-close {
+  .modal:not(.is-compact) .sheet-close {
     display: none;
   }
 
-  .modal .modal-foot {
+  .modal:not(.is-compact) .modal-foot {
     padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
   }
 }
