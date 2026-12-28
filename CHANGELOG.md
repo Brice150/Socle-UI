@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1
+
+- `ui-select` et `ui-autocomplete` : les options se parcourent aux flèches,
+  Début et Fin ; Échap et Tab referment la liste en revenant au champ.
+
 ## 1.5.0
 
 - Les champs se branchent sur Signal Forms (`[formField]`) : `ui-slider` et

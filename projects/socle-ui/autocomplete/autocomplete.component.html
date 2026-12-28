@@ -40,6 +40,7 @@
       (click)="openPanel()"
       (keydown.enter)="handleEnter()"
       (keydown.escape)="close()"
+      (keydown.arrowdown)="handleArrowDown($event)"
     />
     @if (query() && !isDisabled()) {
       <button
@@ -93,7 +94,13 @@
   (overlayOutsideClick)="close()"
   (detach)="close()"
 >
-  <div class="ui-select-panel" role="listbox" [id]="panelId">
+  <div
+    class="ui-select-panel"
+    role="listbox"
+    [id]="panelId"
+    (keydown)="handlePanelKey($event)"
+    #list
+  >
     @for (option of matches(); track option.value) {
       <div class="option-line">
         <button

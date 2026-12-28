@@ -3,6 +3,7 @@ export * from './color.util';
 export * from './date-key.util';
 export * from './enter-key.util';
 export * from './layer.util';
+export * from './list-focus.util';
 export * from './locale.util';
 export * from './page-state';
 export * from './scroll-lock.util';

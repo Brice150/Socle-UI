@@ -29,6 +29,8 @@
     (keydown.enter)="toggle()"
     (keydown.space)="toggle()"
     (keydown.escape)="close()"
+    (keydown.arrowdown)="handleTriggerKey($event)"
+    (keydown.arrowup)="handleTriggerKey($event)"
   >
     @if (selected(); as option) {
       @if (option.color && !option.icon) {
@@ -74,7 +76,7 @@
   (attach)="focusSearch()"
   (detach)="close()"
 >
-  <div class="ui-select-panel">
+  <div class="ui-select-panel" (keydown)="handlePanelKey($event)">
     @if (searchable()) {
       <div class="ui-control search">
         <i class="bx bx-search ui-control-icon" aria-hidden="true"></i>
@@ -85,12 +87,11 @@
           [attr.aria-controls]="panelId"
           [value]="query()"
           (input)="query.set($any($event.target).value)"
-          (keydown.escape)="close()"
           #search
         />
       </div>
     }
-    <div role="listbox" [id]="panelId">
+    <div role="listbox" [id]="panelId" #list>
       @for (option of visibleOptions(); track option.value) {
         <button
           type="button"
