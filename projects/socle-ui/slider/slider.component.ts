@@ -31,8 +31,13 @@ export class SliderComponent extends UiFormField<number> {
   readonly label = input.required<string>();
   /** Masque le libellé à l'écran (il reste lu par les lecteurs d'écran). */
   readonly hideLabel = input(false);
-  readonly min = input(0);
-  readonly max = input(100);
+  /** `undefined` (formulaire sans règle `min`) vaut la borne par défaut. */
+  readonly min = input(0, {
+    transform: (value: number | undefined) => value ?? 0,
+  });
+  readonly max = input(100, {
+    transform: (value: number | undefined) => value ?? 100,
+  });
   readonly step = input(1);
   readonly unit = input('');
   readonly showValue = input(true);

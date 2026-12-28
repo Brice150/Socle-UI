@@ -4,7 +4,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  afterNextRender,
   HostListener,
+  Injector,
   PLATFORM_ID,
   contentChildren,
   effect,
@@ -16,6 +18,7 @@ import {
   untracked,
 } from '@angular/core';
 import { ControlContainer, NgControl } from '@angular/forms';
+import { FormField } from '@angular/forms/signals';
 import { take } from 'rxjs';
 import { UI_CONFIRM } from '@brice150/socle-ui';
 import {
@@ -69,6 +72,10 @@ export class SidePanelComponent {
   private readonly forms = contentChildren(ControlContainer, {
     descendants: true,
   });
+  private readonly signalFields = contentChildren(FormField, {
+    descendants: true,
+  });
+  private readonly injector = inject(Injector);
   private readonly confirm = inject(UI_CONFIRM);
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -147,9 +154,17 @@ export class SidePanelComponent {
   }
 
   private markPristine(): void {
+    // Signal Forms expose un `NgControl` de compatibilité, sans
+    // `markAsPristine` : l'état se remet à zéro par le champ lui-même.
     for (const control of [...this.controls(), ...this.forms()]) {
-      control.control?.markAsPristine();
+      control.control?.markAsPristine?.();
     }
+    // Après le rendu : à la première ouverture, un `[formField]` projeté n'a
+    // pas encore reçu son champ.
+    afterNextRender(
+      () => this.signalFields().forEach((field) => field.state().reset()),
+      { injector: this.injector },
+    );
   }
 
   private hasUnsavedChanges(): boolean {

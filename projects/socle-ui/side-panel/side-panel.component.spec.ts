@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { form, FormField } from '@angular/forms/signals';
 import { Observable, of } from 'rxjs';
 import type { Mock } from 'vitest';
 import { configureTestBed } from '../testing/test-setup';
@@ -202,5 +203,44 @@ describe('SidePanelComponent : saisie en cours', () => {
     fixture.destroy();
 
     expect(hasUnsavedChanges()).toBe(false);
+  });
+});
+
+@Component({
+  imports: [SidePanelComponent, FormField],
+  template: `
+    <ui-side-panel title="Nouvelle mesure" [(open)]="open">
+      <input [formField]="form.weight" />
+    </ui-side-panel>
+  `,
+})
+class SignalPanelHostComponent {
+  readonly open = signal(true);
+  readonly form = form(signal({ weight: '' }));
+}
+
+describe('SidePanelComponent : Signal Forms', () => {
+  it('demande confirmation, puis repart intact à la réouverture', async () => {
+    const confirm = vi.fn(() => of(false));
+    await configureTestBed({
+      imports: [SignalPanelHostComponent],
+      providers: [{ provide: UI_CONFIRM, useValue: confirm }],
+    });
+    const fixture = TestBed.createComponent(SignalPanelHostComponent);
+    const host = fixture.componentInstance;
+    fixture.detectChanges();
+    const backdrop = (): HTMLButtonElement =>
+      fixture.nativeElement.querySelector('.backdrop');
+
+    host.form.weight().markAsDirty();
+    backdrop().click();
+    expect(confirm).toHaveBeenCalled();
+
+    host.open.set(false);
+    fixture.detectChanges();
+    host.open.set(true);
+    fixture.detectChanges();
+
+    expect(host.form.weight().dirty()).toBe(false);
   });
 });

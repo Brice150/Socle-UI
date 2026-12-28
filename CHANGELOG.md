@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.0
+
+- Les champs se branchent sur Signal Forms (`[formField]`) : `ui-slider` et
+  `ui-quantity` acceptent des bornes non définies, `ui-input` la liste de
+  `pattern` du schéma. Les règles (dont `min` et `max`) se déclarent alors
+  dans le schéma du formulaire.
+- `ui-side-panel` : la saisie non enregistrée est suivie aussi avec Signal
+  Forms.
+- `ui-file-upload` : sortie `filesChange`, pour recevoir les fichiers sans
+  formulaire.
+- `ui-date` : entrées `minDate` et `maxDate`, pour borner un champ en
+  `[formField]`, à côté duquel Angular interdit `[min]` et `[max]`.
+
 ## 1.4.0
 
 - Passage à Angular 22 : les pairs `@angular/*` demandent désormais
