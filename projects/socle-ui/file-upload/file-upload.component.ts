@@ -105,6 +105,8 @@ export class FileUploadComponent extends UiFormField<File[]> {
   /** Présentation des fichiers : liste ou grille de vignettes. */
   readonly layout = input<'list' | 'grid'>('list');
 
+  /** Fichiers retenus, après chaque ajout ou retrait. */
+  readonly filesChange = output<File[]>();
   readonly rejected = output<FileRejection[]>();
 
   readonly entries = signal<FileEntry[]>([]);
@@ -282,7 +284,9 @@ export class FileUploadComponent extends UiFormField<File[]> {
   }
 
   private emit(): void {
-    this.onChange(this.entries().map((entry) => entry.file));
+    const files = this.entries().map((entry) => entry.file);
+    this.onChange(files);
+    this.filesChange.emit(files);
   }
 
   private announce(added: number, refused: FileRejection[]): void {

@@ -6,6 +6,8 @@
   `ui-quantity` acceptent des bornes non définies, `ui-input` la liste de
   `pattern` du schéma. Les règles (dont `min` et `max`) se déclarent alors
   dans le schéma du formulaire.
+- `ui-file-upload` : sortie `filesChange`, pour recevoir les fichiers sans
+  formulaire.
 
 ## 1.4.0
 
