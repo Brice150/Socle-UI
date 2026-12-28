@@ -282,7 +282,7 @@ réunit l'introduction et les fondations (couleurs, typographie, classes CSS).
 
 Un seul workflow, `.github/workflows/ci.yml` :
 
-- sur une pull request (hors brouillon) : format, lint, tests, build de la
+- sur une pull request (hors brouillon) : format, lint, tests des fichiers touchés, build de la
   bibliothèque et build de Storybook ;
 - sur `main` : publication de Storybook sur GitHub Pages
   (https://brice150.github.io/Socle-UI/), sans refaire les vérifications

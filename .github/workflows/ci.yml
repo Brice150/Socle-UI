@@ -38,7 +38,11 @@ jobs:
     # Garde-fou : un run bloqué s'arrête au lieu de brûler 6 h de minutes.
     timeout-minutes: 20
     steps:
+      # Deux commits : le premier parent du commit de fusion est la base de la
+      # pull request, d'où se calculent les tests concernés.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
 
       - uses: actions/setup-node@v7
         with:
@@ -64,8 +68,12 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # Seules les specs des fichiers modifiés, et de ce qui les importe : la
+      # suite complète se lance en local, avec ses seuils de couverture.
       - name: Test
-        run: npm test
+        run: npm run test:affected
+        env:
+          TEST_BASE: HEAD^1
 
       - name: Build library
         run: npm run build
