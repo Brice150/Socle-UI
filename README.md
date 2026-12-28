@@ -125,10 +125,11 @@ prioritaire. `ui-autocomplete` accepte `maxLength`.
 facultatif (message : `patternMessage`).
 
 Avec Signal Forms, les champs se branchent sur `[formField]`. Les règles
-(`required`, `minLength`, `min`, `max`, `pattern`…) se déclarent alors dans le
-schéma : les limites posées sur un champ n'invalident pas le formulaire, et les
-bornes (`[min]`, `[max]`) ne se lient pas à côté de `[formField]`. Le message à
-afficher se passe par `error`.
+(`required`, `minLength`, `min`, `max`, `pattern`…) se déclarent de préférence
+dans le schéma : les bornes (`[min]`, `[max]`) ne se lient pas à côté de
+`[formField]`. Les limites vérifiées par un champ remontent aussi au
+formulaire, avec les noms d'Angular (`minlength`, `maxlength`…), à côté de
+celles du schéma (`minLength`, `maxLength`…).
 
 L'aide et l'erreur sont reliées au contrôle par `aria-describedby`. Pour une
 case à cocher, un interrupteur ou un envoi de fichiers, l'aide décrit

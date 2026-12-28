@@ -16,6 +16,7 @@ import {
   untracked,
 } from '@angular/core';
 import { ControlContainer, NgControl } from '@angular/forms';
+import { FormField } from '@angular/forms/signals';
 import { take } from 'rxjs';
 import { UI_CONFIRM } from '@brice150/socle-ui';
 import {
@@ -67,6 +68,9 @@ export class SidePanelComponent {
     descendants: true,
   });
   private readonly forms = contentChildren(ControlContainer, {
+    descendants: true,
+  });
+  private readonly signalFields = contentChildren(FormField, {
     descendants: true,
   });
   private readonly confirm = inject(UI_CONFIRM);
@@ -147,8 +151,13 @@ export class SidePanelComponent {
   }
 
   private markPristine(): void {
+    // Signal Forms expose un `NgControl` de compatibilité, sans
+    // `markAsPristine` : l'état se remet à zéro par le champ lui-même.
     for (const control of [...this.controls(), ...this.forms()]) {
-      control.control?.markAsPristine();
+      control.control?.markAsPristine?.();
+    }
+    for (const field of this.signalFields()) {
+      field.state().reset();
     }
   }
 

@@ -116,6 +116,15 @@ describe('Signal Forms', () => {
     expect(host.form.plain().touched()).toBe(true);
   });
 
+  it('garde les limites posées sur le champ lui-même', async () => {
+    const { fixture, host } = await setup();
+
+    host.model.update((model) => ({ ...model, amount: 5 }));
+    await fixture.whenStable();
+
+    expect(host.form.amount().valid()).toBe(true);
+  });
+
   it('suit un changement du modèle et la désactivation', async () => {
     const { fixture, host, element } = await setup();
 
