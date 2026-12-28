@@ -10,6 +10,8 @@
   Forms.
 - `ui-file-upload` : sortie `filesChange`, pour recevoir les fichiers sans
   formulaire.
+- `ui-date` : entrées `minDate` et `maxDate`, pour borner un champ en
+  `[formField]`, à côté duquel Angular interdit `[min]` et `[max]`.
 
 ## 1.4.0
 

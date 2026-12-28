@@ -127,7 +127,8 @@ facultatif (message : `patternMessage`).
 Avec Signal Forms, les champs se branchent sur `[formField]`. Les règles
 (`required`, `minLength`, `min`, `max`, `pattern`…) se déclarent de préférence
 dans le schéma : les bornes (`[min]`, `[max]`) ne se lient pas à côté de
-`[formField]`. Les limites vérifiées par un champ remontent aussi au
+`[formField]`. Une date, stockée en texte, se borne par `[minDate]` et
+`[maxDate]` de `ui-date`. Les limites vérifiées par un champ remontent aussi au
 formulaire, avec les noms d'Angular (`minlength`, `maxlength`…), à côté de
 celles du schéma (`minLength`, `maxLength`…).
 

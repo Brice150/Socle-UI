@@ -61,6 +61,10 @@ export class DateComponent extends UiFormField<string> {
   readonly placeholder = input('Choisir une date');
   readonly min = input<string>();
   readonly max = input<string>();
+  /** Mêmes bornes que `min` et `max`, qu'Angular réserve à côté de
+   * `[formField]`. */
+  readonly minDate = input<string>();
+  readonly maxDate = input<string>();
   readonly value = model<string>('');
 
   readonly panelId = `${this.fieldId}-panel`;
@@ -72,6 +76,9 @@ export class DateComponent extends UiFormField<string> {
 
   private readonly trigger =
     viewChild.required<ElementRef<HTMLElement>>('trigger');
+
+  private readonly lower = computed(() => this.minDate() ?? this.min());
+  private readonly upper = computed(() => this.maxDate() ?? this.max());
 
   readonly display = computed(() => {
     const value = this.value();
@@ -164,8 +171,8 @@ export class DateComponent extends UiFormField<string> {
 
     const today = DateKeyUtility.today();
     const selected = this.value();
-    const min = this.min();
-    const max = this.max();
+    const min = this.lower();
+    const max = this.upper();
 
     return Array.from({ length: 6 }, (unusedWeek, week) =>
       Array.from({ length: 7 }, (unusedDay, day) => {
@@ -304,8 +311,8 @@ export class DateComponent extends UiFormField<string> {
   }
 
   private outOfRange(first: string, last: string): boolean {
-    const min = this.min();
-    const max = this.max();
+    const min = this.lower();
+    const max = this.upper();
 
     return (!!min && last < min) || (!!max && first > max);
   }

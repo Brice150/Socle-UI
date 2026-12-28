@@ -177,6 +177,18 @@ describe('DateComponent', () => {
     expect(days.find((day) => day.key === '2026-09-21')?.disabled).toBe(true);
   });
 
+  it('should accept the bounds under the names left free by [formField]', () => {
+    fixture.componentRef.setInput('minDate', '2026-09-05');
+    fixture.componentRef.setInput('maxDate', '2026-09-20');
+    component.writeValue('2026-09-09');
+    fixture.detectChanges();
+
+    const days = component.weeks().flat();
+
+    expect(days.find((day) => day.key === '2026-09-04')?.disabled).toBe(true);
+    expect(days.find((day) => day.key === '2026-09-21')?.disabled).toBe(true);
+  });
+
   it('should clear the value', () => {
     const onChange = vi.fn();
     component.registerOnChange(onChange);
