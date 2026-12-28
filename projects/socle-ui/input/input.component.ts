@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   forwardRef,
@@ -29,7 +28,6 @@ export type InputType =
   imports: [],
   templateUrl: './input.component.html',
   styleUrl: './input.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[style.width]': 'width()' },
   providers: [
     {

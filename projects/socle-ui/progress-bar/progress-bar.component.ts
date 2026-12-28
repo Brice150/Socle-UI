@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 export type ProgressTone = 'accent' | 'success' | 'warning' | 'danger';
 
@@ -16,7 +11,6 @@ export type ProgressTone = 'accent' | 'success' | 'warning' | 'danger';
   selector: 'ui-progress-bar',
   templateUrl: './progress-bar.component.html',
   styleUrl: './progress-bar.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProgressBarComponent {
   readonly label = input.required<string>();

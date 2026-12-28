@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
@@ -62,7 +61,6 @@ export const FILTER_SECTIONS = new InjectionToken<FilterSectionRegistry>(
       gap: var(--space-2);
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterSectionComponent {
   readonly label = input.required<string>();

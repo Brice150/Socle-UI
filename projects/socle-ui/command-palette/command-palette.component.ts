@@ -1,7 +1,6 @@
 import { A11yModule } from '@angular/cdk/a11y';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
@@ -46,7 +45,6 @@ let nextPaletteId = 0;
   imports: [A11yModule, SpinnerComponent],
   templateUrl: './command-palette.component.html',
   styleUrl: './command-palette.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CommandPaletteComponent {
   /** Commandes fixes de l'application (pages, actions fréquentes). */

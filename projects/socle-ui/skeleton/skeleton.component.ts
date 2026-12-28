@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 /** Bloc de chargement unitaire, l'équivalent de `<Skeleton />` de shadcn/ui. */
 @Component({
@@ -17,7 +12,6 @@ import {
     '[style.height]': 'height()',
     '[style.border-radius]': 'radius()',
   },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkeletonComponent {
   readonly width = input('100%');

@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   effect,
@@ -41,7 +40,6 @@ export interface SparkBarsMark {
   imports: [],
   templateUrl: './spark-bars.component.html',
   styleUrl: './spark-bars.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SparkBarsComponent {
   readonly values = input<number[]>([]);

@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  input,
-  output,
-} from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { UI_ASSISTANT } from '@brice150/socle-ui';
 
 @Component({
@@ -13,7 +6,6 @@ import { UI_ASSISTANT } from '@brice150/socle-ui';
   imports: [],
   templateUrl: './empty-state.component.html',
   styleUrl: './empty-state.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EmptyStateComponent {
   readonly text = input.required<string>();

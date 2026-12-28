@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  forwardRef,
-  input,
-  model,
-} from '@angular/core';
+import { Component, forwardRef, input, model } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { UiFormField } from '@brice150/socle-ui/form-field';
 
@@ -24,7 +18,6 @@ export interface RadioOption {
   selector: 'ui-radio-group',
   templateUrl: './radio-group.component.html',
   styleUrl: './radio-group.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  forwardRef,
-  input,
-  model,
-} from '@angular/core';
+import { Component, computed, forwardRef, input, model } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { UiFormField } from '@brice150/socle-ui/form-field';
 
@@ -18,7 +11,6 @@ import { UiFormField } from '@brice150/socle-ui/form-field';
   selector: 'ui-quantity',
   templateUrl: './quantity.component.html',
   styleUrl: './quantity.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

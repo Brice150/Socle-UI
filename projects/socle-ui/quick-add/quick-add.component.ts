@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  output,
-} from '@angular/core';
+import { Component, input, model, output } from '@angular/core';
 import { TextareaComponent } from '@brice150/socle-ui/textarea';
 
 export type QuickAddMobileLayout = 'stack' | 'wrap' | 'inline';
@@ -14,7 +8,6 @@ export type QuickAddMobileLayout = 'stack' | 'wrap' | 'inline';
   imports: [TextareaComponent],
   templateUrl: './quick-add.component.html',
   styleUrl: './quick-add.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QuickAddComponent {
   readonly placeholder = input('');

@@ -1,13 +1,19 @@
 import {
   Directive,
   ElementRef,
-  HostListener,
   inject,
   OnDestroy,
   OnInit,
 } from '@angular/core';
 
 @Directive({
+  host: {
+    '(mousedown)': 'onMouseDown($event)',
+    '(mouseleave)': 'onMouseUp()',
+    '(mouseup)': 'onMouseUp()',
+    '(dragstart)': 'onDragStart($event)',
+    '(mousemove)': 'onMouseMove($event)',
+  },
   selector: '[uiDragScroll]',
 })
 export class DragScrollDirective implements OnInit, OnDestroy {
@@ -29,7 +35,6 @@ export class DragScrollDirective implements OnInit, OnDestroy {
     );
   }
 
-  @HostListener('mousedown', ['$event'])
   onMouseDown(event: MouseEvent): void {
     const element = this.el.nativeElement;
     this.isDown = true;
@@ -39,19 +44,15 @@ export class DragScrollDirective implements OnInit, OnDestroy {
     element.classList.add('dragging');
   }
 
-  @HostListener('mouseleave')
-  @HostListener('mouseup')
   onMouseUp(): void {
     this.isDown = false;
     this.el.nativeElement.classList.remove('dragging');
   }
 
-  @HostListener('dragstart', ['$event'])
   onDragStart(event: DragEvent): void {
     event.preventDefault();
   }
 
-  @HostListener('mousemove', ['$event'])
   onMouseMove(event: MouseEvent): void {
     if (!this.isDown) return;
     event.preventDefault();

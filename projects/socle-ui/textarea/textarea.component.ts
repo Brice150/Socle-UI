@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   forwardRef,
@@ -21,7 +20,6 @@ import { EnterKeyUtility } from '@brice150/socle-ui/utils';
   imports: [],
   templateUrl: './textarea.component.html',
   styleUrl: './textarea.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[style.width]': 'width()' },
   providers: [
     {

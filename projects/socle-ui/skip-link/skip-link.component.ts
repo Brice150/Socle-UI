@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 /**
  * Lien d'évitement (RGAA 12.7) : premier élément focusable de la page,
@@ -11,7 +11,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     label()
   }}</a>`,
   styleUrl: './skip-link.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkipLinkComponent {
   /** Identifiant de l'élément de contenu principal. */

@@ -1,6 +1,5 @@
 import { OverlayModule } from '@angular/cdk/overlay';
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   computed,
@@ -12,6 +11,7 @@ import {
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { UiFormField } from '@brice150/socle-ui/form-field';
+import { moveListFocus } from '@brice150/socle-ui/utils';
 
 export interface SelectOption {
   value: string;
@@ -34,7 +34,6 @@ export function normalize(text: string): string {
   imports: [OverlayModule],
   templateUrl: './select.component.html',
   styleUrl: './select.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[style.width]': 'width()' },
   providers: [
     {
@@ -68,6 +67,7 @@ export class SelectComponent extends UiFormField<string> {
   private readonly trigger =
     viewChild.required<ElementRef<HTMLElement>>('trigger');
   private readonly search = viewChild<ElementRef<HTMLInputElement>>('search');
+  private readonly list = viewChild<ElementRef<HTMLElement>>('list');
 
   readonly visibleOptions = computed(() => {
     const query = normalize(this.query());
@@ -109,6 +109,33 @@ export class SelectComponent extends UiFormField<string> {
   close(): void {
     this.open.set(false);
     this.onTouched();
+  }
+
+  /** Flèches sur le champ : ouvre la liste et y place le focus. */
+  handleTriggerKey(event: Event): void {
+    event.preventDefault();
+    if (!this.open()) {
+      this.toggle();
+    }
+    setTimeout(() => {
+      const list = this.list()?.nativeElement;
+      (
+        list?.querySelector<HTMLElement>('.is-selected') ??
+        list?.querySelector<HTMLElement>('[role="option"]')
+      )?.focus();
+    });
+  }
+
+  handlePanelKey(event: KeyboardEvent): void {
+    if (moveListFocus(event, this.list()?.nativeElement)) {
+      return;
+    }
+    // La liste vit dans un calque à part : on revient au champ avant de la
+    // fermer, pour que Tab reparte de là.
+    if (event.key === 'Escape' || event.key === 'Tab') {
+      this.trigger().nativeElement.focus();
+      this.close();
+    }
   }
 
   select(option: SelectOption): void {

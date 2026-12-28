@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   forwardRef,
@@ -20,7 +19,6 @@ const STARS = [1, 2, 3, 4, 5];
   templateUrl: './rating.component.html',
   styleUrl: './rating.component.css',
   host: { '[attr.title]': 'null' },
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

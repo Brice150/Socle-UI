@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
@@ -83,7 +82,6 @@ export function matchesAccept(file: File, accept: string): boolean {
   selector: 'ui-file-upload',
   templateUrl: './file-upload.component.html',
   styleUrl: './file-upload.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

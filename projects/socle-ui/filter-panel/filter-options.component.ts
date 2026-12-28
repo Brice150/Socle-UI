@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-} from '@angular/core';
+import { Component, input, model } from '@angular/core';
 import { FilterChip } from '@brice150/socle-ui/filter-chips';
 
 /**
@@ -49,7 +44,6 @@ import { FilterChip } from '@brice150/socle-ui/filter-chips';
       font-size: 17px;
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterOptionsComponent {
   readonly chips = input.required<FilterChip[]>();

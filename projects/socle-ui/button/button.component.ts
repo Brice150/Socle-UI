@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
@@ -26,7 +25,6 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
   selector: 'button[uiButton], a[uiButton]',
   templateUrl: './button.component.html',
   styleUrl: './button.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'ui-btn',
     '[class.ui-btn-primary]': "variant() === 'primary'",

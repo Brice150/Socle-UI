@@ -2,7 +2,6 @@ import { A11yModule } from '@angular/cdk/a11y';
 import { ConnectedPosition, OverlayModule } from '@angular/cdk/overlay';
 import { DomPortal, PortalModule } from '@angular/cdk/portal';
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   effect,
@@ -53,7 +52,6 @@ interface ChipEdit {
       useExisting: forwardRef(() => FilterPanelComponent),
     },
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterPanelComponent implements FilterSectionRegistry {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

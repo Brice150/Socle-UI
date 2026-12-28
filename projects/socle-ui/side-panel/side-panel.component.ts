@@ -1,11 +1,9 @@
 import { A11yModule } from '@angular/cdk/a11y';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   afterNextRender,
-  HostListener,
   Injector,
   PLATFORM_ID,
   contentChildren,
@@ -38,8 +36,10 @@ let nextTitleId = 0;
   imports: [A11yModule, SheetSwipeDirective],
   templateUrl: './side-panel.component.html',
   styleUrl: './side-panel.component.css',
-  host: { '[attr.title]': 'null' },
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(window:beforeunload)': 'onBeforeUnload($event)',
+    '[attr.title]': 'null',
+  },
 })
 export class SidePanelComponent {
   /** Nom accessible du dialogue (RGAA 7.1) : son titre visible. */
@@ -121,7 +121,6 @@ export class SidePanelComponent {
     });
   }
 
-  @HostListener('window:beforeunload', ['$event'])
   onBeforeUnload(event: BeforeUnloadEvent): void {
     if (this.open() && this.hasUnsavedChanges()) {
       event.preventDefault();

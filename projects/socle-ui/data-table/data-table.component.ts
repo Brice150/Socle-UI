@@ -1,6 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   contentChild,
@@ -78,7 +77,6 @@ export function compareValues(a: unknown, b: unknown): number {
   imports: [NgTemplateOutlet],
   templateUrl: './data-table.component.html',
   styleUrl: './data-table.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataTableComponent<T extends object> {
   readonly columns = input.required<UiTableColumn<T>[]>();

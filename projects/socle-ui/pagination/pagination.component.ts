@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  model,
-} from '@angular/core';
+import { Component, computed, input, model } from '@angular/core';
 import { PageState } from '@brice150/socle-ui/utils';
 
 /**
@@ -16,7 +10,6 @@ import { PageState } from '@brice150/socle-ui/utils';
   imports: [],
   templateUrl: './pagination.component.html',
   styleUrl: './pagination.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaginationComponent {
   readonly state = input<PageState<unknown>>();

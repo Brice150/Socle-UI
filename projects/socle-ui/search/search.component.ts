@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  output,
-} from '@angular/core';
+import { Component, input, model, output } from '@angular/core';
 
 let nextSearchId = 0;
 
@@ -13,7 +7,6 @@ let nextSearchId = 0;
   imports: [],
   templateUrl: './search.component.html',
   styleUrl: './search.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchComponent {
   readonly placeholder = input('Rechercher…');

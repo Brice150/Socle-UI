@@ -1,6 +1,5 @@
 import { OverlayModule } from '@angular/cdk/overlay';
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   ElementRef,
@@ -24,7 +23,6 @@ import { normalize, SelectOption } from '@brice150/socle-ui/select';
   imports: [OverlayModule],
   templateUrl: './multi-select.component.html',
   styleUrl: './multi-select.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[style.width]': 'width()' },
   providers: [
     {

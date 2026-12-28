@@ -281,4 +281,31 @@ describe('AutocompleteComponent', () => {
 
     expect(removed).toHaveBeenCalledWith(OPTIONS[0]);
   });
+
+  it('se parcourt au clavier, puis revient au champ', async () => {
+    const input = (fixture.nativeElement as HTMLElement).querySelector(
+      'input',
+    )!;
+    const press = async (target: Element, key: string) => {
+      target.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true }),
+      );
+      fixture.detectChanges();
+      await new Promise((resolve) => setTimeout(resolve));
+    };
+    document.body.appendChild(fixture.nativeElement);
+
+    await press(input, 'ArrowDown');
+    const first = document.querySelector('[role="option"]');
+    expect(document.activeElement).toBe(first);
+    await press(first!, 'ArrowUp');
+    expect(document.activeElement).toBe(input);
+    expect(component.open()).toBe(true);
+    await press(input, 'ArrowDown');
+    await press(document.activeElement!, 'Escape');
+
+    expect(component.open()).toBe(false);
+    expect(document.activeElement).toBe(input);
+    fixture.nativeElement.remove();
+  });
 });

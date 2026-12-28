@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  linkedSignal,
-} from '@angular/core';
+import { Component, computed, input, linkedSignal } from '@angular/core';
 
 @Component({
   selector: 'ui-avatar',
@@ -18,7 +12,6 @@ import {
     '[style.background-color]': 'showPhoto() ? "transparent" : color()',
     '[attr.title]': 'tooltip() ? name() : null',
   },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarComponent {
   readonly name = input<string>('');

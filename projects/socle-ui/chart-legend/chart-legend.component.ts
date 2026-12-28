@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  output,
-} from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { formatLocaleString } from '@brice150/socle-ui/utils';
 
 export interface ChartLegendItem {
@@ -18,7 +12,6 @@ export interface ChartLegendItem {
   imports: [],
   templateUrl: './chart-legend.component.html',
   styleUrl: './chart-legend.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartLegendComponent {
   readonly items = input.required<ChartLegendItem[]>();

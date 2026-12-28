@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   inject,
@@ -15,7 +14,6 @@ import {
 @Component({
   selector: 'ui-copy-button',
   templateUrl: './copy-button.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CopyButtonComponent {
   readonly value = input.required<string>();

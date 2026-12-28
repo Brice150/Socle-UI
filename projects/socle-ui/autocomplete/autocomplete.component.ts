@@ -1,6 +1,5 @@
 import { OverlayModule } from '@angular/cdk/overlay';
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   computed,
@@ -14,7 +13,7 @@ import {
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { UiFormField } from '@brice150/socle-ui/form-field';
-import { StringUtility } from '@brice150/socle-ui/utils';
+import { StringUtility, moveListFocus } from '@brice150/socle-ui/utils';
 
 export interface AutocompleteOption {
   value: string;
@@ -30,7 +29,6 @@ export interface AutocompleteOption {
   imports: [OverlayModule],
   templateUrl: './autocomplete.component.html',
   styleUrl: './autocomplete.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[style.width]': 'width()' },
   providers: [
     {
@@ -75,6 +73,8 @@ export class AutocompleteComponent extends UiFormField<string> {
     viewChild.required<ElementRef<HTMLElement>>('fieldRef');
   private readonly input =
     viewChild.required<ElementRef<HTMLInputElement>>('inputRef');
+
+  private readonly list = viewChild<ElementRef<HTMLElement>>('list');
 
   private refocusing = false;
 
@@ -196,6 +196,35 @@ export class AutocompleteComponent extends UiFormField<string> {
   remove(option: AutocompleteOption): void {
     this.removed.emit(option);
     this.refocus();
+  }
+
+  /** Flèche vers le bas dans le champ : entre dans la liste. */
+  handleArrowDown(event: Event): void {
+    event.preventDefault();
+    this.openPanel();
+    setTimeout(() =>
+      this.list()
+        ?.nativeElement.querySelector<HTMLElement>('[role="option"]')
+        ?.focus(),
+    );
+  }
+
+  handlePanelKey(event: KeyboardEvent): void {
+    const list = this.list()?.nativeElement;
+    const first = list?.querySelector('[role="option"]');
+
+    if (event.key === 'ArrowUp' && document.activeElement === first) {
+      event.preventDefault();
+      this.refocus();
+      return;
+    }
+    if (moveListFocus(event, list)) {
+      return;
+    }
+    if (event.key === 'Escape' || event.key === 'Tab') {
+      this.refocus();
+      this.close();
+    }
   }
 
   private refocus(): void {

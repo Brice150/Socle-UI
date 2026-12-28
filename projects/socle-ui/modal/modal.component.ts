@@ -1,7 +1,6 @@
 import { A11yModule } from '@angular/cdk/a11y';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   PLATFORM_ID,
@@ -27,7 +26,6 @@ let nextTitleId = 0;
   templateUrl: './modal.component.html',
   styleUrl: './modal.component.css',
   host: { '[attr.title]': 'null' },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModalComponent {
   /** Nom accessible du dialogue (RGAA 7.1) : son titre visible. */

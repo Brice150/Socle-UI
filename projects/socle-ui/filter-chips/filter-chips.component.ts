@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-} from '@angular/core';
+import { Component, input, model } from '@angular/core';
 
 export interface FilterChip {
   value: string;
@@ -18,7 +13,6 @@ export interface FilterChip {
   imports: [],
   templateUrl: './filter-chips.component.html',
   styleUrl: './filter-chips.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterChipsComponent {
   readonly chips = input.required<FilterChip[]>();

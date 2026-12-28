@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { SkeletonCardComponent } from '@brice150/socle-ui/skeleton-card';
 import { SkeletonComponent } from '@brice150/socle-ui/skeleton';
 
@@ -49,7 +44,6 @@ const DEFAULT_STATS: Record<PageSkeletonLayout, number> = {
     'aria-busy': 'true',
     'aria-label': 'Chargement',
   },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PageSkeletonComponent {
   readonly layout = input<PageSkeletonLayout>('grid');

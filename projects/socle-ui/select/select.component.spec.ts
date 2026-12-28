@@ -105,4 +105,28 @@ describe('SelectComponent', () => {
   it('normalise accents et casse', () => {
     expect(normalize(' Élevé ')).toBe('eleve');
   });
+
+  it('se parcourt au clavier, puis rend le focus au champ', async () => {
+    const trigger = fixture.nativeElement.querySelector(
+      '[role="combobox"]',
+    ) as HTMLElement;
+    const press = async (target: Element, key: string) => {
+      target.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true }),
+      );
+      fixture.detectChanges();
+      await new Promise((resolve) => setTimeout(resolve));
+    };
+    document.body.appendChild(fixture.nativeElement);
+
+    await press(trigger, 'ArrowDown');
+    expect(document.activeElement?.textContent).toContain('Logement');
+    await press(document.activeElement!, 'ArrowDown');
+    expect(document.activeElement?.textContent).toContain('Nourriture');
+    await press(document.activeElement!, 'Escape');
+
+    expect(component.open()).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+    fixture.nativeElement.remove();
+  });
 });

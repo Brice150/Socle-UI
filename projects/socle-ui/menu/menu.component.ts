@@ -1,6 +1,5 @@
 import { ConnectedPosition, OverlayModule } from '@angular/cdk/overlay';
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   ElementRef,
@@ -31,7 +30,6 @@ let nextMenuId = 0;
   imports: [OverlayModule],
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MenuComponent {
   readonly items = input.required<MenuItem[]>();

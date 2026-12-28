@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 export type TraceStatus =
   'done' | 'running' | 'pending' | 'error' | 'cancelled';
@@ -27,7 +27,6 @@ const STATUS_LABELS: Record<TraceStatus, string> = {
     role: 'listitem',
     '[attr.data-status]': 'status()',
   },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TraceLineComponent {
   readonly icon = input<string>();

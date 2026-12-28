@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Params, RouterLink, RouterLinkActive } from '@angular/router';
 
 export interface NavRailChild {
@@ -29,7 +24,6 @@ export interface NavRailItem {
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './nav-rail.component.html',
   styleUrl: './nav-rail.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavRailComponent {
   readonly items = input.required<NavRailItem[]>();
