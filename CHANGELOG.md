@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0
+
+- Les champs se branchent sur Signal Forms (`[formField]`) : `ui-slider` et
+  `ui-quantity` acceptent des bornes non définies, `ui-input` la liste de
+  `pattern` du schéma. Les règles (dont `min` et `max`) se déclarent alors
+  dans le schéma du formulaire.
+
 ## 1.4.0
 
 - Passage à Angular 22 : les pairs `@angular/*` demandent désormais

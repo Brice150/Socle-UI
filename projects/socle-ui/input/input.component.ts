@@ -63,7 +63,13 @@ export class InputComponent extends UiLimitedField<string> {
   /** Longueur maximale : la frappe s'arrête, erreur `maxlength` au-delà. */
   readonly maxLength = input<number>();
   /** Format attendu (erreur `pattern`), ancré comme `Validators.pattern`. */
-  readonly pattern = input<string | RegExp>();
+  readonly pattern = input(undefined, {
+    // Signal Forms transmet la liste de ses règles `pattern`, vide sans règle.
+    transform: (
+      value: string | RegExp | readonly RegExp[] | undefined,
+    ): string | RegExp | undefined =>
+      typeof value === 'string' || value instanceof RegExp ? value : value?.[0],
+  });
   /** Message d'un format non respecté. */
   readonly patternMessage = input<string>();
   readonly value = model<string>('');
