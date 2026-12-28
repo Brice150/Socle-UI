@@ -4,7 +4,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  afterNextRender,
   HostListener,
+  Injector,
   PLATFORM_ID,
   contentChildren,
   effect,
@@ -73,6 +75,7 @@ export class SidePanelComponent {
   private readonly signalFields = contentChildren(FormField, {
     descendants: true,
   });
+  private readonly injector = inject(Injector);
   private readonly confirm = inject(UI_CONFIRM);
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -156,9 +159,12 @@ export class SidePanelComponent {
     for (const control of [...this.controls(), ...this.forms()]) {
       control.control?.markAsPristine?.();
     }
-    for (const field of this.signalFields()) {
-      field.state().reset();
-    }
+    // Après le rendu : à la première ouverture, un `[formField]` projeté n'a
+    // pas encore reçu son champ.
+    afterNextRender(
+      () => this.signalFields().forEach((field) => field.state().reset()),
+      { injector: this.injector },
+    );
   }
 
   private hasUnsavedChanges(): boolean {
