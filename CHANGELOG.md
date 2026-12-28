@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0
+
+- Passage à Angular 22 : les pairs `@angular/*` demandent désormais
+  `^22.0.0`. Une application en Angular 21 reste en 1.3.x.
+
 ## 1.3.1
 
 - `ui-modal` : une fenêtre `compact` reste centrée sur téléphone, avec sa

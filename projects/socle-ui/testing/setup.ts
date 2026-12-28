@@ -3,6 +3,7 @@ const ignore = (): void => undefined;
 class NoopIntersectionObserver implements IntersectionObserver {
   readonly root = null;
   readonly rootMargin: string = '';
+  readonly scrollMargin: string = '';
   readonly thresholds: readonly number[] = [];
 
   constructor(

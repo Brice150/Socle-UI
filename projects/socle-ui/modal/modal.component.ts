@@ -134,7 +134,7 @@ export class ModalComponent {
 
   private orientation():
     | (ScreenOrientation & {
-        lock?: (orientation: string) => Promise<void>;
+        lock?: (orientation: OrientationLockType) => Promise<void>;
         unlock?: () => void;
       })
     | undefined {
