@@ -124,6 +124,12 @@ prioritaire. `ui-autocomplete` accepte `maxLength`.
 `ui-input` vérifie aussi le format des types `email` et `url`, et un `pattern`
 facultatif (message : `patternMessage`).
 
+Avec Signal Forms, les champs se branchent sur `[formField]`. Les règles
+(`required`, `minLength`, `min`, `max`, `pattern`…) se déclarent alors dans le
+schéma : les limites posées sur un champ n'invalident pas le formulaire, et les
+bornes (`[min]`, `[max]`) ne se lient pas à côté de `[formField]`. Le message à
+afficher se passe par `error`.
+
 L'aide et l'erreur sont reliées au contrôle par `aria-describedby`. Pour une
 case à cocher, un interrupteur ou un envoi de fichiers, l'aide décrit
 l'option et reste affichée avec l'erreur.
