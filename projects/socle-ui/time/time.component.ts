@@ -1,6 +1,5 @@
 import { OverlayModule } from '@angular/cdk/overlay';
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   Injector,
@@ -36,7 +35,6 @@ const grid = (step: number, selected: string): string[] => {
   imports: [OverlayModule],
   templateUrl: './time.component.html',
   styleUrl: './time.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[style.width]': 'width()' },
   providers: [
     {

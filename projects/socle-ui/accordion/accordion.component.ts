@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-} from '@angular/core';
+import { Component, input, model } from '@angular/core';
 
 let nextAccordionId = 0;
 
@@ -13,7 +8,6 @@ let nextAccordionId = 0;
   templateUrl: './accordion.component.html',
   styleUrl: './accordion.component.css',
   host: { '[attr.title]': 'null' },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccordionComponent {
   readonly title = input.required<string>();

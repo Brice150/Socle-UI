@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  output,
-} from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 
 /**
  * Bouton « Réinitialiser » des barres de filtres : il n'apparaît que lorsqu'au
@@ -15,7 +9,6 @@ import {
   imports: [],
   templateUrl: './filter-reset.component.html',
   styleUrl: './filter-reset.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterResetComponent {
   /** Nombre de filtres actifs. */

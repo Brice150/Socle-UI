@@ -6,7 +6,6 @@ import {
 } from '@angular/cdk/drag-drop';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
@@ -34,7 +33,6 @@ export type FloatingWindowAnchor = 'bottom' | 'top';
   templateUrl: './floating-window.component.html',
   styleUrl: './floating-window.component.css',
   host: { '[attr.title]': 'null' },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FloatingWindowComponent {
   readonly open = model(false);

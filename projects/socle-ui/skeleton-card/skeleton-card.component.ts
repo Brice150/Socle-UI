@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { SkeletonComponent } from '@brice150/socle-ui/skeleton';
 
 export type SkeletonCardVariant =
@@ -24,7 +19,6 @@ export type SkeletonCardVariant =
   templateUrl: './skeleton-card.component.html',
   styleUrl: './skeleton-card.component.css',
   host: { 'aria-hidden': 'true' },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkeletonCardComponent {
   readonly variant = input<SkeletonCardVariant>('tile');

@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-} from '@angular/core';
+import { Component, input, model } from '@angular/core';
 import { DateKeyUtility } from '@brice150/socle-ui/utils';
 import { DateComponent } from '@brice150/socle-ui/date';
 
@@ -65,7 +60,6 @@ export interface DateRange {
       align-self: flex-start;
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateRangeComponent {
   readonly from = model('');

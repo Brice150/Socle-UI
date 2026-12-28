@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 
 export interface StepperStep {
@@ -22,7 +17,6 @@ export interface StepperStep {
   imports: [NgTemplateOutlet],
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepperComponent {
   readonly steps = input.required<StepperStep[]>();

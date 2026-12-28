@@ -1,6 +1,5 @@
 import { OverlayModule } from '@angular/cdk/overlay';
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   computed,
@@ -41,7 +40,6 @@ const YEARS_PER_PAGE = 12;
   imports: [OverlayModule],
   templateUrl: './date.component.html',
   styleUrl: './date.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[style.width]': 'width()' },
   providers: [
     {

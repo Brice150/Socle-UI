@@ -1,6 +1,5 @@
 import { OverlayModule } from '@angular/cdk/overlay';
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   computed,
@@ -34,7 +33,6 @@ export function normalize(text: string): string {
   imports: [OverlayModule],
   templateUrl: './select.component.html',
   styleUrl: './select.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[style.width]': 'width()' },
   providers: [
     {

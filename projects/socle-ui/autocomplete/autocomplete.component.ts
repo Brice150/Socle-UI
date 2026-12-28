@@ -1,6 +1,5 @@
 import { OverlayModule } from '@angular/cdk/overlay';
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   computed,
@@ -30,7 +29,6 @@ export interface AutocompleteOption {
   imports: [OverlayModule],
   templateUrl: './autocomplete.component.html',
   styleUrl: './autocomplete.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[style.width]': 'width()' },
   providers: [
     {

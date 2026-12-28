@@ -1,11 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  output,
-} from '@angular/core';
+import { Component, input, model, output } from '@angular/core';
 
 /**
  * Puce (étiquette, filtre, destinataire…). `selectable` en fait un bouton
@@ -17,7 +11,6 @@ import {
   imports: [NgTemplateOutlet],
   templateUrl: './chip.component.html',
   styleUrl: './chip.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChipComponent {
   readonly label = input.required<string>();

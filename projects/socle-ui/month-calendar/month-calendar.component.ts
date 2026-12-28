@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  model,
-} from '@angular/core';
+import { Component, computed, input, model } from '@angular/core';
 import { DateKeyUtility } from '@brice150/socle-ui/utils';
 
 export type CalendarBarPart = 'start' | 'middle' | 'end';
@@ -35,7 +29,6 @@ const MAX_BAR_LANES = 3;
   imports: [],
   templateUrl: './month-calendar.component.html',
   styleUrl: './month-calendar.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MonthCalendarComponent {
   readonly marks = input<CalendarMark[]>([]);

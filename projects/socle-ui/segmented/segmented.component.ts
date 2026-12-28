@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   ElementRef,
@@ -19,7 +18,6 @@ export interface SegmentedOption {
   imports: [],
   templateUrl: './segmented.component.html',
   styleUrl: './segmented.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class.is-block]': 'block()' },
 })
 export class SegmentedComponent {

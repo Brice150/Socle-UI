@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 export type ProgressRingTone = 'accent' | 'success' | 'warning' | 'danger';
 
@@ -12,7 +7,6 @@ export type ProgressRingTone = 'accent' | 'success' | 'warning' | 'danger';
   imports: [],
   templateUrl: './progress-ring.component.html',
   styleUrl: './progress-ring.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProgressRingComponent {
   readonly ratio = input.required<number>();

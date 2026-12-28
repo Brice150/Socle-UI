@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  output,
-  signal,
-} from '@angular/core';
+import { Component, input, model, output, signal } from '@angular/core';
 
 let nextImageUploadId = 0;
 
@@ -14,7 +7,6 @@ let nextImageUploadId = 0;
   imports: [],
   templateUrl: './image-upload.component.html',
   styleUrl: './image-upload.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImageUploadComponent {
   readonly label = input('Glissez une image ou cliquez pour choisir');

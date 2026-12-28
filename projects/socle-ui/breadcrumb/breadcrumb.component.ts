@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { StringUtility } from '@brice150/socle-ui/utils';
 
@@ -18,7 +18,6 @@ export interface UiBreadcrumbItem {
   imports: [RouterLink],
   templateUrl: './breadcrumb.component.html',
   styleUrl: './breadcrumb.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BreadcrumbComponent {
   readonly items = input<UiBreadcrumbItem[]>([]);

@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, signal, Service } from '@angular/core';
 import { Observable, of, shareReplay } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import { UI_WORLD_MAP_URL } from '@brice150/socle-ui';
@@ -10,7 +10,7 @@ export interface CountryShape {
 }
 
 /** Formes des pays de la carte du monde, chargées une seule fois. */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class WorldMapService {
   private http = inject(HttpClient);
   private url = inject(UI_WORLD_MAP_URL);

@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 export type IconBadgeSize = 'sm' | 'md';
 
@@ -12,7 +7,6 @@ export type IconBadgeSize = 'sm' | 'md';
   imports: [],
   templateUrl: './icon-badge.component.html',
   styleUrl: './icon-badge.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconBadgeComponent {
   readonly icon = input.required<string>();

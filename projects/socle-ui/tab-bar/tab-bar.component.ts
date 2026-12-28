@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 export interface TabBarItem {
@@ -13,7 +13,6 @@ export interface TabBarItem {
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './tab-bar.component.html',
   styleUrl: './tab-bar.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabBarComponent {
   readonly items = input.required<TabBarItem[]>();

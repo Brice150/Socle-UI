@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   computed,
@@ -84,7 +83,6 @@ const DEFAULT_ACCENT = '#0088ff';
   imports: [SpinnerComponent],
   templateUrl: './geo-map.component.html',
   styleUrl: './geo-map.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GeoMapComponent {
   private worldMapService = inject(WorldMapService);

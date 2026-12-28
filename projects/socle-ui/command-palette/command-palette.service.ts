@@ -1,4 +1,4 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, signal, Service } from '@angular/core';
 import { UiCommand } from './command';
 
 /**
@@ -6,7 +6,7 @@ import { UiCommand } from './command';
  * ajoutées à la volée par les pages (« Nouvelle dépense » sur la page
  * Budget, par exemple), en plus de celles données au composant.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class CommandPaletteService {
   readonly isOpen = signal(false);
   /** Texte placé dans le champ à la dernière ouverture. */

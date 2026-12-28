@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { IconBadgeComponent } from '@brice150/socle-ui/icon-badge';
 
 @Component({
@@ -7,7 +7,6 @@ import { IconBadgeComponent } from '@brice150/socle-ui/icon-badge';
   templateUrl: './kanban-column.component.html',
   styleUrl: './kanban-column.component.css',
   host: { '[attr.title]': 'null' },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class KanbanColumnComponent {
   readonly title = input.required<string>();

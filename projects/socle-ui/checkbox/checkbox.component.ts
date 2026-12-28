@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  forwardRef,
-  input,
-  model,
-} from '@angular/core';
+import { Component, forwardRef, input, model } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { UiFormField } from '@brice150/socle-ui/form-field';
 
@@ -16,7 +10,6 @@ import { UiFormField } from '@brice150/socle-ui/form-field';
   selector: 'ui-checkbox',
   templateUrl: './checkbox.component.html',
   styleUrl: './checkbox.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

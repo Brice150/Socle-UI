@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CountUpDirective } from '@brice150/socle-ui/count-up';
@@ -15,7 +10,6 @@ export type StatCardTone = 'accent' | 'success' | 'warning' | 'danger';
   imports: [CountUpDirective, NgTemplateOutlet, RouterLink],
   templateUrl: './stat-card.component.html',
   styleUrl: './stat-card.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatCardComponent {
   readonly label = input.required<string>();

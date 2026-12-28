@@ -1,11 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  signal,
-} from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 
 const HOVER_GROWTH = 6;
 
@@ -20,7 +14,6 @@ export interface DonutSegment {
   imports: [DecimalPipe],
   templateUrl: './donut-chart.component.html',
   styleUrl: './donut-chart.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DonutChartComponent {
   readonly segments = input.required<DonutSegment[]>();

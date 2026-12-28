@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  model,
-  output,
-} from '@angular/core';
+import { Component, computed, input, model, output } from '@angular/core';
 
 export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
 
@@ -26,7 +19,6 @@ const ICONS: Record<AlertTone, string> = {
   selector: 'ui-alert',
   templateUrl: './alert.component.html',
   styleUrl: './alert.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AlertComponent {
   readonly tone = input<AlertTone>('info');

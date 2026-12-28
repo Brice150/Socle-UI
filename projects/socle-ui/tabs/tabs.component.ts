@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   contentChildren,
@@ -31,7 +30,6 @@ let nextTabsId = 0;
   selector: 'ui-tabs',
   templateUrl: './tabs.component.html',
   styleUrl: './tabs.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabsComponent {
   /** Nom de la liste d'onglets pour les lecteurs d'écran. */
@@ -105,7 +103,6 @@ export class TabsComponent {
   template: `@if (active()) {
     <ng-content />
   }`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'tabpanel',
     class: 'ui-tab-panel',

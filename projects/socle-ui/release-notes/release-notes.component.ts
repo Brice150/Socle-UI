@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { VersionBump, versionBump } from '@brice150/socle-ui/utils';
 
 /** Nature d'un changement, telle que l'utilisateur la lit. */
@@ -65,7 +60,6 @@ export function releaseAnchor(version: string): string {
   imports: [],
   templateUrl: './release-notes.component.html',
   styleUrl: './release-notes.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReleaseNotesComponent {
   readonly releases = input.required<Release[]>();

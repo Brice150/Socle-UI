@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 /**
  * Indicateur de chargement annoncé (`role="status"`) : le libellé est lu
@@ -23,7 +23,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       color: var(--text-muted);
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { role: 'status' },
 })
 export class SpinnerComponent {

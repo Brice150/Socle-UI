@@ -1,17 +1,11 @@
 import { CommonModule } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'ui-week-nav',
   imports: [CommonModule],
   templateUrl: './week-nav.component.html',
   styleUrl: './week-nav.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WeekNavComponent {
   readonly label = input.required<string>();

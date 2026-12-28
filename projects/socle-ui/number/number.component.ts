@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   forwardRef,
@@ -78,7 +77,6 @@ export const NumericText = {
   imports: [],
   templateUrl: './number.component.html',
   styleUrl: './number.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[style.width]': 'width()' },
   providers: [
     {

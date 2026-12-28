@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-} from '@angular/core';
+import { Component, input, model } from '@angular/core';
 
 /** Interrupteur du volet de filtres : « Seulement … ». */
 @Component({
@@ -33,7 +28,6 @@ import {
       cursor: pointer;
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FilterToggleComponent {
   readonly label = input.required<string>();

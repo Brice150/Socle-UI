@@ -1,6 +1,5 @@
 import {
   AfterViewInit,
-  ChangeDetectionStrategy,
   Component,
   computed,
   ElementRef,
@@ -16,7 +15,6 @@ const WEEKDAYS = ['Lun.', '', 'Mer.', '', 'Ven.', '', ''];
   selector: 'ui-activity-heatmap',
   templateUrl: './activity-heatmap.component.html',
   styleUrl: './activity-heatmap.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActivityHeatmapComponent implements AfterViewInit {
   readonly activity = input.required<ActivityYear>();
