@@ -10,6 +10,7 @@
     "build": "ng build",
     "pack": "npm run build && npm pack ./dist/socle-ui --pack-destination dist",
     "test": "ng test --watch=false",
+    "test:affected": "node scripts/test-affected.mjs",
     "lint": "ng lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
