@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0
+
+- `ui-settings-layout` : page de réglages, menu à gauche sur grand écran ;
+  sur téléphone, liste de toutes les rubriques puis rubrique seule avec un
+  bouton de retour.
+
 ## 1.5.1
 
 - `ui-select` et `ui-autocomplete` : les options se parcourent aux flèches,

@@ -84,7 +84,8 @@ Côté composants, la bibliothèque couvre :
   le presse-papiers, puces sélectionnables ou supprimables ;
 - la navigation : palette de commandes (`ui-command-palette`, Ctrl K),
   fil d'Ariane, onglets de contenu (`ui-tabs`) et de pages
-  (`ui-tab-bar`), rail, pagination, menus, étapes de parcours, lien
+  (`ui-tab-bar`), rail, page de réglages (`ui-settings-layout`), pagination,
+  menus, étapes de parcours, lien
   d'évitement ;
 - les retours : messages en ligne (`ui-alert`), barre de progression,
   indicateur de chargement, info-bulles (`uiTooltip`), squelettes, états

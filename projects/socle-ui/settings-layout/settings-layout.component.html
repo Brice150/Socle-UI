@@ -1,0 +1,69 @@
+<div class="ui-settings-slot" [hidden]="detail()">
+  <ng-content select="[uiSettingsIntro]" />
+</div>
+
+@if (detail()) {
+  <button type="button" class="ui-settings-back" (click)="back()">
+    <i class="bx bx-chevron-left" aria-hidden="true"></i>
+    {{ backLabel() }}
+  </button>
+}
+
+<div class="ui-settings-grid">
+  @if (!detail()) {
+    <nav class="ui-settings-nav" [attr.aria-label]="menuLabel()">
+      @for (group of groups(); track $index) {
+        @if (group.title) {
+          <h2 class="ui-settings-group-title">{{ group.title }}</h2>
+        }
+        <div class="ui-settings-group ui-card ui-card-flat">
+          @for (section of group.sections; track section.key) {
+            <button
+              type="button"
+              class="ui-navrail-item ui-settings-item"
+              [class.is-active]="section.key === current()?.key"
+              [attr.aria-current]="
+                section.key === current()?.key ? 'page' : null
+              "
+              (click)="open(section.key)"
+            >
+              <i class="bx {{ section.icon }}" aria-hidden="true"></i>
+              <span class="ui-settings-label">{{ section.title }}</span>
+              @if (section.alert) {
+                <span class="ui-badge ui-badge-danger"
+                  >{{ section.alert
+                  }}<span class="ui-settings-sr"> en attente</span></span
+                >
+              }
+              @if (section.count) {
+                <span class="ui-badge">{{ section.count }}</span>
+              }
+              @if (mobile()) {
+                <i
+                  class="bx bx-chevron-right ui-settings-chevron"
+                  aria-hidden="true"
+                ></i>
+              }
+            </button>
+          }
+        </div>
+      }
+    </nav>
+  }
+
+  @if (current(); as section) {
+    <div class="ui-card ui-card-flat ui-settings-content">
+      <h2 #title class="ui-section-title ui-settings-title" tabindex="-1">
+        <span class="ui-icon-badge ui-icon-badge-sm" aria-hidden="true">
+          <i class="bx {{ section.icon }}"></i>
+        </span>
+        {{ section.title }}
+      </h2>
+      <ng-content />
+    </div>
+  }
+</div>
+
+<div class="ui-settings-slot" [hidden]="detail()">
+  <ng-content select="[uiSettingsFooter]" />
+</div>
