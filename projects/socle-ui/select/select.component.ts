@@ -18,6 +18,9 @@ export interface SelectOption {
   label: string;
   color?: string;
   icon?: string;
+  /** Intertitre sous lequel ranger l'option ; les options d'un même groupe
+   * doivent se suivre dans la liste. */
+  group?: string;
 }
 
 /** Comparaison sans casse ni accents (« eleve » trouve « Élevé »). */
@@ -76,6 +79,20 @@ export class SelectComponent extends UiFormField<string> {
           normalize(option.label).includes(query),
         )
       : this.options();
+  });
+
+  /** La liste affichée, découpée à chaque changement de groupe. */
+  readonly sections = computed(() => {
+    const sections: { group?: string; options: SelectOption[] }[] = [];
+    for (const option of this.visibleOptions()) {
+      const last = sections.at(-1);
+      if (last && last.group === option.group) {
+        last.options.push(option);
+      } else {
+        sections.push({ group: option.group, options: [option] });
+      }
+    }
+    return sections;
   });
 
   readonly selected = computed(() =>
