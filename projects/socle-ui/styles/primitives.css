@@ -1016,6 +1016,22 @@
   border-radius: 9px;
 }
 
+.ui-select-section {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ui-select-group {
+  padding: 8px 10px 2px;
+  color: var(--text-subtle);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .ui-select-option {
   display: flex;
   flex-shrink: 0;

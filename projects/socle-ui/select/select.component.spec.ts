@@ -102,6 +102,35 @@ describe('SelectComponent', () => {
     expect(component.query()).toBe('');
   });
 
+  it('range les options sous leur groupe, filtrees comprises', () => {
+    fixture.componentRef.setInput('options', [
+      { value: 'loyer', label: 'Loyer', group: 'Maison' },
+      { value: 'eau', label: 'Eau', group: 'Maison' },
+      { value: 'bus', label: 'Bus', group: 'Transport' },
+      { value: 'autre', label: 'Autre' },
+    ]);
+    component.toggle();
+    fixture.detectChanges();
+
+    const titles = () =>
+      [...document.querySelectorAll('.ui-select-group')].map((title) =>
+        title.textContent?.trim(),
+      );
+
+    expect(titles()).toEqual(['Maison', 'Transport']);
+    expect(
+      [...document.querySelectorAll('[role="group"]')].map((group) =>
+        group.getAttribute('aria-label'),
+      ),
+    ).toEqual(['Maison', 'Transport']);
+    expect(document.querySelectorAll('[role="option"]').length).toBe(4);
+
+    component.query.set('bus');
+    fixture.detectChanges();
+
+    expect(titles()).toEqual(['Transport']);
+  });
+
   it('normalise accents et casse', () => {
     expect(normalize(' Élevé ')).toBe('eleve');
   });

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0
+
+- `ui-select` : `group` sur une option la range sous un intertitre.
+
 ## 1.6.0
 
 - `ui-settings-layout` : page de réglages, menu à gauche sur grand écran ;

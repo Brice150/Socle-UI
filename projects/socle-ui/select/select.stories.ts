@@ -64,6 +64,20 @@ export const AvecRecherche: Story = {
   },
 };
 
+export const Groupee: Story = {
+  name: 'Avec groupes (group)',
+  args: {
+    options: [
+      { value: 'loyer', label: 'Loyer', group: 'Maison' },
+      { value: 'energie', label: 'Énergie', group: 'Maison' },
+      { value: 'train', label: 'Train', group: 'Transport' },
+      { value: 'essence', label: 'Essence', group: 'Transport' },
+    ],
+    label: 'Dépense',
+    value: 'train',
+  },
+};
+
 export const AvecAide: Story = {
   name: 'Avec aide',
   args: { hint: 'Classe la dépense dans le budget' },
